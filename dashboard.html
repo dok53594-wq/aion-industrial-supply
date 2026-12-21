@@ -52,6 +52,31 @@
   .tab-panel[hidden]{display:none}
   .tab-panel-chat{margin-bottom:22px}
   .tab-panel-chat .card{margin-bottom:0}
+  /* ---------- Overview first screen: compact top strip + live order board ---------- */
+  .ov-top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;margin-bottom:14px}
+  .ov-top .kicker{display:block;font-size:11px}
+  .ov-top h1{font-size:clamp(21px,2.5vw,29px);margin:2px 0 0;line-height:1.1}
+  .ov-top .sub{font-size:12px;margin:3px 0 0;max-width:620px}
+  .portal-strip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;background:linear-gradient(160deg,#FFFFFF 0%,#F0FDF4 100%);border:1px solid #A7F3D0;border-radius:12px;padding:8px 11px;box-shadow:0 4px 16px rgba(15,23,42,.04);max-width:100%}
+  .ps-main{display:flex;flex-direction:column;gap:1px;min-width:0}
+  .ps-main .portal-label{font-size:9.5px;letter-spacing:.08em}
+  .ps-main .portal-url{font-size:12.5px;margin:0}
+  .ps-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .ps-actions .btn{padding:5px 9px;font-size:11.5px;border-radius:7px}
+  .kpi.kpi-hot{border-color:#FCD34D;background:linear-gradient(160deg,#FFFFFF 0%,#FFFBEB 100%)}
+  .pill.rose{background:#FEF2F2;color:#B91C1C;border:1px solid #FECACA}
+  .pill.sky{background:var(--sky-50);color:var(--sky);border:1px solid #BAE6FD}
+  #orderStatusTable{min-width:760px}
+  .os-sel{border-radius:999px;font-family:inherit;font-size:11px;font-weight:800;letter-spacing:.02em;padding:4px 9px;cursor:pointer;min-width:112px;max-width:190px;line-height:1.25}
+  .os-sel.amber{background:var(--amber-50);color:var(--amber-dark);border:1px solid var(--amber-100)}
+  .os-sel.violet{background:var(--violet-50);color:var(--violet);border:1px solid #DDD6FE}
+  .os-sel.rose{background:#FEF2F2;color:#B91C1C;border:1px solid #FECACA}
+  .os-sel.sky{background:var(--sky-50);color:var(--sky);border:1px solid #BAE6FD}
+  .os-sub{display:block;font-size:10.5px;color:var(--slate-500);font-weight:600;margin-top:2px;line-height:1.4}
+  .os-item{display:block;line-height:1.45}
+  .os-item b{font-weight:800;white-space:nowrap}
+  #orderStatus{margin-bottom:16px}
+  #orderStatus .engine-desc{margin-bottom:10px}
   .ma-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .ma-grid > *{min-width:0}
   .ma-item{background:var(--slate-50);border:1px solid var(--slate-200);border-left:4px solid var(--amber);border-radius:11px;padding:11px 13px;margin-bottom:9px}
@@ -289,6 +314,34 @@
     main{padding:18px 0 30px}
     .tab-panel{padding-top:16px}
     .funnel-row{grid-template-columns:120px 1fr 52px 52px;font-size:12px}
+    .ov-top{grid-template-columns:1fr;gap:5px;margin-bottom:9px}
+    .ov-top .kicker{display:none}
+    .ov-top .sub{display:none}
+    .ov-top h1{font-size:20px}
+    .portal-strip{justify-content:flex-start;padding:5px 8px;gap:6px}
+    .portal-strip .ps-main .portal-label{display:none}
+    .portal-strip .ps-main .portal-url{font-size:11.5px}
+    .portal-strip .ps-actions .btn{padding:4px 8px;font-size:11px}
+    .kpi-grid{gap:7px;margin-bottom:10px}
+    .kpi{padding:7px 10px}
+    .kpi .k{font-size:9.5px}
+    .kpi .v{font-size:17px;margin:1px 0 0}
+    .kpi .s{font-size:9.5px}
+    #orderStatus{padding:11px 12px;margin-bottom:14px}
+    #orderStatus .engine-head{margin-bottom:2px}
+    #orderStatus .engine-head h2{font-size:16px}
+    #orderStatus .engine-desc{display:none}
+    #orderStatusTable{min-width:0;font-size:10.5px;table-layout:fixed}
+    #orderStatusTable th{white-space:normal;font-size:9px;letter-spacing:.02em;line-height:1.25}
+    #orderStatusTable th,#orderStatusTable td{padding:5px 6px;overflow-wrap:anywhere}
+    #orderStatusTable td.num{white-space:normal}
+    #orderStatusTable .os-sub{font-size:9px;white-space:normal}
+    #orderStatusTable th:nth-child(1){width:17%}
+    #orderStatusTable th:nth-child(2){width:15%}
+    #orderStatusTable th:nth-child(3){width:31%}
+    #orderStatusTable th:nth-child(4){width:17%}
+    #orderStatusTable th:nth-child(5){width:20%}
+    #orderStatusTable .os-sel{width:100%;min-width:0;max-width:100%;padding:3px 1px;font-size:10px}
   }
   @media (max-width:640px){
     .app-shell{display:block}
@@ -308,6 +361,9 @@
     .briefs-grid{grid-template-columns:1fr}
     main{padding:16px 0 30px}
     .tab-panel{padding-top:14px}
+    .ov-top{grid-template-columns:1fr;gap:6px}
+    .ov-top .sub{display:none}
+    .portal-strip{justify-content:flex-start;padding:6px 9px;gap:6px}
   }
   @media (max-width:560px){
     .container{padding:0 14px}
@@ -364,32 +420,62 @@
 <main>
   <div class="container">
     <div class="tab-panel" id="panelOverview" role="tabpanel" aria-labelledby="tabOverview">
-    <div class="hero-row">
+    <!-- COMPACT TOP STRIP: title + live portal link (kept slim so the order board sits above the fold) -->
+    <div class="ov-top">
       <div>
         <span class="kicker" data-i18n="dashKicker">AION B2B Trade &amp; AI Outreach Engine</span>
         <h1 data-i18n="dashTitle">工厂合作控制台</h1>
-        <p class="sub" data-i18n="dashSub">这是 AION 专有的海外 B2B 获客与成交引擎 — 不是通用网站模板。买家用它获得毫秒级 HS 编码报价，工厂用它查看实时询盘、佣金台账和 YouTube Shorts 生产队列。</p>
+        <p class="sub" data-i18n="dashSubShort">AION 专有的海外 B2B 获客与成交引擎 — 实时订单、询盘与佣金一览。</p>
       </div>
-      <div class="card portal-card">
-        <div>
-          <div class="portal-label" data-i18n="portalLabel">海外 B2B 买家门户（已上线）</div>
+      <div class="portal-strip" id="portalStrip">
+        <div class="ps-main">
+          <span class="portal-label" data-i18n="portalLabel">海外 B2B 买家门户（已上线）</span>
           <a class="portal-url" id="portalLink" href="https://aion-industrial-supply.vercel.app/" target="_blank" rel="noopener">aion-industrial-supply.vercel.app</a>
-          <div class="status-row"><span class="pill live">● <span data-i18n="liveBadge">实时</span></span><span class="pill" data-i18n="portalStatus">静态 HTTPS · 全球 CDN · 零后端依赖</span><span class="pill" id="geoScorePill">GEO —</span></div>
         </div>
-        <div class="status-row" style="margin-bottom:0">
+        <div class="ps-actions">
+          <span class="pill live">● <span data-i18n="liveBadge">实时</span></span>
+          <span class="pill" id="geoScorePill">GEO —</span>
           <a class="btn btn-emerald btn-sm" id="openPortalBtn" href="https://aion-industrial-supply.vercel.app/" target="_blank" rel="noopener" data-i18n="openPortal">打开买家门户 →</a>
           <button type="button" class="btn btn-ghost btn-sm" id="copyPortalBtn" data-i18n="copyPortal">复制链接</button>
         </div>
       </div>
     </div>
 
+    <!-- 4 KPI SUMMARY CARDS: Active RFQs/Orders · Order Pipeline USD · Net Factory Margin/Commission · Buyer Inquiries -->
     <div class="kpi-grid">
-      <div class="kpi"><div class="k" data-i18n="kpiRfqs">已捕获询盘 (RFQ)</div><div class="v" id="kpiRfqCount">0</div><div class="s" data-i18n="kpiLiveNote">实时 · 保存在此浏览器</div></div>
-      <div class="kpi"><div class="k" data-i18n="kpiPipeline">实时订单管道金额</div><div class="v" id="kpiPipeline">$0.00</div><div class="s" data-i18n="kpiPipelineNote">商品 + 定制金额 (USD)</div></div>
-      <div class="kpi"><div class="k" data-i18n="kpiCommission">10% 合作佣金</div><div class="v" id="kpiCommission">$0.00</div><div class="s" data-i18n="kpiCommissionNote">按实时询盘自动计算</div></div>
-      <div class="kpi"><div class="k" data-i18n="kpiGeo">GEO 就绪度</div><div class="v" id="kpiGeo">—</div><div class="s" data-i18n="kpiGeoNote">JSON-LD · llms.txt · sitemap · robots</div></div>
+      <div class="kpi kpi-hot"><div class="k" data-i18n="kpiRfqs">活跃询盘 / 订单</div><div class="v" id="kpiRfqCount">0</div><div class="s" data-i18n="kpiLiveNote">实时 · 保存在此浏览器</div></div>
+      <div class="kpi"><div class="k" data-i18n="kpiPipeline">订单管道金额 (USD)</div><div class="v" id="kpiPipeline">$0.00</div><div class="s" data-i18n="kpiPipelineNote">商品 + 定制金额</div></div>
+      <div class="kpi"><div class="k" data-i18n="kpiNetMargin">净工厂利润 / 佣金</div><div class="v" id="kpiCommission">$0.00</div><div class="s" data-i18n="kpiCommissionNote">10% ×（商品 + 定制）· 按实时询盘</div></div>
+      <div class="kpi"><div class="k" data-i18n="kpiInquiries">买家咨询</div><div class="v" id="kpiInquiries">0</div><div class="s" data-i18n="kpiInquiriesNote">AI Advisor 咨询记录 (CHAT)</div></div>
     </div>
 
+    <!-- LIVE ORDER & RFQ STATUS — first primary content the factory owner sees -->
+    <section class="engine" id="orderStatus">
+      <div class="engine-head">
+        <span class="engine-num">LIVE ORDERS</span>
+        <h2 data-i18n="osTitle">实时订单与询盘状态 · Live Order &amp; RFQ Status</h2>
+        <span class="pill amber" data-i18n="osBadge">实时订单看板</span>
+        <span class="spacer" style="flex:1"></span>
+        <span class="pill" id="orderCountPill">LIVE 0 · DEMO 4</span>
+      </div>
+      <p class="engine-desc" data-i18n="osDesc">工厂老板打开控制台第一眼看到的订单看板：订单 / RFQ 编号、买家名称、产品与数量、到岸价或 FOB 金额，以及当前状态（已收到报价 → 样品已寄出 → 待付款 → 生产中）。买家在门户提交的 RFQ 自动以 LIVE 置顶；下方 DEMO 行为试点预览样例，不计入实收。</p>
+      <div class="tbl-wrap"><table class="tbl os-tbl" id="orderStatusTable"></table></div>
+      <p class="note" id="orderStatusNote"></p>
+    </section>
+
+    <!-- CAPTURED BUYER INQUIRIES (AI Advisor chat log) -->
+    <div class="tab-panel-chat" id="capturedInquiries">
+      <div class="card">
+        <div class="card-head">
+          <h3 data-i18n="chatTitle">Captured Buyer Inquiries（AI Advisor 咨询记录）</h3>
+          <span class="pill live">● <span data-i18n="browserLive2">LIVE · 此浏览器</span></span>
+          <span class="spacer"></span>
+          <span class="pill" id="chatCountPill">CHAT 0</span>
+        </div>
+        <div class="tbl-wrap"><table class="tbl" id="chatTable"></table></div>
+        <p class="note" id="chatNote" data-i18n="chatEmpty"></p>
+      </div>
+    </div>
     <!-- TARGET MARKET ALIGNMENT: AION RECOMMENDED vs FACTORY PREFERRED -->
     <section class="engine" id="marketAlignment">
       <div class="engine-head">
@@ -432,6 +518,7 @@
       </div>
     </section>
 
+    <!-- BUYER RADAR FUNNEL (ENGINE 01) — after the order board, inquiries and market alignment -->
     <!-- ENGINE 01 -->
     <section class="engine" id="engineBuyerRadar">
       <div class="engine-head">
@@ -455,19 +542,6 @@
       </div>
     </section>
 
-    <!-- CAPTURED BUYER INQUIRIES (AI Advisor chat log) -->
-    <div class="tab-panel-chat">
-      <div class="card">
-        <div class="card-head">
-          <h3 data-i18n="chatTitle">Captured Buyer Inquiries（AI Advisor 咨询记录）</h3>
-          <span class="pill live">● <span data-i18n="browserLive2">LIVE · 此浏览器</span></span>
-          <span class="spacer"></span>
-          <span class="pill" id="chatCountPill">CHAT 0</span>
-        </div>
-        <div class="tbl-wrap"><table class="tbl" id="chatTable"></table></div>
-        <p class="note" id="chatNote" data-i18n="chatEmpty"></p>
-      </div>
-    </div>
     </div><!-- /panelOverview -->
 
     <div class="tab-panel" id="panelRfqs" role="tabpanel" aria-labelledby="tabRfqs" hidden>
@@ -633,6 +707,7 @@
         <span class="engine-num">ENGINE 03</span>
         <h2 data-i18n="e3Title">AION GEO-Search &amp; Shorts Distribution Engine · GEO 搜索与短视频分发引擎</h2>
         <span class="pill engine">PROPRIETARY</span>
+        <span class="pill live">GEO <b id="kpiGeo">—</b></span>
       </div>
       <p class="engine-desc" data-i18n="e3Desc">让 AI 搜索引擎优先读取并推荐买家门户：JSON-LD 结构化数据、/llms.txt AI 爬虫索引、sitemap.xml、robots.txt 全部自动验证；下方同时连接工厂原始视频 → 英文 YouTube Shorts 生产与上传流水线。</p>
       <div class="geo-grid" id="geoChecks"></div>
@@ -749,6 +824,7 @@ var SALES_EMAIL = "tnc.studio1@gmail.com";
 var LEADS_KEY = "aion_b2b_rfq_leads_v1";
 var QUOTES_KEY = "aion_b2b_quotes_v1";
 var CHAT_KEY = "aion_b2b_chat_inquiries_v1";
+var ORDER_STATUS_KEY = "aion_b2b_order_status_v1";
 var QUEUE_KEY = "aion_shorts_queue_v1";
 var LANG_KEY = "aion_dashboard_lang_v1";
 var ENGINE_ID = "AION-LCE-2026.12";
@@ -857,6 +933,7 @@ var I18N = {
     dashKicker: "AION B2B Trade & AI Outreach Engine",
     dashTitle: "工厂合作控制台",
     dashSub: "这是 AION 专有的海外 B2B 获客与成交引擎 — 不是通用网站模板。买家用它获得毫秒级 HS 编码报价，工厂用它查看实时询盘、佣金台账和 YouTube Shorts 生产队列。",
+    dashSubShort: "AION 专有的海外 B2B 获客与成交引擎 — 实时订单、询盘与佣金一览。",
     portalLabel: "海外 B2B 买家门户（已上线）",
     portalStatus: "静态 HTTPS · 全球 CDN · 零后端依赖",
     openPortal: "打开买家门户 →",
@@ -864,14 +941,32 @@ var I18N = {
     copied: "✓ 已复制",
     liveBadge: "实时",
     liveBadge2: "实时引擎",
-    kpiRfqs: "已捕获询盘 (RFQ)",
+    kpiRfqs: "活跃询盘 / 订单",
     kpiLiveNote: "实时 · 保存在此浏览器",
-    kpiPipeline: "实时订单管道金额",
-    kpiPipelineNote: "商品 + 定制金额 (USD)",
+    kpiPipeline: "订单管道金额 (USD)",
+    kpiPipelineNote: "商品 + 定制金额",
     kpiCommission: "10% 合作佣金",
-    kpiCommissionNote: "按实时询盘自动计算",
+    kpiCommissionNote: "10% ×（商品 + 定制）· 按实时询盘",
+    kpiNetMargin: "净工厂利润 / 佣金",
+    kpiInquiries: "买家咨询",
+    kpiInquiriesNote: "AI Advisor 咨询记录 (CHAT)",
     kpiGeo: "GEO 就绪度",
     kpiGeoNote: "JSON-LD · llms.txt · sitemap · robots",
+    osTitle: "实时订单与询盘状态 · Live Order & RFQ Status",
+    osBadge: "实时订单看板",
+    osDesc: "工厂老板打开控制台第一眼看到的订单看板：订单 / RFQ 编号、买家、产品与数量、到岸价 / FOB 金额与当前状态（已收到报价 → 样品已寄出 → 待付款 → 生产中）。买家在门户提交的 RFQ 自动以 LIVE 置顶；DEMO 行为试点预览样例，不计入实收。",
+    osCols: "订单 / RFQ 编号|买家名称|产品 / 数量|到岸价 / FOB 金额|当前状态",
+    osStatusLabel: "更新订单状态",
+    osStQuote: "已收到报价",
+    osStSample: "样品已寄出",
+    osStPayment: "待付款",
+    osStProduction: "生产中",
+    osDdpLanded: "DDP 到岸价",
+    osFob: "FOB 货值",
+    osQtyTotal: "合计数量",
+    osNoteLive: "实时询盘已置顶（LIVE，保存在此浏览器）；下方 DEMO 行为试点预览样例（DEMO / PILOT PREVIEW），不计入实收。",
+    osNoteDemo: "暂无实时询盘 — 以下为试点预览样例（DEMO / PILOT PREVIEW），不计入实收。买家在门户提交 RFQ 后会立即以 LIVE 置顶显示。",
+    orderPill: "订单",
     e1Title: "AION Buyer Radar Engine · 买家雷达引擎",
     pilotBadge: "DEMO / PILOT PREVIEW",
     demoTag: "DEMO / PILOT",
@@ -1094,6 +1189,7 @@ var I18N = {
     dashKicker: "AION B2B Trade & AI Outreach Engine",
     dashTitle: "Partner Factory Console",
     dashSub: "This is AION's proprietary overseas B2B acquisition and closing engine — not a generic website template. Buyers get millisecond HS-mapped quotes; the factory sees live RFQs, the commission ledger and the YouTube Shorts production queue.",
+    dashSubShort: "AION's proprietary overseas B2B acquisition & closing engine — live orders, inquiries and commissions at a glance.",
     portalLabel: "Live Overseas B2B Buyer Portal",
     portalStatus: "Static HTTPS · Global CDN · Zero server dependency",
     openPortal: "Open buyer portal →",
@@ -1101,14 +1197,32 @@ var I18N = {
     copied: "✓ Copied",
     liveBadge: "LIVE",
     liveBadge2: "LIVE ENGINE",
-    kpiRfqs: "Captured RFQs",
+    kpiRfqs: "Active RFQs / Orders",
     kpiLiveNote: "Live · saved in this browser",
-    kpiPipeline: "Live pipeline value",
-    kpiPipelineNote: "Goods + customization (USD)",
+    kpiPipeline: "Order Pipeline (USD)",
+    kpiPipelineNote: "Goods + customization",
     kpiCommission: "10% partner commission",
-    kpiCommissionNote: "Calculated from live RFQs",
+    kpiCommissionNote: "10% × goods + customization · from live RFQs",
+    kpiNetMargin: "Net Factory Margin / Commission",
+    kpiInquiries: "Buyer Inquiries",
+    kpiInquiriesNote: "AI Advisor chat logs (CHAT)",
     kpiGeo: "GEO readiness",
     kpiGeoNote: "JSON-LD · llms.txt · sitemap · robots",
+    osTitle: "Live Order & RFQ Status",
+    osBadge: "Live order board",
+    osDesc: "The first board the factory owner sees: Order / RFQ ID, buyer, product & quantity, landed / FOB amount and current status (Quote Received → Sample Dispatched → Payment Pending → In Production). RFQs submitted on the buyer portal appear on top automatically with a LIVE tag; DEMO rows are pilot-preview samples, not counted as revenue.",
+    osCols: "Order / RFQ ID|Buyer Company|Product & Qty|Landed / FOB Amount|Current Status",
+    osStatusLabel: "Update order status",
+    osStQuote: "Quote Received",
+    osStSample: "Sample Dispatched",
+    osStPayment: "Payment Pending",
+    osStProduction: "In Production",
+    osDdpLanded: "DDP landed",
+    osFob: "FOB goods value",
+    osQtyTotal: "Total qty",
+    osNoteLive: "Live RFQs are pinned on top (LIVE, saved in this browser); DEMO rows below are pilot-preview samples (DEMO / PILOT PREVIEW) and are not counted as revenue.",
+    osNoteDemo: "No live RFQs yet — the rows below are pilot-preview samples (DEMO / PILOT PREVIEW) and are not counted as revenue. An RFQ submitted on the buyer portal appears here on top with a LIVE tag immediately.",
+    orderPill: "ORDERS",
     e1Title: "AION Buyer Radar Engine",
     pilotBadge: "DEMO / PILOT PREVIEW",
     demoTag: "DEMO / PILOT",
@@ -1240,6 +1354,7 @@ function t(k) {
 }
 function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s === null || s === undefined ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function cleanEnt(s) { return String(s === null || s === undefined ? "" : s).replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\""); }
 function money(cents) {
   var v = Math.abs(Math.round(Number(cents) || 0));
   var s = (v / 100).toFixed(2).split(".");
@@ -1286,6 +1401,21 @@ var DEMO_LEDGER = [
   { rfqId: "RFQ-20261212-8K2M", company: "Great Lakes 3PL Warehousing", product: "AI Forklift Pedestrian Detection System — 3-Camera 360° + Voice + Red-Zone", qty: 12, estOrderValueCents: 298800, partnerCommissionCents: 29880 },
   { rfqId: "RFQ-20261214-M4T9", company: "Pacific Forklift Sales & Service", product: "Virtual Laser Safety Line Projector", qty: 30, estOrderValueCents: 192000, partnerCommissionCents: 19200 },
   { rfqId: "RFQ-20261218-Q7X3", company: "Rheinland Fördertechnik GmbH", product: "Overhead Crane LED Safety Warning Light", qty: 8, estOrderValueCents: 108000, partnerCommissionCents: 10800 }
+];
+/* Live Order & RFQ Status board: 4 pilot-preview orders covering every status badge.
+   landedCents = DDP landed quote from the same calcQuote engine (FOB orders use amountCents). */
+var ORDER_STATUSES = ["quote", "sample", "payment", "production"];
+var ORDER_STATUS_META = {
+  quote: { key: "osStQuote", pill: "amber" },
+  sample: { key: "osStSample", pill: "violet" },
+  payment: { key: "osStPayment", pill: "rose" },
+  production: { key: "osStProduction", pill: "sky" }
+};
+var DEMO_ORDERS = [
+  { rfqId: "RFQ-20261212-8K2M", company: "Great Lakes 3PL Warehousing", product: "AI Forklift Pedestrian Detection System — 3-Camera 360° + Voice + Red-Zone", qty: 12, amountCents: 298800, landedCents: 459595, term: "DDP", status: "production" },
+  { rfqId: "RFQ-20261214-M4T9", company: "Pacific Forklift Sales & Service", product: "Virtual Laser Safety Line Projector", qty: 30, amountCents: 192000, landedCents: 301965, term: "FOB", status: "sample" },
+  { rfqId: "RFQ-20261218-Q7X3", company: "Rheinland Fördertechnik GmbH", product: "Overhead Crane LED Safety Warning Light", qty: 8, amountCents: 108000, landedCents: 191858, term: "DDP", status: "payment" },
+  { rfqId: "RFQ-20261219-A3K7", company: "Midwest 3PL Logistics Inc.", product: "Forklift Red/Blue Zone & U-Shaped LED Safety Light", qty: 40, amountCents: 124000, landedCents: 186400, term: "FOB", status: "quote" }
 ];
 var DEMO_QUEUE = [
   { id: "SQ-20261212-K7M2", demo: true, productId: "ai-pedestrian-system", source: "file", fileName: "factory_raw_1341_demo.mp4", fileSizeMB: 48.2, link: "", linkType: "", notes: "", submittedAt: "2026-12-12", stage: 1, views: 0, clicks: 0 },
@@ -1370,7 +1500,7 @@ function renderRfqTable(liveLeads) {
         "<td><strong>" + esc(l.company || "") + "</strong></td>" +
         "<td>" + esc(contact) + "</td>" +
         "<td>" + esc(l.destName || l.dest || "") + "<br><span class='pill " + (l.term === "DDP" ? "live" : "demo") + "'>" + esc(l.term || "") + "</span></td>" +
-        "<td>" + esc(l.productSummary || "") + (l.dutyRatesText ? "<br><span class='src mono'>" + esc(l.dutyRatesText) + "</span>" : "") + "</td>" +
+        "<td>" + esc(cleanEnt(l.productSummary || "")) + (l.dutyRatesText ? "<br><span class='src mono'>" + esc(l.dutyRatesText) + "</span>" : "") + "</td>" +
         "<td class='num'>" + esc(String(l.totalQty || 0)) + "</td>" +
         "<td class='num'>" + money(l.estOrderValueCents) + "</td>" +
         "<td class='num'>" + money(l.partnerCommissionCents) + "</td>" +
@@ -1394,7 +1524,7 @@ function renderLedger(liveLeads) {
       var l = liveLeads[i];
       totalEst += Number(l.estOrderValueCents || 0);
       totalComm += Number(l.partnerCommissionCents || 0);
-      html += "<tr><td class='mono'><strong>" + esc(l.rfqId) + "</strong> <span class='pill live'>" + esc(t("liveTag")) + "</span></td><td>" + esc(l.company || "") + "</td><td>" + esc(l.productSummary || "") + "</td><td class='num'>" + esc(String(l.totalQty || 0)) + "</td><td class='num'>" + money(l.estOrderValueCents) + "</td><td class='num'><strong>" + money(l.partnerCommissionCents) + "</strong></td></tr>";
+      html += "<tr><td class='mono'><strong>" + esc(l.rfqId) + "</strong> <span class='pill live'>" + esc(t("liveTag")) + "</span></td><td>" + esc(l.company || "") + "</td><td>" + esc(cleanEnt(l.productSummary || "")) + "</td><td class='num'>" + esc(String(l.totalQty || 0)) + "</td><td class='num'>" + money(l.estOrderValueCents) + "</td><td class='num'><strong>" + money(l.partnerCommissionCents) + "</strong></td></tr>";
     }
   } else {
     for (var j = 0; j < DEMO_LEDGER.length; j++) {
@@ -1407,6 +1537,96 @@ function renderLedger(liveLeads) {
   html += "</tbody>";
   tb.innerHTML = html;
   var note = $("ledgerNote"); if (note) note.textContent = liveLeads.length ? t("ledgerNoteLive") : t("ledgerNoteDemo");
+}
+
+/* ---------- Live Order & RFQ Status board (panelOverview first screen) ---------- */
+function loadOrderStatus() {
+  try {
+    var raw = localStorage.getItem(ORDER_STATUS_KEY);
+    var obj = raw ? JSON.parse(raw) : {};
+    return (obj && typeof obj === "object" && !(obj instanceof Array)) ? obj : {};
+  } catch (e) { return {}; }
+}
+function saveOrderStatus(rfqId, st) {
+  if (!rfqId || ORDER_STATUSES.indexOf(st) < 0) return false;
+  var map = loadOrderStatus();
+  map[rfqId] = st;
+  try { localStorage.setItem(ORDER_STATUS_KEY, JSON.stringify(map)); } catch (e) { }
+  return true;
+}
+function setOrderStatus(rfqId, st) {
+  var ok = saveOrderStatus(rfqId, st);
+  if (ok) renderAll();
+  return ok;
+}
+function orderStatusOf(rfqId, fallback) {
+  var map = loadOrderStatus();
+  var st = map[rfqId];
+  if (st && ORDER_STATUS_META[st]) return st;
+  return ORDER_STATUS_META[fallback] ? fallback : "quote";
+}
+function orderProductCell(l) {
+  var items = l.items;
+  if (items && items.length) {
+    var parts = [];
+    for (var k = 0; k < items.length; k++) {
+      var it = items[k];
+      var nm = it.id ? productShort(it.id) : cleanEnt(it.name || "");
+      parts.push("<span class='os-item'>" + esc(nm) + " <b class='mono'>×" + esc(String(it.qty || 0)) + "</b></span>");
+    }
+    return parts.join("") + "<span class='os-sub mono'>" + esc(t("osQtyTotal")) + " × " + esc(String(l.totalQty || 0)) + "</span>";
+  }
+  return esc(cleanEnt(l.productSummary || "")) + "<span class='os-sub mono'>× " + esc(String(l.totalQty || 0)) + "</span>";
+}
+function orderStatusPill(code, editable, rfqId) {
+  var meta = ORDER_STATUS_META[code] || ORDER_STATUS_META.quote;
+  if (!editable) return "<span class='pill " + meta.pill + "'>" + esc(t(meta.key)) + "</span>";
+  var html = "<select class='os-sel " + meta.pill + "' data-order-status='" + esc(rfqId) + "' aria-label='" + esc(t("osStatusLabel")) + "'>";
+  for (var i = 0; i < ORDER_STATUSES.length; i++) {
+    var s = ORDER_STATUSES[i];
+    html += "<option value='" + s + "'" + (s === code ? " selected" : "") + ">" + esc(t(ORDER_STATUS_META[s].key)) + "</option>";
+  }
+  html += "</select>";
+  return html;
+}
+function renderOrderStatus(liveLeads) {
+  var tb = $("orderStatusTable"); if (!tb) return;
+  liveLeads = liveLeads || [];
+  var cols = t("osCols").split("|");
+  var html = "<thead><tr>";
+  for (var c = 0; c < cols.length; c++) html += "<th" + (c === 3 ? " class='num'" : "") + ">" + esc(cols[c]) + "</th>";
+  html += "</tr></thead><tbody>";
+  for (var i = 0; i < liveLeads.length; i++) {
+    var l = liveLeads[i];
+    var st = orderStatusOf(l.rfqId, "quote");
+    var isDdp = l.term === "DDP" && l.totalCents !== undefined && l.totalCents !== null && l.totalCents !== "";
+    var amt = isDdp ? money(l.totalCents) : money(l.estOrderValueCents);
+    var sub = isDdp ? (t("osDdpLanded") + " · FOB " + money(l.estOrderValueCents)) : t("osFob");
+    html += "<tr class='os-live'>" +
+      "<td class='mono'><strong>" + esc(l.rfqId) + "</strong> <span class='pill live'>" + esc(t("liveTag")) + "</span><span class='os-sub'>" + esc(l.date || "") + "</span></td>" +
+      "<td><strong>" + esc(l.company || "") + "</strong>" + ((l.destName || l.term) ? "<span class='os-sub'>" + esc((l.destName || "") + (l.term ? " · " + l.term : "")) + "</span>" : "") + "</td>" +
+      "<td>" + orderProductCell(l) + "</td>" +
+      "<td class='num'><strong>" + amt + "</strong><span class='os-sub'>" + esc(sub) + "</span></td>" +
+      "<td>" + orderStatusPill(st, true, l.rfqId) + "</td>" +
+      "</tr>";
+  }
+  for (var j = 0; j < DEMO_ORDERS.length; j++) {
+    var d = DEMO_ORDERS[j];
+    var isDdpD = d.term === "DDP";
+    var amtD = isDdpD ? money(d.landedCents) : money(d.amountCents);
+    var subD = isDdpD ? (t("osDdpLanded") + " · FOB " + money(d.amountCents)) : t("osFob");
+    html += "<tr class='os-demo'>" +
+      "<td class='mono'><strong>" + esc(d.rfqId) + "</strong> <span class='pill demo'>" + esc(t("demoRowTag")) + "</span></td>" +
+      "<td><strong>" + esc(d.company) + "</strong></td>" +
+      "<td>" + esc(d.product) + "<span class='os-sub mono'>× " + d.qty + "</span></td>" +
+      "<td class='num'><strong>" + amtD + "</strong><span class='os-sub'>" + esc(subD) + "</span></td>" +
+      "<td>" + orderStatusPill(d.status, false) + "</td>" +
+      "</tr>";
+  }
+  html += "</tbody>";
+  tb.innerHTML = html;
+  var pill = $("orderCountPill"); if (pill) pill.textContent = t("orderPill") + " " + liveLeads.length + " LIVE · " + DEMO_ORDERS.length + " DEMO";
+  var note = $("orderStatusNote"); if (note) note.textContent = liveLeads.length ? t("osNoteLive") : t("osNoteDemo");
 }
 
 function intentLabel(intent) {
@@ -1445,13 +1665,15 @@ function renderChats(chats) {
   var note = $("chatNote"); if (note) note.hidden = chats.length > 0;
 }
 
-function renderKpis(liveLeads) {
+function renderKpis(liveLeads, chats) {
   var pipeline = 0, commission = 0;
+  liveLeads = liveLeads || [];
   for (var i = 0; i < liveLeads.length; i++) { pipeline += Number(liveLeads[i].estOrderValueCents || 0); commission += Number(liveLeads[i].partnerCommissionCents || 0); }
-  var a = $("kpiRfqCount"), b = $("kpiPipeline"), c = $("kpiCommission");
+  var a = $("kpiRfqCount"), b = $("kpiPipeline"), c = $("kpiCommission"), d = $("kpiInquiries");
   if (a) a.textContent = String(liveLeads.length);
   if (b) b.textContent = money(pipeline);
   if (c) c.textContent = money(commission);
+  if (d) d.textContent = String((chats && chats.length) || 0);
 }
 
 /* ---------- GEO checks ---------- */
@@ -2640,7 +2862,8 @@ function renderAll() {
   renderFunnel();
   renderSegments();
   renderEngine2(liveLeads, quotes, chats);
-  renderKpis(liveLeads);
+  renderKpis(liveLeads, chats);
+  renderOrderStatus(liveLeads);
   renderRfqTable(liveLeads);
   renderChats(chats);
   renderLedger(liveLeads);
@@ -2710,6 +2933,7 @@ function handleChange(ev) {
   if (!target) return;
   if (target.id === "vModeFile" || target.id === "vModeLink") { updateVideoMode(); }
   else if (target.id === "vFile") { onVideoFileChange(); }
+  else if (target.getAttribute && target.getAttribute("data-order-status")) { setOrderStatus(target.getAttribute("data-order-status"), target.value); }
   else if (target.getAttribute && target.getAttribute("data-metric")) { updateMetric(target.getAttribute("data-id"), target.getAttribute("data-metric"), target.value); }
   else if (target.id === "vLinkType") { /* no-op */ }
   else if (target.id === "tkConvFrom") { renderCurrencyConverter(); }
@@ -2777,7 +3001,7 @@ function init() {
     });
   }
 }
-window.AION_DASH = { I18N: I18N, t: t, applyLang: applyLang, loadLeads: loadLeads, loadChats: loadChats, loadQueue: loadQueue, saveQueue: saveQueue, onVideoSubmit: onVideoSubmit, advanceStage: advanceStage, updateMetric: updateMetric, renderAll: renderAll, productName: productName, PORTAL_URL: PORTAL_URL, calcRebate: calcRebate, renderRebate: renderRebate, rbTierPrice: rbTierPrice, switchTab: switchTab, calcQuote: calcQuote, loadMaPref: loadMaPref, saveMaPref: saveMaPref, toggleMarket: toggleMarket, addCustomMarket: addCustomMarket, removeCustomMarket: removeCustomMarket, onMaNotesInput: onMaNotesInput, renderMarketAlignment: renderMarketAlignment, renderCountryCompare: renderCountryCompare, tkRates: tkRates, renderCurrencyConverter: renderCurrencyConverter, renderTkLogistics: renderTkLogistics, renderWorldClocks: renderWorldClocks, bizStatus: bizStatus, clockParts: clockParts, buildPiHtml: buildPiHtml, renderProforma: renderProforma, printPi: printPi };
+window.AION_DASH = { I18N: I18N, t: t, applyLang: applyLang, loadLeads: loadLeads, loadChats: loadChats, loadQueue: loadQueue, saveQueue: saveQueue, loadOrderStatus: loadOrderStatus, saveOrderStatus: saveOrderStatus, setOrderStatus: setOrderStatus, orderStatusOf: orderStatusOf, renderOrderStatus: renderOrderStatus, orderProductCell: orderProductCell, ORDER_STATUSES: ORDER_STATUSES, DEMO_ORDERS: DEMO_ORDERS, onVideoSubmit: onVideoSubmit, advanceStage: advanceStage, updateMetric: updateMetric, renderAll: renderAll, productName: productName, PORTAL_URL: PORTAL_URL, calcRebate: calcRebate, renderRebate: renderRebate, rbTierPrice: rbTierPrice, switchTab: switchTab, calcQuote: calcQuote, loadMaPref: loadMaPref, saveMaPref: saveMaPref, toggleMarket: toggleMarket, addCustomMarket: addCustomMarket, removeCustomMarket: removeCustomMarket, onMaNotesInput: onMaNotesInput, renderMarketAlignment: renderMarketAlignment, renderCountryCompare: renderCountryCompare, tkRates: tkRates, renderCurrencyConverter: renderCurrencyConverter, renderTkLogistics: renderTkLogistics, renderWorldClocks: renderWorldClocks, bizStatus: bizStatus, clockParts: clockParts, buildPiHtml: buildPiHtml, renderProforma: renderProforma, printPi: printPi };
 if (document.readyState === "loading" && document.addEventListener) { document.addEventListener("DOMContentLoaded", init); } else { init(); }
 </script>
 </body>
