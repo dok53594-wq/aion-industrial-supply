@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>AION — 390px mobile preview frame</title>
+<title>AION — mobile / foldable preview frame</title>
 <style>
   body{margin:0;background:#0F172A;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#E2E8F0;padding:18px}
   .wrap{display:flex;justify-content:center;gap:24px;flex-wrap:wrap}
@@ -17,17 +17,29 @@
 <div class="wrap">
   <div>
     <div class="lbl" id="lbl">Mobile preview — 390 × 844</div>
-    <div class="frame"><iframe id="fm" src="./index.html" title="AION 390px mobile preview" width="390" height="844"></iframe></div>
+    <div class="frame"><iframe id="fm" src="./index.html" title="AION mobile preview" width="390" height="844"></iframe></div>
   </div>
 </div>
 <script>
   var q = (typeof location !== "undefined" && location.search) ? location.search : "";
   var h = (typeof location !== "undefined" && location.hash) ? location.hash : "";
+  function qp(name, dflt) {
+    var m = new RegExp("[?&]" + name + "=([0-9]+)").exec(q);
+    if (!m) return dflt;
+    var n = parseInt(m[1], 10);
+    if (!n || n < 240 || n > 1920) return dflt;
+    return n;
+  }
+  var fw = qp("w", 390), fh = qp("h", 844);
   var page = q.indexOf("p=dashboard") >= 0 ? "dashboard.html" : "index.html";
   var fm = document.getElementById("fm");
+  fm.style.width = fw + "px";
+  fm.style.height = fh + "px";
+  fm.setAttribute("width", String(fw));
+  fm.setAttribute("height", String(fh));
   fm.src = "./" + page + h;
   var lbl = document.getElementById("lbl");
-  if (lbl) lbl.textContent = (page === "dashboard.html" ? "Partner Dashboard" : "Buyer Portal") + " — 390 × 844" + (h ? " " + h : "");
+  if (lbl) lbl.textContent = (page === "dashboard.html" ? "Partner Dashboard" : "Buyer Portal") + " — " + fw + " × " + fh + (h ? " " + h : "");
 </script>
 </body>
 </html>

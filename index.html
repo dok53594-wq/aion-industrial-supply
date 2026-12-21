@@ -347,9 +347,51 @@
   .chat-form{display:flex;gap:6px;padding:8px 10px;border-top:1px solid var(--slate-200);background:#fff;flex:0 0 auto}
   .chat-form input{flex:1;padding:9px 11px;font-size:13.5px;border:1px solid var(--slate-300);border-radius:9px}
   .chat-form button{border:0;background:var(--emerald);color:#fff;border-radius:9px;padding:0 14px;font-weight:800;cursor:pointer;font-family:inherit}
-  @media (max-width:960px){
+  /* Left sidebar portal shell (matches Partner Console) */
+  .portal-shell{display:block}
+  .portal-side{display:none}
+  .portal-main{min-width:0}
+  #top,#products,#quote,#compliance,#insights,#faq{scroll-margin-top:78px}
+  @media (min-width:641px){
+    .portal-shell{display:grid;grid-template-columns:252px minmax(0,1fr);min-height:100vh}
+    .portal-side{display:flex;flex-direction:column;gap:8px;position:sticky;top:0;height:100vh;overflow-y:auto;background:linear-gradient(180deg,#0B1220 0%,#0F172A 52%,#0B2E24 100%);color:#fff;padding:18px 12px 14px;z-index:50;border-right:1px solid rgba(252,211,77,.18)}
+    .portal-side .brand{color:#fff;font-size:16px;gap:10px}
+    .portal-side .brand-mark{background:var(--amber);color:var(--navy);width:34px;height:34px;font-size:19px;border-radius:9px;flex:0 0 auto}
+    .portal-side .brand-text{min-width:0;line-height:1.15}
+    .portal-side .brand-text small{color:#94A3B8;font-size:10px;letter-spacing:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .pnav-tag{font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#94A3B8;padding:12px 10px 4px}
+    .portal-nav{display:flex;flex-direction:column;gap:4px;flex:1}
+    .pnav-link{display:flex;align-items:center;gap:9px;width:100%;text-decoration:none;color:#CBD5E1;font-weight:800;font-size:13px;line-height:1.3;letter-spacing:-.01em;padding:10px 10px;border-left:3px solid transparent;border-radius:9px}
+    .pnav-link:hover{color:#fff;background:rgba(255,255,255,.07)}
+    .pnav-link:focus-visible{outline:2px solid var(--emerald);outline-offset:-2px}
+    .pnav-link.on{color:#fff;border-left-color:var(--amber);background:linear-gradient(90deg,rgba(245,158,11,.24) 0%,rgba(5,150,105,.18) 100%);box-shadow:inset 0 0 0 1px rgba(252,211,77,.22)}
+    .pnav-ico{font-size:15px;line-height:1;flex:0 0 auto}
+    .pnav-cta{display:flex;align-items:center;justify-content:center;gap:6px;background:var(--amber);color:var(--navy);text-decoration:none;font-weight:900;font-size:13.5px;padding:12px 10px;border-radius:10px;margin-top:4px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+    .pnav-cta:hover{background:#FBBF24}
+    .pnav-foot{padding:10px 8px 2px;border-top:1px solid rgba(255,255,255,.1);font-size:10.5px;line-height:1.5;color:#94A3B8}
+    .pnav-foot b{color:#FCD34D}
+    .pnav-foot .dot{color:#34D399;font-size:9px;line-height:1.9}
+    .site-header{display:none}
+    #top{scroll-margin-top:0}
+    #products,#quote,#compliance,#insights,#faq{scroll-margin-top:12px}
+  }
+  @media (min-width:641px) and (max-width:1024px){
+    .portal-shell{grid-template-columns:210px minmax(0,1fr)}
+    .portal-side{padding:14px 8px 12px;gap:7px}
+    .portal-side .brand{font-size:14px;gap:8px}
+    .portal-side .brand-mark{width:30px;height:30px;font-size:17px;border-radius:8px}
+    .portal-side .brand-text small{font-size:9px;letter-spacing:.07em}
+    .pnav-tag{padding:10px 7px 3px;font-size:9px}
+    .portal-nav{gap:3px}
+    .pnav-link{padding:9px 8px;font-size:12px;gap:7px;border-radius:8px}
+    .pnav-ico{font-size:14px}
+    .pnav-cta{font-size:12.5px;padding:11px 8px}
+    .pnav-foot{font-size:9.5px;padding:8px 4px 2px}
+  }
+  @media (max-width:1024px){
     .hero-grid,.quote-grid,.rfq-grid{grid-template-columns:1fr}
     .product-grid{grid-template-columns:1fr}
+    .briefs-grid{grid-template-columns:1fr}
     .steps{grid-template-columns:1fr 1fr}
     .trust-strip{grid-template-columns:1fr 1fr}
     .quote-card{position:static}
@@ -379,6 +421,8 @@
   }
   @media print{
     .chat-fab,.chat-panel{display:none !important}
+    .portal-side{display:none !important}
+    .portal-shell{display:block !important}
     @page{margin:14mm}
     body{background:#fff;color:#0F172A;font-size:12px}
     .announce,.site-header,.hero,#products,#compliance,#how,#faq,footer,#rfqFormWrap,.no-print,.quote-config,.vat-toggle{display:none !important}
@@ -403,6 +447,25 @@
 </style>
 </head>
 <body>
+<div class="portal-shell">
+<aside class="portal-side" id="portalSide" aria-label="Buyer portal navigation">
+  <a class="brand" href="#top" aria-label="AION Industrial Supply home">
+    <span class="brand-mark" aria-hidden="true">A</span>
+    <span class="brand-text">AION <small>Industrial Supply</small></span>
+  </a>
+  <div class="pnav-tag">Buyer Portal</div>
+  <nav class="portal-nav" id="portalNav" aria-label="Portal sections">
+    <a class="pnav-link on" id="pnavTop" href="#top" data-spy="1" aria-current="true"><span class="pnav-ico" aria-hidden="true">🏠</span><span>Overview</span></a>
+    <a class="pnav-link" id="pnavProducts" href="#products" data-spy="1"><span class="pnav-ico" aria-hidden="true">💡</span><span>4 Core Products</span></a>
+    <a class="pnav-link" id="pnavQuote" href="#quote" data-spy="1"><span class="pnav-ico" aria-hidden="true">🧮</span><span>DDP Quote Engine</span></a>
+    <a class="pnav-link" id="pnavCompliance" href="#compliance" data-spy="1"><span class="pnav-ico" aria-hidden="true">🛡️</span><span>Duty &amp; Tax Guide</span></a>
+    <a class="pnav-link" id="pnavInsights" href="#insights" data-spy="1"><span class="pnav-ico" aria-hidden="true">📰</span><span>Industry Insights</span></a>
+    <a class="pnav-link" id="pnavFaq" href="#faq" data-spy="1"><span class="pnav-ico" aria-hidden="true">❓</span><span>B2B FAQ</span></a>
+  </nav>
+  <a class="pnav-cta" id="pnavCta" href="#quote">Get DDP Quote →</a>
+  <div class="pnav-foot"><span class="dot" aria-hidden="true">●</span> <span><b>AION B2B Engine</b><br>Static HTTPS · Global CDN · Zero backend</span></div>
+</aside>
+<div class="portal-main">
 <div class="announce">Factory-direct B2B pricing · <strong>DDP landed-cost quotes</strong> to the US, UK, EU, Korea, Japan, Canada &amp; Australia · Quotes answered within 24 hours</div>
 
 <header class="site-header">
@@ -874,6 +937,8 @@
     </div>
   </div>
 </footer>
+</div>
+</div>
 
 <!-- 24/7 B2B AI Technical Sales Advisor -->
 <div class="chat-panel" id="aiChatPanel" hidden role="dialog" aria-label="AION AI Technical Sales Advisor">
@@ -1948,6 +2013,70 @@ function init() {
 window.AION = { PRODUCTS: PRODUCTS, DESTINATIONS: DESTINATIONS, calcQuote: calcQuote, state: state, money: money, genRfqId: genRfqId, buildLeadFromState: buildLeadFromState, validateLead: validateLead, saveLead: saveLead, loadLeads: loadLeads, advisorReply: chatAdvisorAnswer, sendChat: sendChat, chatGenerateQuote: chatGenerateQuote, loadChatInquiries: loadChatInquiries, openChat: openChat };
 window.calcQuote = calcQuote;
 if (document.readyState === "loading" && document.addEventListener) { document.addEventListener("DOMContentLoaded", init); } else { init(); }
+</script>
+<script>
+/* Buyer portal left sidebar: scroll-spy + smooth section jump (progressive enhancement) */
+(function () {
+  var nav = document.getElementById("portalNav");
+  if (!nav || !nav.querySelectorAll) return;
+  var links = nav.querySelectorAll("a[data-spy]");
+  if (!links || !links.length) return;
+  var ids = [], secs = [], i;
+  for (i = 0; i < links.length; i++) {
+    var h = links[i].getAttribute("href") || "";
+    if (h.charAt(0) !== "#") continue;
+    ids.push(h.slice(1));
+    secs.push(document.getElementById(h.slice(1)));
+  }
+  if (!ids.length) return;
+  var ticking = false;
+  function setOn(el, on) {
+    if (el.classList && el.classList.toggle) { el.classList.toggle("on", on); }
+    else if (on) { if ((" " + el.className + " ").indexOf(" on ") < 0) el.className = (el.className || "") + " on"; }
+    else { el.className = (" " + (el.className || "") + " ").replace(/ on /g, " ").replace(/^\s+|\s+$/g, ""); }
+    if (on) el.setAttribute("aria-current", "true"); else el.removeAttribute("aria-current");
+  }
+  function setActive(id) {
+    for (var j = 0; j < links.length; j++) setOn(links[j], links[j].getAttribute("href") === "#" + id);
+  }
+  function update() {
+    ticking = false;
+    var y = window.pageYOffset || (document.documentElement && document.documentElement.scrollTop) || 0;
+    var cur = ids[0];
+    for (var k = 1; k < secs.length; k++) {
+      if (secs[k] && secs[k].getBoundingClientRect && secs[k].getBoundingClientRect().top <= 140) cur = ids[k];
+    }
+    if (window.innerHeight && document.documentElement && document.documentElement.scrollHeight &&
+        (y + window.innerHeight) >= (document.documentElement.scrollHeight - 4)) cur = ids[ids.length - 1];
+    setActive(cur);
+  }
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    if (window.requestAnimationFrame) window.requestAnimationFrame(update); else setTimeout(update, 40);
+  }
+  function bind(link) {
+    link.addEventListener("click", function (ev) {
+      var id = (this.getAttribute("href") || "").slice(1);
+      var el = document.getElementById(id);
+      if (!el) return;
+      if (ev && ev.preventDefault) ev.preventDefault();
+      if (id === "top") { try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); } }
+      else if (el.scrollIntoView) { try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e2) { el.scrollIntoView(); } }
+      setActive(id);
+      if (window.history && window.history.pushState) { try { window.history.pushState(null, "", "#" + id); } catch (e3) { } }
+      else { window.location.hash = id; }
+    });
+  }
+  for (i = 0; i < links.length; i++) bind(links[i]);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  window.addEventListener("hashchange", function () {
+    var hid = (window.location.hash || "#top").slice(1);
+    for (var m = 0; m < ids.length; m++) { if (ids[m] === hid) { setActive(hid); break; } }
+  });
+  update();
+})();
 </script>
 </body>
 </html>
