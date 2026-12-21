@@ -1,0 +1,2671 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AION 工厂合作控制台 — B2B 贸易与 AI 获客引擎</title>
+<meta name="description" content="AION B2B Trade &amp; AI Outreach Engine — Partner Factory Console: Buyer Radar Engine, Precision Landed-Cost &amp; Compliance Engine, GEO-Search &amp; Shorts Distribution Engine.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Cpath d='M32 12 50 52H41L37.5 43H26.5L23 52H14Z' fill='%23F59E0B'/%3E%3Cpath d='M32 27 29 36H35Z' fill='%230F172A'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --white:#FFFFFF; --slate-50:#F8FAFC; --slate-100:#F1F5F9; --slate-200:#E2E8F0; --slate-300:#CBD5E1;
+    --slate-500:#64748B; --slate-600:#475569; --slate-700:#334155; --navy:#0F172A; --navy-2:#1E293B;
+    --amber:#F59E0B; --amber-dark:#B45309; --amber-50:#FFFBEB; --amber-100:#FEF3C7;
+    --emerald:#059669; --emerald-dark:#047857; --emerald-50:#ECFDF5; --emerald-100:#D1FAE5;
+    --sky:#0284C7; --sky-50:#F0F9FF; --violet:#6D28D9; --violet-50:#F5F3FF;
+    --font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",Roboto,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--font);color:var(--navy);background:var(--slate-50);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .container{max-width:1220px;margin:0 auto;padding:0 20px}
+  a{color:inherit}
+  .sticky-top{position:sticky;top:0;z-index:40}
+  .topbar{background:var(--navy);color:#fff;border-bottom:3px solid var(--amber)}
+  .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px}
+  .top-actions{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+  .top-portal{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:#FCD34D;text-decoration:none;border:1px solid rgba(252,211,77,.45);border-radius:999px;padding:7px 12px;white-space:nowrap;line-height:1.2}
+  .top-portal:hover{background:rgba(252,211,77,.14)}
+  .tabnav{background:#fff;border-bottom:1px solid var(--slate-200);box-shadow:0 6px 18px rgba(15,23,42,.06)}
+  .tabnav-in{display:flex;gap:4px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tabnav-in::-webkit-scrollbar{display:none}
+  .tablink{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-bottom:3px solid transparent;background:transparent;color:var(--slate-600);padding:12px 12px 9px;font-family:inherit;font-weight:800;font-size:13.5px;cursor:pointer;white-space:nowrap;letter-spacing:-.01em;line-height:1.25}
+  .tablink:hover{color:var(--navy);background:var(--slate-50)}
+  .tablink:focus-visible{outline:2px solid var(--emerald);outline-offset:-2px}
+  .tablink.on{color:var(--navy);border-bottom-color:var(--amber);background:linear-gradient(180deg,#FFFFFF 0%,var(--amber-50) 100%)}
+  .tablink .tab-ico{font-size:15px;line-height:1}
+  .tab-panel{padding-top:20px}
+  .tab-panel[hidden]{display:none}
+  .tab-panel-chat{margin-bottom:22px}
+  .tab-panel-chat .card{margin-bottom:0}
+  .ma-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .ma-grid > *{min-width:0}
+  .ma-item{background:var(--slate-50);border:1px solid var(--slate-200);border-left:4px solid var(--amber);border-radius:11px;padding:11px 13px;margin-bottom:9px}
+  .ma-item:nth-child(2n){border-left-color:var(--emerald)}
+  .ma-item:nth-child(3n){border-left-color:var(--sky)}
+  .ma-item:last-child{margin-bottom:0}
+  .ma-item-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px;font-size:13px}
+  .ma-item p{margin:0;font-size:12px;color:var(--slate-600);line-height:1.5}
+  .ma-presets{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 12px}
+  .ma-chip{border:1.5px solid var(--slate-300);background:#fff;border-radius:999px;padding:7px 12px;font-family:inherit;font-weight:800;font-size:12.5px;cursor:pointer;color:var(--slate-600)}
+  .ma-chip:hover{border-color:var(--navy);color:var(--navy)}
+  .ma-chip:focus-visible{outline:2px solid var(--emerald);outline-offset:1px}
+  .ma-chip.on{border-color:var(--emerald);background:var(--emerald-50);color:var(--emerald-dark)}
+  .ma-custom-row{display:flex;gap:8px}
+  .ma-custom-row input{flex:1;min-width:0}
+  .ma-custom-row .btn{flex:0 0 auto}
+  .ma-custom-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .ma-custom-chip{display:inline-flex;align-items:center;gap:6px;background:var(--violet-50);border:1px solid #DDD6FE;color:var(--violet);border-radius:999px;padding:4px 6px 4px 10px;font-size:12px;font-weight:800}
+  .ma-custom-chip button{border:0;background:transparent;color:var(--violet);cursor:pointer;font-weight:900;font-size:14px;line-height:1;padding:2px 4px;font-family:inherit}
+  .ma-priority{background:var(--emerald-50);border:1px dashed #A7F3D0;border-radius:10px;padding:9px 11px;font-size:12px;font-weight:700;color:var(--emerald-dark);margin-bottom:12px;line-height:1.5}
+  .ma-empty{font-size:12px;color:var(--slate-500)}
+  .cc-tbl{min-width:1040px}
+  .cc-tbl td.cc-n{text-align:right;vertical-align:top}
+  .cc-tbl td.cc-n strong{font-family:var(--mono);white-space:nowrap}
+  .cc-tbl .cc-sub{display:block;font-size:11px;color:var(--slate-500);font-weight:600;margin-top:3px;line-height:1.45;white-space:normal}
+  @media (max-width:560px){.cc-tbl{min-width:760px}}
+  .tk-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .tk-grid > *{min-width:0}
+  .tk-card{margin-bottom:0}
+  .tk-rates{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 10px;margin-bottom:12px}
+  .tk-rate{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800}
+  .tk-rate span{flex:0 0 auto;min-width:40px}
+  .tk-rate input{padding:6px 8px;font-size:12.5px;font-family:var(--mono);text-align:right}
+  .tk-amount-row{display:flex;gap:10px}
+  .tk-out{display:grid;gap:0}
+  .tk-out-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:6px 0;border-bottom:1px dashed var(--slate-200);font-size:12.5px;color:var(--slate-600)}
+  .tk-out-row:last-child{border-bottom:0}
+  .tk-out-row b{font-family:var(--mono);color:var(--navy);white-space:nowrap;text-align:right}
+  .tk-out-row small{display:block;font-size:10.5px;color:var(--slate-500);font-weight:600}
+  .tk-inputs{display:grid;grid-template-columns:repeat(3,1fr);gap:0 10px}
+  .tk-inputs .field{margin-bottom:10px}
+  .tk-inputs input,.tk-inputs select{padding:7px 9px;font-size:13px}
+  .tk-inputs .field label{font-size:11.5px}
+  .tk-pi-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 10px}
+  .tk-clock{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--slate-200);border-radius:10px;margin-bottom:6px;background:var(--slate-50);font-size:12.5px}
+  .tk-clock:last-child{margin-bottom:0}
+  .tk-clock.open{border-color:#A7F3D0;background:var(--emerald-50)}
+  .tk-clock-l strong{display:block}
+  .tk-clock-l small{color:var(--slate-500);font-size:10.5px;font-weight:600}
+  .tk-clock-r{text-align:right;flex:0 0 auto}
+  .tk-clock-time{display:block;font-family:var(--mono);font-weight:900;font-size:16px;letter-spacing:.02em}
+  .tk-clock-r .pill{margin-top:3px}
+  .pi-doc{background:#fff;border:1px solid var(--slate-200);border-radius:12px;padding:16px 18px;font-size:12px;color:var(--navy);overflow-x:auto}
+  .pi-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--navy);padding-bottom:10px;margin-bottom:10px}
+  .pi-brand{font-size:17px;font-weight:900}
+  .pi-title{font-size:15px;font-weight:900;letter-spacing:.06em}
+  .pi-no{font-family:var(--mono);font-weight:800}
+  .pi-sub{font-size:10.5px;color:var(--slate-500);font-weight:600}
+  .pi-meta{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;margin-bottom:10px;font-size:11.5px}
+  .pi-table{width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:8px;min-width:520px}
+  .pi-table th,.pi-table td{border-bottom:1px solid var(--slate-200);padding:6px 7px;text-align:left;vertical-align:top}
+  .pi-table th{background:var(--slate-50);font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--slate-500)}
+  .pi-table td.n,.pi-table th.n{text-align:right;font-family:var(--mono);white-space:nowrap}
+  .pi-table tr.pi-total td{font-weight:900;border-top:2px solid var(--navy);font-size:12.5px}
+  .pi-small{font-size:10.5px;color:var(--slate-500)}
+  .pi-note{font-size:10.5px;color:var(--slate-500);margin:8px 0 0;line-height:1.5}
+  .pi-empty{font-size:12px;color:var(--slate-500);margin:0}
+  @media (min-width:981px){
+    .tk-grid > #tkClocksCard,.tk-grid > #tkProformaCard{grid-column:1 / -1}
+    #tkClocks{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+    #tkClocks .tk-clock{margin-bottom:0}
+  }
+  @media print{
+    body *{visibility:hidden !important}
+    #piPreview,#piPreview *{visibility:visible !important}
+    #piPreview{position:absolute;left:0;top:0;width:100%;border:0;box-shadow:none;padding:0;overflow:visible}
+    .sticky-top{display:none !important}
+    @page{size:A4;margin:14mm}
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
+  .brand-mark{width:34px;height:34px;border-radius:9px;background:var(--amber);color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:19px}
+  .brand small{display:block;font-weight:600;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#94A3B8}
+  .lang-switch{display:flex;border:1px solid rgba(255,255,255,.25);border-radius:999px;overflow:hidden}
+  .lang-switch button{background:transparent;color:#CBD5E1;border:0;padding:8px 16px;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit}
+  .lang-switch button.on{background:var(--amber);color:var(--navy)}
+  .engine-banner{background:linear-gradient(90deg,#0F172A 0%,#1E293B 55%,#0B3B2E 100%);color:#E2E8F0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:8px 0;font-family:var(--mono)}
+  .engine-banner b{color:#FCD34D}
+  main{padding:26px 0 40px}
+  .hero-row{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;align-items:stretch;margin-bottom:16px}
+  .kicker{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--emerald-dark)}
+  h1{font-size:clamp(25px,3.2vw,36px);line-height:1.12;letter-spacing:-.015em;margin:8px 0 8px}
+  .sub{color:var(--slate-600);font-size:14.5px;margin:0;max-width:680px}
+  .card{background:#fff;border:1px solid var(--slate-200);border-radius:14px;box-shadow:0 4px 16px rgba(15,23,42,.04);padding:18px 20px;margin-bottom:16px}
+  .card.soft{background:var(--slate-50)}
+  .card-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .card-head h3{margin:0;font-size:16px}
+  .card-head .spacer{flex:1}
+  .portal-card{display:flex;flex-direction:column;justify-content:space-between;margin-bottom:0;background:linear-gradient(160deg,#FFFFFF 0%,#ECFDF5 100%);border-color:#A7F3D0}
+  .portal-label{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--emerald-dark)}
+  .portal-url{font-family:var(--mono);font-weight:800;font-size:16px;color:var(--navy);text-decoration:none;word-break:break-all;display:block;margin:6px 0 10px}
+  .status-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+  .pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--slate-100);color:var(--slate-600);letter-spacing:.03em;white-space:nowrap}
+  .pill.live{background:var(--emerald-50);color:var(--emerald-dark);border:1px solid #A7F3D0}
+  .pill.demo{background:var(--amber-50);color:var(--amber-dark);border:1px solid var(--amber-100)}
+  .pill.engine{background:var(--navy);color:#FCD34D}
+  .pill.amber{background:var(--amber);color:var(--navy)}
+  .pill.violet{background:var(--violet-50);color:var(--violet);border:1px solid #DDD6FE}
+  .btn{display:inline-flex;align-items:center;gap:6px;border-radius:9px;padding:10px 15px;font-weight:800;font-size:13.5px;cursor:pointer;border:1px solid transparent;font-family:inherit;text-decoration:none;background:#fff}
+  .btn-primary{background:var(--navy);color:#fff}
+  .btn-emerald{background:var(--emerald);color:#fff}
+  .btn-ghost{border-color:var(--slate-300);color:var(--navy)}
+  .btn-sm{padding:7px 11px;font-size:12.5px;border-radius:7px}
+  .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+  .kpi{background:#fff;border:1px solid var(--slate-200);border-radius:13px;padding:14px 16px}
+  .kpi .k{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--slate-500)}
+  .kpi .v{font-size:25px;font-weight:900;letter-spacing:-.02em;margin:4px 0 2px;font-family:var(--mono)}
+  .kpi .s{font-size:11.5px;color:var(--slate-500)}
+  .engine{background:#fff;border:1px solid var(--slate-200);border-radius:18px;padding:22px;margin-bottom:22px;box-shadow:0 8px 26px rgba(15,23,42,.05);position:relative;overflow:hidden}
+  .engine::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,var(--amber),var(--emerald))}
+  .engine-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .engine-num{font-family:var(--mono);font-size:11px;font-weight:800;letter-spacing:.1em;background:var(--navy);color:#FCD34D;padding:4px 9px;border-radius:6px}
+  .engine-head h2{margin:0;font-size:21px;letter-spacing:-.01em}
+  .engine-desc{color:var(--slate-600);font-size:13.5px;margin:0 0 14px;max-width:920px}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .grid-2 > *,.hero-row > *{min-width:0}
+  .grid-2 > .card{margin-bottom:0}
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--slate-200);border-radius:11px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:640px;background:#fff}
+  table.tbl th,table.tbl td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--slate-200);vertical-align:top}
+  table.tbl th{background:var(--slate-50);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--slate-500);white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  table.tbl td.num,table.tbl th.num{text-align:right;font-family:var(--mono);white-space:nowrap}
+  table.tbl tr.total td{font-weight:900;background:var(--emerald-50);border-top:2px solid #A7F3D0}
+  table.tbl tr.empty td{color:var(--slate-500);text-align:center;padding:18px}
+  .mono{font-family:var(--mono)}
+  .note{font-size:11.5px;color:var(--slate-500);margin:10px 0 0;line-height:1.55}
+  .funnel-row{display:grid;grid-template-columns:150px 1fr 64px 62px;gap:10px;align-items:center;margin-bottom:9px;font-size:12.5px}
+  .funnel-row .fl{font-weight:700}
+  .funnel-bar{height:20px;background:var(--slate-100);border-radius:6px;overflow:hidden}
+  .funnel-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--navy),var(--emerald));border-radius:6px}
+  .funnel-row .fn{text-align:right;font-family:var(--mono);font-weight:800}
+  .funnel-row .fc{text-align:right;font-family:var(--mono);font-size:11.5px;color:var(--emerald-dark);font-weight:800}
+  .tel-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+  .tel{background:var(--slate-50);border:1px solid var(--slate-200);border-radius:11px;padding:11px 12px}
+  .tel .tk{font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--slate-500)}
+  .tel .tv{font-size:16px;font-weight:900;font-family:var(--mono);margin-top:2px}
+  .tel .td{font-size:11px;color:var(--slate-500)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+  .chip{font-family:var(--mono);font-size:11px;font-weight:700;background:var(--navy);color:#E2E8F0;border-radius:6px;padding:4px 8px}
+  .chip.green{background:var(--emerald-50);color:var(--emerald-dark);border:1px solid #A7F3D0}
+  .chip.amber{background:var(--amber-50);color:var(--amber-dark);border:1px solid var(--amber-100)}
+  .geo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+  .geo{background:var(--slate-50);border:1px solid var(--slate-200);border-radius:11px;padding:12px}
+  .geo .gt{font-size:12px;font-weight:800;margin-bottom:4px}
+  .geo .gu{font-family:var(--mono);font-size:11px;color:var(--slate-500);word-break:break-all}
+  .geo .gs{margin-top:6px;font-size:11px;font-weight:800}
+  .geo.ok{border-color:#A7F3D0;background:var(--emerald-50)}
+  .geo.ok .gs{color:var(--emerald-dark)}
+  .geo.warn{border-color:var(--amber-100);background:var(--amber-50)}
+  .geo.warn .gs{color:var(--amber-dark)}
+  .field{margin-bottom:13px}
+  .field label,.field-label{display:block;font-size:12.5px;font-weight:800;margin-bottom:5px}
+  select,input[type=text],input[type=url],input[type=number],input[type=file],textarea{width:100%;font-family:inherit;font-size:14px;padding:9px 11px;border:1px solid var(--slate-300);border-radius:9px;background:#fff;color:var(--navy)}
+  textarea{resize:vertical}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .seg label{position:relative;border:1.5px solid var(--slate-300);border-radius:10px;padding:9px 11px;cursor:pointer;display:block;font-size:12.5px;margin:0}
+  .seg input{position:absolute;opacity:0}
+  .seg label strong{display:block;font-size:13px}
+  .seg label span{display:block;color:var(--slate-500);font-size:11px}
+  .seg label.on{border-color:var(--emerald);background:var(--emerald-50)}
+  .file-info{font-size:12px;color:var(--slate-600);margin-top:6px;font-family:var(--mono);word-break:break-all}
+  #vPreview{width:100%;max-height:260px;border-radius:10px;margin-top:8px;background:#000}
+  .form-error{display:none;background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;border-radius:9px;padding:9px 12px;font-size:12.5px;font-weight:700;margin-bottom:10px}
+  .form-error.show{display:block}
+  .receipt{display:none;background:var(--emerald-50);border:1px solid #A7F3D0;border-radius:12px;padding:16px}
+  .receipt.show{display:block}
+  .receipt h4{margin:0 0 4px;font-size:15px;color:var(--emerald-dark)}
+  .receipt .rid{font-family:var(--mono);font-weight:800;font-size:15px}
+  .receipt table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px}
+  .receipt td{padding:4px 0;border-bottom:1px dashed #A7F3D0;vertical-align:top}
+  .receipt td:first-child{color:var(--slate-600);width:38%}
+  ol.flow{margin:8px 0 0;padding-left:20px;font-size:12.5px;color:var(--slate-600);display:grid;gap:8px}
+  ol.flow b{color:var(--navy)}
+  .stage-flow{display:flex;gap:4px;flex-wrap:wrap}
+  .stage{font-size:10.5px;font-weight:800;padding:3px 7px;border-radius:6px;background:var(--slate-100);color:var(--slate-500);white-space:nowrap}
+  .stage.done{background:var(--emerald-50);color:var(--emerald-dark)}
+  .stage.cur{background:var(--amber);color:var(--navy)}
+  .metric-in{width:70px;padding:5px 6px !important;font-size:12px !important;font-family:var(--mono);text-align:right}
+  .src{font-size:11px;color:var(--slate-500);word-break:break-all}
+  footer{border-top:1px solid var(--slate-200);background:#fff;padding:22px 0 30px;font-size:12px;color:var(--slate-500)}
+  footer code{font-family:var(--mono);background:var(--slate-100);padding:1px 5px;border-radius:4px}
+  .foot-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .briefs-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .briefs-grid[hidden]{display:none}
+  .brief{background:var(--slate-50);border:1px solid var(--slate-200);border-left:4px solid var(--navy);border-radius:12px;padding:14px 16px}
+  .brief:nth-child(2){border-left-color:var(--amber)}
+  .brief:nth-child(3){border-left-color:var(--emerald)}
+  .brief:nth-child(4){border-left-color:var(--sky)}
+  .brief-tag{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;background:#fff;border:1px solid var(--slate-200);color:var(--slate-600);padding:3px 8px;border-radius:6px;margin-bottom:7px}
+  .brief h4{margin:0 0 7px;font-size:14px;line-height:1.3}
+  .brief ul{margin:0;padding-left:17px;display:grid;gap:5px;font-size:12.5px;color:var(--slate-600)}
+  .brief ul strong{color:var(--navy)}
+  .brief .ref{margin-top:9px;padding-top:7px;border-top:1px dashed var(--slate-300);font-family:var(--mono);font-size:10px;color:var(--slate-500)}
+  .rb-inputs{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  .rb-inputs .rb-full{grid-column:1/-1}
+  .rb-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--slate-200);font-size:12.5px;color:var(--slate-600)}
+  .rb-row b{font-family:var(--mono);white-space:nowrap;color:var(--navy)}
+  .rb-row.pos b{color:var(--emerald-dark)}
+  .rb-total{margin-top:10px;padding:12px 14px;border-radius:12px;background:#fff;border:2px solid var(--emerald);display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .rb-total .lbl{font-size:12px;font-weight:800;color:var(--emerald-dark)}
+  .rb-total .v{font-family:var(--mono);font-size:24px;font-weight:900;color:var(--emerald-dark);white-space:nowrap}
+  .rb-metric{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .rb-metric .m{background:#fff;border:1px solid var(--slate-200);border-radius:10px;padding:9px 10px}
+  .rb-metric .mk{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--slate-500)}
+  .rb-metric .mv{font-family:var(--mono);font-size:16px;font-weight:900;color:var(--navy)}
+  .rb-res-title{font-size:14px;font-weight:900;margin:0 0 6px}
+  .tabs{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+  .tab{border:1.5px solid var(--slate-300);background:#fff;border-radius:999px;padding:8px 16px;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer;color:var(--slate-600)}
+  .tab.on{border-color:var(--navy);background:var(--navy);color:#fff}
+  @media (max-width:980px){
+    .hero-row,.grid-2,.ma-grid,.tk-grid{grid-template-columns:1fr}
+    .kpi-grid,.tel-grid,.geo-grid{grid-template-columns:1fr 1fr}
+    .briefs-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:700px){
+    .tabnav-in{flex-wrap:wrap;overflow-x:visible;gap:6px;padding-top:8px;padding-bottom:8px}
+    .tablink{flex:1 1 calc(50% - 6px);min-width:0;border:1px solid var(--slate-200);border-radius:10px;padding:8px 6px;font-size:12px;white-space:normal;text-align:center}
+    .tablink.on{border-color:var(--navy);background:var(--navy);color:#fff}
+  }
+  @media (max-width:560px){
+    .container{padding:0 14px}
+    .kpi-grid,.tel-grid,.geo-grid,.seg{grid-template-columns:1fr}
+    .rb-inputs{grid-template-columns:1fr}
+    .engine{padding:16px}
+    .funnel-row{grid-template-columns:96px 1fr 44px 48px;font-size:11px}
+    .brand small{display:none}
+    .topbar-in{min-height:54px;gap:6px}
+    .brand{font-size:12px;gap:6px;flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap}
+    .brand > span:last-child{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .brand-mark{width:30px;height:30px;font-size:16px;border-radius:8px;flex:0 0 auto}
+    .top-actions{gap:4px;flex:0 0 auto}
+    .top-portal{font-size:10.5px;padding:4px 6px;gap:3px}
+    .top-portal .tp-dot,.top-portal .tp-arrow{display:none}
+    .lang-switch button{padding:5px 7px;font-size:11px}
+    .tk-inputs{grid-template-columns:1fr 1fr}
+    .tk-rates{grid-template-columns:1fr}
+    .pi-meta{grid-template-columns:1fr}
+    .tk-amount-row{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+<div class="sticky-top">
+<header class="topbar">
+  <div class="container topbar-in">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">A</span><span>AION Industrial Supply<small data-i18n="brandSub">工厂合作控制台 · Partner Factory Console</small></span></div>
+    <div class="top-actions">
+      <a class="top-portal" id="headerPortalLink" href="https://aion-industrial-supply.vercel.app/" target="_blank" rel="noopener"><span class="tp-dot" aria-hidden="true">●</span> <span data-i18n="headerPortal">买家门户</span> <span class="tp-arrow" aria-hidden="true">↗</span></a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" id="langZh" class="on">中文</button>
+        <button type="button" id="langEn">English</button>
+      </div>
+    </div>
+  </div>
+</header>
+<nav class="tabnav" aria-label="Dashboard sections">
+  <div class="container tabnav-in" role="tablist">
+    <button type="button" class="tablink on" id="tabOverview" role="tab" aria-selected="true" aria-controls="panelOverview" data-action="dash-tab" data-tab="overview"><span class="tab-ico" aria-hidden="true">📊</span><span class="tab-lbl" id="tabLblOverview" data-i18n="tabOverview">概览与买家雷达</span></button>
+    <button type="button" class="tablink" id="tabRfqs" role="tab" aria-selected="false" aria-controls="panelRfqs" data-action="dash-tab" data-tab="rfqs"><span class="tab-ico" aria-hidden="true">💰</span><span class="tab-lbl" id="tabLblRfqs" data-i18n="tabRfqs">报价与出口退税</span></button>
+    <button type="button" class="tablink" id="tabShorts" role="tab" aria-selected="false" aria-controls="panelShorts" data-action="dash-tab" data-tab="shorts"><span class="tab-ico" aria-hidden="true">🎬</span><span class="tab-lbl" id="tabLblShorts" data-i18n="tabShorts">短视频与GEO</span></button>
+    <button type="button" class="tablink" id="tabIntel" role="tab" aria-selected="false" aria-controls="panelIntel" data-action="dash-tab" data-tab="intel"><span class="tab-ico" aria-hidden="true">📰</span><span class="tab-lbl" id="tabLblIntel" data-i18n="tabIntel">行业与竞争动态</span></button>
+  </div>
+</nav>
+</div>
+<div class="engine-banner"><div class="container"><b>AION B2B TRADE &amp; AI OUTREACH ENGINE</b> · <span data-i18n="engineBanner">三大专有引擎：买家雷达 · 精准落地成本与合规 · GEO 搜索与短视频分发</span></div></div>
+
+<main>
+  <div class="container">
+    <div class="tab-panel" id="panelOverview" role="tabpanel" aria-labelledby="tabOverview">
+    <div class="hero-row">
+      <div>
+        <span class="kicker" data-i18n="dashKicker">AION B2B Trade &amp; AI Outreach Engine</span>
+        <h1 data-i18n="dashTitle">工厂合作控制台</h1>
+        <p class="sub" data-i18n="dashSub">这是 AION 专有的海外 B2B 获客与成交引擎 — 不是通用网站模板。买家用它获得毫秒级 HS 编码报价，工厂用它查看实时询盘、佣金台账和 YouTube Shorts 生产队列。</p>
+      </div>
+      <div class="card portal-card">
+        <div>
+          <div class="portal-label" data-i18n="portalLabel">海外 B2B 买家门户（已上线）</div>
+          <a class="portal-url" id="portalLink" href="https://aion-industrial-supply.vercel.app/" target="_blank" rel="noopener">aion-industrial-supply.vercel.app</a>
+          <div class="status-row"><span class="pill live">● <span data-i18n="liveBadge">实时</span></span><span class="pill" data-i18n="portalStatus">静态 HTTPS · 全球 CDN · 零后端依赖</span><span class="pill" id="geoScorePill">GEO —</span></div>
+        </div>
+        <div class="status-row" style="margin-bottom:0">
+          <a class="btn btn-emerald btn-sm" id="openPortalBtn" href="https://aion-industrial-supply.vercel.app/" target="_blank" rel="noopener" data-i18n="openPortal">打开买家门户 →</a>
+          <button type="button" class="btn btn-ghost btn-sm" id="copyPortalBtn" data-i18n="copyPortal">复制链接</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi"><div class="k" data-i18n="kpiRfqs">已捕获询盘 (RFQ)</div><div class="v" id="kpiRfqCount">0</div><div class="s" data-i18n="kpiLiveNote">实时 · 保存在此浏览器</div></div>
+      <div class="kpi"><div class="k" data-i18n="kpiPipeline">实时订单管道金额</div><div class="v" id="kpiPipeline">$0.00</div><div class="s" data-i18n="kpiPipelineNote">商品 + 定制金额 (USD)</div></div>
+      <div class="kpi"><div class="k" data-i18n="kpiCommission">10% 合作佣金</div><div class="v" id="kpiCommission">$0.00</div><div class="s" data-i18n="kpiCommissionNote">按实时询盘自动计算</div></div>
+      <div class="kpi"><div class="k" data-i18n="kpiGeo">GEO 就绪度</div><div class="v" id="kpiGeo">—</div><div class="s" data-i18n="kpiGeoNote">JSON-LD · llms.txt · sitemap · robots</div></div>
+    </div>
+
+    <!-- TARGET MARKET ALIGNMENT: AION RECOMMENDED vs FACTORY PREFERRED -->
+    <section class="engine" id="marketAlignment">
+      <div class="engine-head">
+        <span class="engine-num">RADAR TARGETING</span>
+        <h2 data-i18n="maTitle">目标市场对齐 · AION 推荐市场 vs 工厂偏好市场</h2>
+        <span class="pill amber" data-i18n="maBadge">买家雷达定向</span>
+      </div>
+      <p class="engine-desc" data-i18n="maDesc">AI Buyer Radar 优先开发工厂勾选或添加的市场；左侧推荐市场由 AION 基于可核验的法规与产业结构给出，仅供工厂参考。工厂偏好实时保存在本浏览器（aion_factory_preferred_markets_v1）。</p>
+      <div class="ma-grid">
+        <div class="card" style="margin-bottom:0">
+          <div class="card-head">
+            <h3 data-i18n="maRecTitle">AION 推荐市场（AI 推荐高潜市场）</h3>
+            <span class="pill" data-i18n="maRecPill">只读 · READ ONLY</span>
+          </div>
+          <div id="maRecommended"></div>
+        </div>
+        <div class="card" style="margin-bottom:0">
+          <div class="card-head">
+            <h3 data-i18n="maPrefTitle">工厂偏好市场（勾选 / 添加）</h3>
+            <span class="spacer"></span>
+            <span class="pill" id="maSavedPill" aria-live="polite">—</span>
+          </div>
+          <p class="note" style="margin:0 0 10px" data-i18n="maPrefDesc">勾选预设国家，或输入其他国家并添加；备注也会保存。AI Buyer Radar 将优先开发这些地区。</p>
+          <div class="ma-priority" id="maPriorityLine"></div>
+          <div class="field-label" data-i18n="maPresetLabel">预设市场 Presets</div>
+          <div class="ma-presets" id="maPresets"></div>
+          <div class="field">
+            <label for="maCustom" data-i18n="maCustomLabel">添加其他国家 / 地区（回车或点 + 添加）</label>
+            <div class="ma-custom-row">
+              <input type="text" id="maCustom" maxlength="60" data-i18n-placeholder="maCustomPh" placeholder="例如：Nigeria / Vietnam / Poland">
+              <button type="button" class="btn btn-ghost btn-sm" data-action="ma-add-custom" data-i18n="maAddBtn">+ 添加</button>
+            </div>
+            <div class="ma-custom-list" id="maCustomList"></div>
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label for="maNotes" data-i18n="maNotesLabel">偏好备注（选填）</label>
+            <textarea id="maNotes" rows="2" maxlength="500" data-i18n-placeholder="maNotesPh" placeholder="例如：优先美国 3PL；日本只做激光线投影灯；欧盟需要 CE/EMC 文件"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENGINE 01 -->
+    <section class="engine" id="engineBuyerRadar">
+      <div class="engine-head">
+        <span class="engine-num">ENGINE 01</span>
+        <h2 data-i18n="e1Title">AION Buyer Radar Engine · 买家雷达引擎</h2>
+        <span class="pill engine">PROPRIETARY</span>
+        <span class="pill demo" data-i18n="pilotBadge">DEMO / PILOT PREVIEW</span>
+        <span class="pill violet" id="radarPriorityPill">—</span>
+      </div>
+      <p class="engine-desc" data-i18n="e1Desc">AI 驱动的海外 B2B 买家定向与触达遥测：按行业细分追踪验证邮箱送达 → 打开 → 门户点击 → 询盘转化。以下为试点预览样例数据，正式外发启动后由实时遥测替换。</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head"><h3 data-i18n="e1Funnel">已验证触达漏斗</h3><span class="pill demo" data-i18n="demoTag">DEMO / PILOT</span></div>
+          <div id="funnel"></div>
+          <p class="note" data-i18n="e1Note">样例数据：600 家目标买家（美国 3PL 仓储 / 叉车经销商 / 重型制造）。买家门户内真实提交的 RFQ 会立即出现在 ENGINE 02 的实时询盘表中。</p>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3 data-i18n="e1Segments">目标行业细分</h3><span class="pill demo" data-i18n="demoTag2">DEMO / PILOT PREVIEW</span></div>
+          <div class="tbl-wrap"><table class="tbl" id="segmentTable"></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAPTURED BUYER INQUIRIES (AI Advisor chat log) -->
+    <div class="tab-panel-chat">
+      <div class="card">
+        <div class="card-head">
+          <h3 data-i18n="chatTitle">Captured Buyer Inquiries（AI Advisor 咨询记录）</h3>
+          <span class="pill live">● <span data-i18n="browserLive2">LIVE · 此浏览器</span></span>
+          <span class="spacer"></span>
+          <span class="pill" id="chatCountPill">CHAT 0</span>
+        </div>
+        <div class="tbl-wrap"><table class="tbl" id="chatTable"></table></div>
+        <p class="note" id="chatNote" data-i18n="chatEmpty"></p>
+      </div>
+    </div>
+    </div><!-- /panelOverview -->
+
+    <div class="tab-panel" id="panelRfqs" role="tabpanel" aria-labelledby="tabRfqs" hidden>
+    <!-- ENGINE 02 -->
+    <section class="engine" id="engineLandedCost">
+      <div class="engine-head">
+        <span class="engine-num">ENGINE 02</span>
+        <h2 data-i18n="e2Title">AION Precision Landed-Cost &amp; Compliance Engine · 精准落地成本与合规引擎</h2>
+        <span class="pill engine">PROPRIETARY</span>
+        <span class="pill live">● <span data-i18n="liveBadge2">实时引擎</span></span>
+      </div>
+      <p class="engine-desc" data-i18n="e2Desc">HS 编码映射（8512.20 / 8531.80）→ 重量运费阶梯 → 到岸国关税与增值税矩阵 → 正式 RFQ-YYYYMMDD-XXXX 形式发票追踪 → 10% 合作佣金台账。所有数据 100% 静态计算，无服务器依赖。</p>
+      <div class="chips" id="hsChips"></div>
+      <div class="tel-grid" id="engine2Telemetry"></div>
+      <div class="card">
+        <div class="card-head">
+          <h3 data-i18n="liveRfqTitle">实时询盘（Live RFQ Leads）</h3>
+          <span class="pill live">● <span data-i18n="browserLive">LIVE · 此浏览器</span></span>
+          <span class="spacer"></span>
+          <button type="button" class="btn btn-ghost btn-sm" id="refreshLeadsBtn">↻ <span data-i18n="refresh">刷新</span></button>
+        </div>
+        <div class="tbl-wrap"><table class="tbl" id="rfqTable"></table></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h3 data-i18n="ledgerTitle">佣金与线索归属台账（Commission &amp; Lead Attribution Ledger）</h3>
+          <span class="pill" data-i18n="commissionNote">10% ×（商品 + 定制）</span>
+        </div>
+        <div class="tbl-wrap"><table class="tbl" id="ledgerTable"></table></div>
+        <p class="note" id="ledgerNote"></p>
+      </div>
+    </section>
+
+    <!-- CHINA EXPORT TAX REBATE & NET RMB PROFIT CALCULATOR -->
+    <section class="engine" id="rebateCalc">
+      <div class="engine-head">
+        <span class="engine-num">FINANCE</span>
+        <h2 data-i18n="rbTitle">中国出口退税 · 增值税与实际净利自动测算</h2>
+        <span class="pill amber" data-i18n="rbBadge">工厂视角 · Factory view</span>
+      </div>
+      <p class="engine-desc" data-i18n="rbDesc">输入含税出厂价、增值税率、出口退税率与汇率，自动算出不含税成本、预计出口退税、USD 收入、AION 佣金、B2B 方案月费，以及实际到手净利润（¥）与净利率。</p>
+      <div class="grid-2">
+        <div class="card soft" style="margin-bottom:0">
+          <div class="rb-inputs">
+            <div class="field"><label for="rbProduct" data-i18n="rbProduct">产品（自动带入 USD FOB 阶梯价）</label><select id="rbProduct"></select></div>
+            <div class="field"><label for="rbQty" data-i18n="rbQty">订单数量 (Qty)</label><input type="number" id="rbQty" min="1" step="1" value="30"></div>
+            <div class="field"><label for="rbUnitCost" data-i18n="rbUnitCost">含税出厂价（RMB / 件）</label><input type="number" id="rbUnitCost" min="0" step="1" value="380"><div class="file-info" data-i18n="rbCostHint">示例值 · 请改为工厂实际含税出厂价</div></div>
+            <div class="field"><label for="rbUsd" data-i18n="rbUsd">USD FOB 单价（自动代入阶梯价）</label><input type="number" id="rbUsd" min="0" step="0.01" value="64"></div>
+            <div class="field"><label for="rbVat" data-i18n="rbVat">增值税率 VAT</label><select id="rbVat"><option value="0.13">13%</option><option value="0.09">9%</option><option value="0.06">6%</option><option value="0">0%</option></select></div>
+            <div class="field"><label for="rbRebate" data-i18n="rbRebate">出口退税率（参考）</label><select id="rbRebate"><option value="0.13">13%</option><option value="0.09">9%</option><option value="0.06">6%</option><option value="0">0%</option></select></div>
+            <div class="field"><label for="rbFx" data-i18n="rbFx">USD / RMB 汇率</label><input type="number" id="rbFx" min="1" step="0.01" value="7.20"></div>
+            <div class="field"><label for="rbCommission" data-i18n="rbCommission">AION 佣金 (%)</label><input type="number" id="rbCommission" min="0" max="100" step="0.5" value="10"></div>
+            <div class="field rb-full"><label for="rbPlan" data-i18n="rbPlan">B2B 方案</label><select id="rbPlan"><option value="0" data-i18n="rbPlanNone">不计入方案月费</option><option value="4999" data-i18n="rbPlan4999">B2B 方案 ¥4,999/月（本单全额计入）</option></select></div>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:0;background:linear-gradient(160deg,#FFFFFF 0%,#ECFDF5 100%);border-color:#A7F3D0">
+          <div id="rbResults"></div>
+        </div>
+      </div>
+      <p class="note" data-i18n="rbNote">公式：不含税成本 = 含税出厂价 ÷ (1 + 增值税率)；预计出口退税 = 不含税成本 × 出口退税率（即 含税价 ÷ (1 + VAT) × 退税率）；净利 = USD 收入 × 汇率 − 含税出厂价 − AION 佣金 − 方案月费 + 预计退税。退税率仅为参考值（按 HS 编码确认），实际退税以海关报关单、增值税专用发票及税务机关“免抵退”核定为准——请与工厂报关行 / 税务师确认。</p>
+    </section>
+
+    <!-- COUNTRY-BY-COUNTRY EXPORT LANDED PRICE, DUTY & TAX COMPARISON (linked to the calculator above) -->
+    <section class="engine" id="countryCompare">
+      <div class="engine-head">
+        <span class="engine-num">EXPORT LANDED COST</span>
+        <h2 data-i18n="ccTitle">各国出口落地价 · 关税与税费对比</h2>
+        <span class="pill amber" data-i18n="ccBadge">参考估算 · Reference</span>
+        <span class="pill" id="ccBasisPill">—</span>
+      </div>
+      <p class="engine-desc" data-i18n="ccDesc">与上方退税计算器联动：按所选产品与数量，复用买家门户同一套报价规则（Air Express 运费阶梯、HS 8512.20 / 8531.80 关税表、VAT/GST 与清关费），对比 7 个主要出口市场（含韩国、日本）的到岸 DDP 单价与总价。关税与税费为参考估算，以正式报关单与形式发票为准。</p>
+      <div class="tbl-wrap"><table class="tbl cc-tbl" id="ccTable"></table></div>
+      <p class="note" id="ccNote" data-i18n="ccNoteText">参考估算 · 按 HS 8512.20 / 8531.80（中国原产，2026 关税率）与 Air Express 计算；不含激光刻字与 OEM 包装（可在买家门户自定义）。增值税/GST 对已注册企业通常可抵扣或退税，已在表中标注。</p>
+    </section>
+
+    <!-- FACTORY BOSS EXPORT TOOLKIT (Tab 2 quick tools, zero external network dependencies) -->
+    <section class="engine" id="bossToolkit">
+      <div class="engine-head">
+        <span class="engine-num">TOOLKIT</span>
+        <h2 data-i18n="tkTitle">🧰 老板百宝箱 · Factory Boss Export Toolkit</h2>
+        <span class="pill amber" data-i18n="tkBadge">零外部依赖 · Offline-ready</span>
+      </div>
+      <p class="engine-desc" data-i18n="tkDesc">工厂老板每天都用得到的 4 个出口小工具：多币种汇率换算与人民币升值利润敏感度、航空体积重与 20GP/40HQ 装箱计算、全球买家实时当地时间（营业时间 09:00–17:30）、以及一键英文形式发票（PI）生成打印。全部在浏览器本地计算，不请求任何外部网络。</p>
+      <div class="tk-grid">
+
+        <!-- 1. Multi-Currency Export Converter -->
+        <div class="card tk-card" id="tkCurrencyCard">
+          <div class="card-head"><h3 data-i18n="tkCurTitle">💱 多币种汇率换算</h3><span class="pill" data-i18n="tkCurPill">可编辑汇率</span></div>
+          <div class="tk-rates" id="tkRates"></div>
+          <div class="field tk-amount-row">
+            <div style="flex:0 0 130px"><label for="tkConvAmount" data-i18n="tkCurAmount">金额</label><input type="number" id="tkConvAmount" min="0" step="any" value="10000"></div>
+            <div style="flex:1;min-width:0"><label for="tkConvFrom" data-i18n="tkCurFrom">币种</label><select id="tkConvFrom"><option value="CNY">CNY — 人民币 ¥</option><option value="USD">USD — 美元 $</option><option value="EUR">EUR — 欧元 €</option><option value="GBP">GBP — 英镑 £</option><option value="CAD">CAD — 加元 C$</option><option value="AUD">AUD — 澳元 A$</option><option value="KRW">KRW — 韩元 ₩</option><option value="JPY">JPY — 日元 ¥</option></select></div>
+          </div>
+          <div class="tk-out" id="tkConvOut"></div>
+          <div class="ma-priority" id="tkSensitivity" style="margin:10px 0 0"></div>
+        </div>
+
+        <!-- 2. Volumetric Weight & Container Load Calculator -->
+        <div class="card tk-card" id="tkLogisticsCard">
+          <div class="card-head"><h3 data-i18n="tkLogiTitle">📦 航空体积重与集装箱装箱计算</h3><span class="pill" data-i18n="tkLogiPill">CBM · 20GP / 40HQ</span></div>
+          <div class="tk-inputs">
+            <div class="field"><label for="tkLen" data-i18n="tkLen">纸箱长 L (cm)</label><input type="number" id="tkLen" min="0" step="any" value="60"></div>
+            <div class="field"><label for="tkWid" data-i18n="tkWid">宽 W (cm)</label><input type="number" id="tkWid" min="0" step="any" value="40"></div>
+            <div class="field"><label for="tkHgt" data-i18n="tkHgt">高 H (cm)</label><input type="number" id="tkHgt" min="0" step="any" value="40"></div>
+            <div class="field"><label for="tkGross" data-i18n="tkGross">每箱毛重 (kg)</label><input type="number" id="tkGross" min="0" step="any" value="12"></div>
+            <div class="field"><label for="tkUnits" data-i18n="tkUnits">每箱件数 (pcs)</label><input type="number" id="tkUnits" min="0" step="1" value="2"></div>
+            <div class="field"><label for="tkCartons" data-i18n="tkCartons">总箱数 (cartons)</label><input type="number" id="tkCartons" min="0" step="1" value="10"></div>
+          </div>
+          <div class="tk-out" id="tkLogiOut"></div>
+        </div>
+
+        <!-- 3. Live Global Buyer World Clocks -->
+        <div class="card tk-card" id="tkClocksCard">
+          <div class="card-head"><h3 data-i18n="tkClockTitle">🌐 海外买家实时当地时间</h3><span class="pill" data-i18n="tkClockPill">营业时间 09:00–17:30</span></div>
+          <div id="tkClocks"></div>
+        </div>
+
+        <!-- 4. 1-Click English Proforma Invoice Generator -->
+        <div class="card tk-card" id="tkProformaCard">
+          <div class="card-head"><h3 data-i18n="tkPiTitle">🧾 一键英文形式发票（PI）生成器</h3><span class="pill" data-i18n="tkPiPill">Printable English PI</span></div>
+          <p class="note" style="margin:0 0 10px" data-i18n="tkPiDesc">读取上方所选产品、数量与价格（FOB 单价与 DDP/FOB 到岸价），填入买家名称即可生成可打印的英文 Proforma Invoice。</p>
+          <div class="tk-inputs">
+            <div class="field" style="grid-column:1/-1"><label for="tkBuyerName" data-i18n="tkBuyer">买家名称 Buyer name</label><input type="text" id="tkBuyerName" maxlength="80" placeholder="e.g. Midwest 3PL Logistics Inc."></div>
+            <div class="field"><label for="tkPiTerm" data-i18n="tkPiTermLbl">贸易条款 Incoterm</label><select id="tkPiTerm"><option value="DDP">DDP — Delivered Duty Paid</option><option value="FOB">FOB — Shenzhen / Guangzhou</option></select></div>
+            <div class="field"><label for="tkPiDest" data-i18n="tkPiDestLbl">DDP 目的地 Destination</label><select id="tkPiDest"></select></div>
+          </div>
+          <div class="tk-pi-actions"><button type="button" class="btn btn-emerald btn-sm" data-action="tk-print-pi" data-i18n="tkPiPrint">🖨 打印 / 保存英文 PI (PDF)</button><span class="note" style="margin:0" data-i18n="tkPiHint">打印仅输出 PI 单据 · window.print()</span></div>
+          <div id="piPreview" class="pi-doc"></div>
+        </div>
+
+      </div>
+    </section>
+
+    </div><!-- /panelRfqs -->
+
+    <div class="tab-panel" id="panelShorts" role="tabpanel" aria-labelledby="tabShorts" hidden>
+    <!-- ENGINE 03 -->
+    <section class="engine" id="engineGeoShorts">
+      <div class="engine-head">
+        <span class="engine-num">ENGINE 03</span>
+        <h2 data-i18n="e3Title">AION GEO-Search &amp; Shorts Distribution Engine · GEO 搜索与短视频分发引擎</h2>
+        <span class="pill engine">PROPRIETARY</span>
+      </div>
+      <p class="engine-desc" data-i18n="e3Desc">让 AI 搜索引擎优先读取并推荐买家门户：JSON-LD 结构化数据、/llms.txt AI 爬虫索引、sitemap.xml、robots.txt 全部自动验证；下方同时连接工厂原始视频 → 英文 YouTube Shorts 生产与上传流水线。</p>
+      <div class="geo-grid" id="geoChecks"></div>
+      <div class="card" id="videoModule">
+        <div class="card-head">
+          <h3 data-i18n="vTitle">Factory Video Submission for YouTube Shorts · 工厂产品视频提交</h3>
+          <span class="pill amber" data-i18n="vSub">上传产品原视频 → AION 制作英文 YouTube Shorts</span>
+        </div>
+        <p class="engine-desc" data-i18n="vDesc">工厂上传本地视频文件，或粘贴百度网盘 / 1688 / 微信 / Google Drive 链接，选择对应产品后提交，即进入 AION Shorts 生产队列（本浏览器实时保存，并与下方流水线联动）。</p>
+        <div class="grid-2">
+          <form id="videoForm" novalidate>
+            <div class="field">
+              <label for="vProduct" data-i18n="vProduct">目标产品</label>
+              <select id="vProduct"></select>
+            </div>
+            <div class="field">
+              <span class="field-label" data-i18n="vSource">视频来源</span>
+              <div class="seg">
+                <label id="vFileWrap" class="on"><input type="radio" name="vsrc" id="vModeFile" value="file" checked><strong data-i18n="vLocal">本地上传文件</strong><span data-i18n="vLocalHint">手机或电脑中的视频文件</span></label>
+                <label id="vLinkWrap"><input type="radio" name="vsrc" id="vModeLink" value="link"><strong data-i18n="vLinkMode">粘贴视频链接</strong><span data-i18n="vLinkHint">百度网盘 / 1688 / 微信 / Google Drive</span></label>
+              </div>
+            </div>
+            <div class="field" id="vFileField">
+              <label for="vFile" data-i18n="vFile">产品原始视频文件</label>
+              <input type="file" id="vFile" accept="video/*">
+              <div class="file-info" id="vFileInfo"></div>
+              <video id="vPreview" controls hidden></video>
+            </div>
+            <div class="field" id="vLinkField" hidden>
+              <label for="vLink" data-i18n="vLink">视频链接</label>
+              <input type="url" id="vLink" placeholder="Baidu Netdisk / 1688 / WeChat / Google Drive link">
+              <select id="vLinkType" style="margin-top:8px" aria-label="Link type">
+                <option value="Baidu Netdisk" data-i18n="ltBaidu">百度网盘 Baidu Netdisk</option>
+                <option value="1688" data-i18n="lt1688">1688</option>
+                <option value="WeChat" data-i18n="ltWeChat">微信 WeChat</option>
+                <option value="Google Drive" data-i18n="ltDrive">Google Drive</option>
+                <option value="Other" data-i18n="ltOther">其他 Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="vNotes" data-i18n="vNotes">给 AION 剪辑师的备注（选填）</label>
+              <textarea id="vNotes" rows="3" data-i18n-placeholder="vNotesPh" placeholder="例如：重点展示三摄像头、语音报警、红色警示线；希望出现英文标题…"></textarea>
+            </div>
+            <div class="form-error" id="vError"></div>
+            <button type="submit" class="btn btn-emerald" id="vSubmit" data-i18n="vSubmit">提交至 AION Shorts 生产队列</button>
+          </form>
+          <div>
+            <div class="receipt" id="vReceipt"></div>
+            <div class="card soft" style="margin-bottom:0">
+              <div class="card-head"><h3 data-i18n="vFlowTitle">Shorts 生产流程</h3></div>
+              <ol class="flow">
+                <li><b data-i18n="stage0">① 收到原始视频 Raw Video Received</b><br><span data-i18n="stage0d">工厂上传 / 链接进入 AION Shorts 生产队列</span></li>
+                <li><b data-i18n="stage1">② 英文配音与字幕剪辑 English Voiceover &amp; Subtitles Editing</b><br><span data-i18n="stage1d">AION 用实拍原片剪辑 1080×1920 英文短视频、配音与字幕</span></li>
+                <li><b data-i18n="stage2">③ 发布至 YouTube Shorts Published on YouTube Shorts</b><br><span data-i18n="stage2d">发布并追踪观看量与门户点击</span></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h3 data-i18n="pipeTitle">Shorts 生产与 YouTube 上传流水线</h3>
+          <span class="pill demo" data-i18n="pipeTag">DEMO / PILOT PREVIEW + LIVE</span>
+          <span class="spacer"></span>
+          <span class="pill" id="queueCountPill">QUEUE 0</span>
+        </div>
+        <div class="tbl-wrap"><table class="tbl" id="shortsPipeline"></table></div>
+        <p class="note" data-i18n="pipeNote">样例行为试点预览数据（DEMO / PILOT PREVIEW）；工厂新提交的视频会保存在此浏览器（localStorage: aion_shorts_queue_v1），以 LIVE 标记出现在表格顶部，并可按阶段推进、填写观看与点击数据。</p>
+      </div>
+    </section>
+
+    </div><!-- /panelShorts -->
+
+    <div class="tab-panel" id="panelIntel" role="tabpanel" aria-labelledby="tabIntel" hidden>
+    <!-- GLOBAL INDUSTRY INTELLIGENCE & COMPLIANCE BRIEFS -->
+    <section class="engine" id="industryIntel">
+      <div class="engine-head">
+        <span class="engine-num">INTEL</span>
+        <h2 data-i18n="biTitle">行业情报与同业出海动态 · Industry Intelligence &amp; Competitor Watch</h2>
+        <span class="pill engine">VERIFIED STANDARDS · MARKET INTEL</span>
+      </div>
+      <p class="engine-desc" data-i18n="biDesc">两个标签页：全球安全法规与买家趋势（OSHA、IEC 60825-1、欧盟机械法规 2023/1230、美欧英关税变化），以及中国同业出海竞争动态（广东/江苏同行平台定价、展会渠道、产品升级方向、GEO 独立站）——只写可核验的标准条文与市场观察，不编造新闻日期或统计数字。</p>
+      <div class="tabs" role="tablist" aria-label="Industry intelligence tabs">
+        <button type="button" class="tab on" id="intelTabRegs" role="tab" aria-selected="true" data-action="intel-tab" data-tab="regs" data-i18n="biTab1">全球安全法规与买家趋势</button>
+        <button type="button" class="tab" id="intelTabComp" role="tab" aria-selected="false" data-action="intel-tab" data-tab="comp" data-i18n="biTab2">中国同业出海竞争动态</button>
+      </div>
+      <div class="briefs-grid" id="briefsGrid"></div>
+      <div class="briefs-grid" id="competitorGrid" hidden></div>
+      <p class="note" data-i18n="biFoot">核验日期：2026-12-21 · 参考 29 CFR 1910.178、IEC 60825-1、Regulation (EU) 2023/1230、2026 US HTS Rev. 24、EU TARIC、UK Trade Tariff；同业价格区间来自 Alibaba.com / Made-in-China 公开挂牌，报价前请实时核对。仅供信息参考，不构成法律或海关意见。</p>
+    </section>
+    </div><!-- /panelIntel -->
+  </div>
+</main>
+
+<footer>
+  <div class="container foot-row">
+    <span>© 2026 AION Industrial Supply · <span data-i18n="footerNote">AION B2B Trade &amp; AI Outreach Engine — Partner Factory Console</span></span>
+    <span data-i18n="footerKeys">本地存储键：aion_b2b_rfq_leads_v1 · aion_b2b_quotes_v1 · aion_shorts_queue_v1</span>
+  </div>
+</footer>
+
+<script>
+var PORTAL_URL = (function () {
+  try {
+    if (typeof location !== "undefined" && location.host && /\.github\.io$/i.test(location.host)) {
+      return location.protocol + "//" + location.host + location.pathname.replace(/[^\/]*$/, "");
+    }
+  } catch (e) { }
+  return "https://aion-industrial-supply.vercel.app/";
+})();
+var SALES_EMAIL = "tnc.studio1@gmail.com";
+var LEADS_KEY = "aion_b2b_rfq_leads_v1";
+var QUOTES_KEY = "aion_b2b_quotes_v1";
+var CHAT_KEY = "aion_b2b_chat_inquiries_v1";
+var QUEUE_KEY = "aion_shorts_queue_v1";
+var LANG_KEY = "aion_dashboard_lang_v1";
+var ENGINE_ID = "AION-LCE-2026.12";
+var ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+
+var I18N = {
+  zh: {
+    docTitle: "AION 工厂合作控制台 — B2B 贸易与 AI 获客引擎",
+    brandSub: "工厂合作控制台 · Partner Factory Console",
+    engineBanner: "三大专有引擎：买家雷达 · 精准落地成本与合规 · GEO 搜索与短视频分发",
+    headerPortal: "买家门户",
+    tabOverview: "概览与买家雷达",
+    tabRfqs: "报价与出口退税",
+    tabShorts: "短视频与GEO",
+    tabIntel: "行业与竞争动态",
+    maTitle: "目标市场对齐 · AION 推荐市场 vs 工厂偏好市场",
+    maBadge: "买家雷达定向",
+    maDesc: "AI Buyer Radar 优先开发工厂勾选或添加的市场；左侧推荐市场由 AION 基于可核验的法规与产业结构给出，仅供工厂参考。工厂偏好实时保存在本浏览器（aion_factory_preferred_markets_v1）。",
+    maRecTitle: "AION 推荐市场（AI 推荐高潜市场）",
+    maRecPill: "只读 · READ ONLY",
+    maPrefTitle: "工厂偏好市场（勾选 / 添加）",
+    maPrefDesc: "勾选预设国家，或输入其他国家并添加；备注也会保存。AI Buyer Radar 将优先开发这些地区。",
+    maPresetLabel: "预设市场 Presets",
+    maCustomLabel: "添加其他国家 / 地区（回车或点 + 添加）",
+    maCustomPh: "例如：Nigeria / Vietnam / Poland",
+    maAddBtn: "+ 添加",
+    maNotesLabel: "偏好备注（选填）",
+    maNotesPh: "例如：优先美国 3PL；日本只做激光线投影灯；欧盟需要 CE/EMC 文件",
+    maSaved: "✓ 已保存",
+    maAutoSave: "自动保存到本浏览器",
+    maPriority: "买家雷达优先市场：",
+    maPriorityNone: "未设置工厂偏好 — 买家雷达暂按 AION 推荐市场开发。",
+    maCustomEmpty: "暂未添加自定义国家。",
+    maRemove: "移除",
+    maRadarDefault: "按 AI 推荐市场",
+    maRadarPriority: "优先市场：",
+    ccTitle: "各国出口落地价 · 关税与税费对比",
+    ccBadge: "参考估算 · Reference",
+    ccDesc: "与上方退税计算器联动：按所选产品与数量，复用买家门户同一套报价规则（Air Express 运费阶梯、HS 8512.20 / 8531.80 关税表、VAT/GST 与清关费），对比 7 个主要出口市场（含韩国、日本）的到岸 DDP 单价与总价。关税与税费为参考估算，以正式报关单与形式发票为准。",
+    ccNoteText: "参考估算 · 按 HS 8512.20 / 8531.80（中国原产，2026 关税率）与 Air Express 计算；不含激光刻字与 OEM 包装（可在买家门户自定义）。增值税/GST 对已注册企业通常可抵扣或退税，已在表中标注。",
+    ccCols: "国家 / 市场|Air DDP 运费|进口关税税率与估算关税|VAT / GST 税率（可抵扣说明）|买家最终 DDP 到岸价（USD/件 · 总价）",
+    ccBasisNone: "请在上方计算器选择 4 款核心产品之一（自定义产品不参与对比）",
+    ccWeight: "计费重量",
+    ccTotal: "总价",
+    ccNetAfterVat: "可抵扣税额后净成本：",
+    ccMinCharge: "最低运费",
+    ccTotalDuty: "关税+杂费",
+    ccRecoverable: "✓ 可抵扣（VAT/GST 注册企业）",
+    ccNotRecoverable: "不可抵扣 / 不适用",
+    ccNoVat: "无进口 VAT / GST",
+    ccUsNote: "无联邦进口 VAT/GST（州使用税可能适用）",
+    ccLowValue: "低值规则适用",
+    ccPerUnit: "/件",
+    ccVatRate: "税率",
+    tkTitle: "🧰 老板百宝箱 · Factory Boss Export Toolkit",
+    tkBadge: "零外部依赖 · Offline-ready",
+    tkDesc: "工厂老板每天都用得到的 4 个出口小工具：多币种汇率换算与人民币升值利润敏感度、航空体积重与 20GP/40HQ 装箱计算、全球买家实时当地时间（营业时间 09:00–17:30）、以及一键英文形式发票（PI）生成打印。全部在浏览器本地计算，不请求任何外部网络。",
+    tkCurTitle: "💱 多币种汇率换算",
+    tkCurPill: "可编辑汇率",
+    tkCurAmount: "金额",
+    tkCurFrom: "币种",
+    tkSensText: "若人民币升值 ¥0.10（USD/RMB {fx} → {fx2}）：本单净利润 {base} → {appr}（{delta}，{pct}）",
+    tkLogiTitle: "📦 航空体积重与集装箱装箱计算",
+    tkLogiPill: "CBM · 20GP / 40HQ",
+    tkLen: "纸箱长 L (cm)",
+    tkWid: "宽 W (cm)",
+    tkHgt: "高 H (cm)",
+    tkGross: "每箱毛重 (kg)",
+    tkUnits: "每箱件数 (pcs)",
+    tkCartons: "总箱数 (cartons)",
+    tkVolPer: "航空体积重（每箱）",
+    tkVolFormula: "L×W×H ÷ 5000",
+    tkChargePer: "计费重（每箱）",
+    tkChargeNote: "max(实际毛重, 体积重)",
+    tkTotalCharge: "总计费重",
+    tkTotalWeightNote: "实际 {a} kg · 体积 {v} kg",
+    tkCbmPer: "单箱体积",
+    tkCbmTotal: "总体积 (CBM)",
+    tkTotalPcs: "总件数",
+    tkCap20: "20GP (28 CBM) 可装",
+    tkCap40: "40HQ (68 CBM) 可装",
+    tkCapNote: "{n} 箱/柜 · 本单需 {c} 个",
+    tkClockTitle: "🌐 海外买家实时当地时间",
+    tkClockPill: "营业时间 09:00–17:30",
+    tkOpen: "营业中",
+    tkClosed: "非营业时间",
+    tkWeekend: "周末休息",
+    tkPiTitle: "🧾 一键英文形式发票（PI）生成器",
+    tkPiPill: "Printable English PI",
+    tkPiDesc: "读取上方所选产品、数量与价格（FOB 单价与 DDP/FOB 到岸价），填入买家名称即可生成可打印的英文 Proforma Invoice。",
+    tkBuyer: "买家名称 Buyer name",
+    tkPiTermLbl: "贸易条款 Incoterm",
+    tkPiDestLbl: "DDP 目的地 Destination",
+    tkPiPrint: "🖨 打印 / 保存英文 PI (PDF)",
+    tkPiHint: "打印仅输出 PI 单据 · window.print()",
+    tkPiEmpty: "请先在上方计算器选择 4 款核心产品之一，再生成 PI。",
+    dashKicker: "AION B2B Trade & AI Outreach Engine",
+    dashTitle: "工厂合作控制台",
+    dashSub: "这是 AION 专有的海外 B2B 获客与成交引擎 — 不是通用网站模板。买家用它获得毫秒级 HS 编码报价，工厂用它查看实时询盘、佣金台账和 YouTube Shorts 生产队列。",
+    portalLabel: "海外 B2B 买家门户（已上线）",
+    portalStatus: "静态 HTTPS · 全球 CDN · 零后端依赖",
+    openPortal: "打开买家门户 →",
+    copyPortal: "复制链接",
+    copied: "✓ 已复制",
+    liveBadge: "实时",
+    liveBadge2: "实时引擎",
+    kpiRfqs: "已捕获询盘 (RFQ)",
+    kpiLiveNote: "实时 · 保存在此浏览器",
+    kpiPipeline: "实时订单管道金额",
+    kpiPipelineNote: "商品 + 定制金额 (USD)",
+    kpiCommission: "10% 合作佣金",
+    kpiCommissionNote: "按实时询盘自动计算",
+    kpiGeo: "GEO 就绪度",
+    kpiGeoNote: "JSON-LD · llms.txt · sitemap · robots",
+    e1Title: "AION Buyer Radar Engine · 买家雷达引擎",
+    pilotBadge: "DEMO / PILOT PREVIEW",
+    demoTag: "DEMO / PILOT",
+    demoTag2: "DEMO / PILOT PREVIEW",
+    e1Desc: "AI 驱动的海外 B2B 买家定向与触达遥测：按行业细分追踪验证邮箱送达 → 打开 → 门户点击 → 询盘转化。以下为试点预览样例数据，正式外发启动后由实时遥测替换。",
+    e1Funnel: "已验证触达漏斗",
+    e1Note: "样例数据：600 家目标买家（美国 3PL 仓储 / 叉车经销商 / 重型制造）。买家门户内真实提交的 RFQ 会立即出现在 ENGINE 02 的实时询盘表中。",
+    e1Segments: "目标行业细分",
+    f1: "已联系 Contacted", f2: "邮箱验证送达 Verified Delivery", f3: "邮件打开 Opens", f4: "门户点击 Portal Clicks", f5: "捕获询盘 RFQ Captured", f6: "申请样品 Samples",
+    s1: "美国 3PL 仓储 US 3PL Warehouses", s2: "叉车经销商 Forklift Dealers", s3: "重型制造 Heavy Manufacturing",
+    colSeg: "行业细分", colContacted: "已联系", colDelivered: "验证送达", colOpened: "已打开", colClicks: "门户点击", colRfqs: "询盘", colConv: "询盘转化率",
+    e2Title: "AION Precision Landed-Cost & Compliance Engine · 精准落地成本与合规引擎",
+    e2Desc: "HS 编码映射（8512.20 / 8531.80）→ 重量运费阶梯 → 到岸国关税与增值税矩阵 → 正式 RFQ-YYYYMMDD-XXXX 形式发票追踪 → 10% 合作佣金台账。所有数据 100% 静态计算，无服务器依赖。",
+    tEngine: "引擎编号", tHSCount: "已映射 HS 编码", tQuotes: "已计报价数", tRfqs: "已跟踪询盘", tDdp: "DDP 占比", tAvg: "平均落地价值", tSchedules: "关税表版本", tEngineDesc: "静态计算核心 · 无后端",
+    liveRfqTitle: "实时询盘（Live RFQ Leads）",
+    browserLive: "LIVE · 此浏览器",
+    browserLive2: "LIVE · 此浏览器",
+    chatTitle: "Captured Buyer Inquiries（AI Advisor 咨询记录）",
+    chatCols: "咨询编号|时间|买家提问|识别意图|产品 / 数量|目的地 / 条款|即时报价|状态",
+    chatEmpty: "暂无买家咨询。买家在买家门户右下角的 AI Technical Sales Advisor 里提问时，会自动保存并显示在这里。",
+    chatStatusInquiry: "咨询",
+    chatStatusQuote: "已生成报价",
+    chatStatusRfq: "已提交 RFQ",
+    intentPrice: "DDP/FOB 报价",
+    intentCerts: "认证 / 规格",
+    intentOem: "OEM / 定制",
+    intentMoq: "MOQ / 交期",
+    intentDuty: "HS / 关税",
+    intentSpecs: "产品规格",
+    intentFreight: "运费",
+    intentGeneral: "一般咨询",
+    biTitle: "行业情报与同业出海动态 · Industry Intelligence & Competitor Watch",
+    biDesc: "两个标签页：全球安全法规与买家趋势（OSHA、IEC 60825-1、欧盟机械法规 2023/1230、美欧英关税变化），以及中国同业出海竞争动态（广东/江苏同行平台定价、展会渠道、产品升级方向、GEO 独立站）——只写可核验的标准条文与市场观察，不编造新闻日期或统计数字。",
+    biTab1: "全球安全法规与买家趋势",
+    biTab2: "中国同业出海竞争动态",
+    biFoot: "核验日期：2026-12-21 · 参考 29 CFR 1910.178、IEC 60825-1、Regulation (EU) 2023/1230、2026 US HTS Rev. 24、EU TARIC、UK Trade Tariff。仅供信息参考，不构成法律或海关意见。",
+    rbTitle: "中国出口退税 · 增值税与实际净利自动测算",
+    rbBadge: "工厂视角 · Factory view",
+    rbDesc: "输入含税出厂价、增值税率、出口退税率与汇率，自动算出不含税成本、预计出口退税、USD 收入、AION 佣金、B2B 方案月费，以及实际到手净利润（¥）与净利率。",
+    rbProduct: "产品（自动带入 USD FOB 阶梯价）",
+    rbCustom: "自定义 / Custom",
+    rbQty: "订单数量 (Qty)",
+    rbUnitCost: "含税出厂价（RMB / 件）",
+    rbCostHint: "示例值 · 请改为工厂实际含税出厂价",
+    rbUsd: "USD FOB 单价（自动代入阶梯价）",
+    rbVat: "增值税率 VAT",
+    rbRebate: "出口退税率（参考）",
+    rbFx: "USD / RMB 汇率",
+    rbCommission: "AION 佣金 (%)",
+    rbPlan: "B2B 方案",
+    rbPlanNone: "不计入方案月费",
+    rbPlan4999: "B2B 方案 ¥4,999/月（本单全额计入）",
+    rbResTitle: "测算结果（RMB）",
+    rbCostTotal: "含税出厂价合计",
+    rbCostEx: "不含税成本（含税 ÷ (1 + VAT)）",
+    rbVatAmt: "其中增值税额",
+    rbRebateAmt: "预计出口退税（不含税 × 退税率）",
+    rbRevenue: "USD FOB 收入折人民币",
+    rbCommAmt: "AION 佣金",
+    rbPlanAmt: "B2B 方案月费",
+    rbNetProfit: "实际到手净利润",
+    rbNetMargin: "净利率",
+    rbPerUnit: "单件净利润",
+    rbBeforeRebate: "未计退税净利（参考）",
+    rbNote: "公式：不含税成本 = 含税出厂价 ÷ (1 + 增值税率)；预计出口退税 = 不含税成本 × 出口退税率（即 含税价 ÷ (1 + VAT) × 退税率）；净利 = USD 收入 × 汇率 − 含税出厂价 − AION 佣金 − 方案月费 + 预计退税。退税率仅为参考值（按 HS 编码确认），实际退税以海关报关单、增值税专用发票及税务机关“免抵退”核定为准——请与工厂报关行 / 税务师确认。",
+    chatPill: "CHAT",
+    chatAllProducts: "全部 4 款产品",
+    refresh: "刷新",
+    rfqCols: "RFQ 编号|日期|公司|联系人|目的地 / 贸易条款|产品|数量|预估订单金额|10% 佣金|状态",
+    rfqEmpty: "暂无实时询盘。当买家在买家门户提交 RFQ 时，会自动保存在此浏览器并立即显示在这里。",
+    ledgerTitle: "佣金与线索归属台账（Commission & Lead Attribution Ledger）",
+    commissionNote: "10% ×（商品 + 定制）",
+    ledgerCols: "RFQ 编号|公司|产品|数量|预估订单金额|10% 合作佣金",
+    ledgerTotal: "合计",
+    ledgerNoteLive: "实时询盘按商品金额 + 定制费（不含运费 / 关税 / 增值税）的 10% 计算，保存在此浏览器。",
+    ledgerNoteDemo: "暂无实时询盘 — 以下为试点预览行（DEMO / PILOT PREVIEW），不计入实收。",
+    demoBadge: "试点预览",
+    e3Title: "AION GEO-Search & Shorts Distribution Engine · GEO 搜索与短视频分发引擎",
+    e3Desc: "让 AI 搜索引擎优先读取并推荐买家门户：JSON-LD 结构化数据、/llms.txt AI 爬虫索引、sitemap.xml、robots.txt 全部自动验证；下方同时连接工厂原始视频 → 英文 YouTube Shorts 生产与上传流水线。",
+    g1: "JSON-LD 结构化数据", g1u: "Organization · Product×4 · FAQPage",
+    g2: "/llms.txt AI 爬虫索引", g2u: "llms.txt",
+    g3: "sitemap.xml", g3u: "sitemap.xml",
+    g4: "robots.txt", g4u: "robots.txt",
+    gChecking: "检查中…", gOk: "✓ 验证通过", gWarn: "已配置（离线检查）",
+    vTitle: "Factory Video Submission for YouTube Shorts · 工厂产品视频提交",
+    vSub: "上传产品原视频 → AION 制作英文 YouTube Shorts",
+    vDesc: "工厂上传本地视频文件，或粘贴百度网盘 / 1688 / 微信 / Google Drive 链接，选择对应产品后提交，即进入 AION Shorts 生产队列（本浏览器实时保存，并与下方流水线联动）。",
+    vProduct: "目标产品", vOther: "其他 / Other",
+    vSource: "视频来源",
+    vLocal: "本地上传文件", vLocalHint: "手机或电脑中的视频文件",
+    vLinkMode: "粘贴视频链接", vLinkHint: "百度网盘 / 1688 / 微信 / Google Drive",
+    vFile: "产品原始视频文件",
+    vLink: "视频链接",
+    ltBaidu: "百度网盘 Baidu Netdisk", lt1688: "1688", ltWeChat: "微信 WeChat", ltDrive: "Google Drive", ltOther: "其他 Other",
+    vNotes: "给 AION 剪辑师的备注（选填）",
+    vNotesPh: "例如：重点展示三摄像头、语音报警、红色警示线；希望出现英文标题…",
+    vSubmit: "提交至 AION Shorts 生产队列",
+    vErrProduct: "请选择目标产品。", vErrFile: "请选择一个视频文件，或改用“粘贴视频链接”。", vErrLink: "请输入有效的视频链接（以 http:// 或 https:// 开头）。",
+    vReceiptTitle: "✓ 已进入 AION Shorts 生产队列",
+    vReceiptNote: "AION 将在 24 小时内确认原片并开始英文剪辑。",
+    vFlowTitle: "Shorts 生产流程",
+    stage0: "① 收到原始视频 Raw Video Received", stage0d: "工厂上传 / 链接进入 AION Shorts 生产队列",
+    stage1: "② 英文配音与字幕剪辑 English Voiceover & Subtitles Editing", stage1d: "AION 用实拍原片剪辑 1080×1920 英文短视频、配音与字幕",
+    stage2: "③ 发布至 YouTube Shorts Published on YouTube Shorts", stage2d: "发布并追踪观看量与门户点击",
+    pipeTitle: "Shorts 生产与 YouTube 上传流水线",
+    pipeTag: "DEMO / PILOT PREVIEW + LIVE",
+    pipeNote: "样例行为试点预览数据（DEMO / PILOT PREVIEW）；工厂新提交的视频会保存在此浏览器（localStorage: aion_shorts_queue_v1），以 LIVE 标记出现在表格顶部，并可按阶段推进、填写观看与点击数据。",
+    pipeCols: "队列编号|产品|来源|提交时间|阶段|YouTube 观看|点击|操作",
+    s0s: "① 收到原片", s1s: "② 英文配音/字幕", s2s: "③ 已发布",
+    advance: "推进阶段 →",
+    published: "已发布",
+    liveTag: "LIVE",
+    demoRowTag: "DEMO",
+    queuePill: "队列",
+    footerNote: "AION B2B Trade & AI Outreach Engine — Partner Factory Console",
+    footerKeys: "本地存储键：aion_b2b_rfq_leads_v1 · aion_b2b_quotes_v1 · aion_shorts_queue_v1",
+    noData: "—",
+    statusNew: "新询盘",
+    colViews: "观看", colClicks: "点击", colAction: "操作"
+  },
+  en: {
+    docTitle: "AION Partner Factory Console — B2B Trade & AI Outreach Engine",
+    brandSub: "Partner Factory Console · 工厂合作控制台",
+    engineBanner: "Three proprietary engines: Buyer Radar · Precision Landed-Cost & Compliance · GEO-Search & Shorts Distribution",
+    headerPortal: "Live Portal",
+    tabOverview: "Overview & Buyer Radar",
+    tabRfqs: "RFQs, Commission & Tax Rebate",
+    tabShorts: "Shorts & GEO Engine",
+    tabIntel: "Market & Competitor Intel",
+    maTitle: "Target Market Alignment · AION Recommended vs Factory Preferred Markets",
+    maBadge: "Buyer Radar targeting",
+    maDesc: "AI Buyer Radar prioritizes the markets the factory selects or adds. The recommended markets on the left are curated by AION from verifiable regulation and industry structure — for factory reference. Factory preferences are saved live in this browser (aion_factory_preferred_markets_v1).",
+    maRecTitle: "AION AI Recommended Markets",
+    maRecPill: "READ ONLY",
+    maPrefTitle: "Factory Preferred Target Markets",
+    maPrefDesc: "Toggle preset countries or add any other country; notes are saved too. AI Buyer Radar will prioritize these regions first.",
+    maPresetLabel: "Preset markets",
+    maCustomLabel: "Add another country / region (Enter or + Add)",
+    maCustomPh: "e.g. Nigeria / Vietnam / Poland",
+    maAddBtn: "+ Add",
+    maNotesLabel: "Preference notes (optional)",
+    maNotesPh: "e.g. US 3PL first; Japan laser line projectors only; EU needs CE/EMC files",
+    maSaved: "✓ Saved",
+    maAutoSave: "Auto-saves in this browser",
+    maPriority: "Buyer Radar priority markets: ",
+    maPriorityNone: "No factory preference yet — Buyer Radar defaults to AION recommended markets.",
+    maCustomEmpty: "No custom countries added yet.",
+    maRemove: "Remove",
+    maRadarDefault: "AI-recommended default",
+    maRadarPriority: "Priority: ",
+    ccTitle: "Country-by-Country Export Landed Price, Duty & Tax Comparison",
+    ccBadge: "Reference estimate",
+    ccDesc: "Linked to the tax rebate calculator above: for the selected product and quantity, the same quote engine as the buyer portal (Air Express freight tiers, HS 8512.20 / 8531.80 duty matrix, VAT/GST and clearance) compares the DDP landed unit and total price across 7 major export markets (incl. South Korea and Japan). Duty and tax figures are reference estimates; the formal customs declaration and proforma invoice govern.",
+    ccNoteText: "Reference estimate · HS 8512.20 / 8531.80 (China origin, 2026 tariff schedules) with Air Express; excludes laser engraving and OEM packaging (customisable in the buyer portal). VAT/GST is normally recoverable or refundable for registered businesses and is marked in the table.",
+    ccCols: "Country / Market|Air DDP Freight|Import Duty Rate & Est. Duty|VAT / GST Rate (recoverable note)|Final Buyer DDP Landed Price (USD/unit · Total)",
+    ccBasisNone: "Select one of the 4 core products in the calculator above (custom products are not compared)",
+    ccWeight: "Chargeable weight",
+    ccTotal: "Total",
+    ccNetAfterVat: "After recoverable tax: ",
+    ccMinCharge: "min charge",
+    ccTotalDuty: "Duty + fees",
+    ccRecoverable: "✓ Recoverable (VAT/GST-registered businesses)",
+    ccNotRecoverable: "Not recoverable / not applicable",
+    ccNoVat: "No import VAT / GST",
+    ccUsNote: "No federal import VAT/GST (state use tax may apply)",
+    ccLowValue: "Low-value rule applied",
+    ccPerUnit: "/unit",
+    ccVatRate: "Rate",
+    tkTitle: "🧰 Factory Boss Export Toolkit",
+    tkBadge: "Zero external dependencies · Offline-ready",
+    tkDesc: "Four everyday tools for factory owners: multi-currency export converter with an RMB-appreciation profit sensitivity, air volumetric weight & 20GP/40HQ container load calculator, live global buyer local clocks (business hours 09:00–17:30), and a 1-click printable English proforma invoice (PI). Everything runs locally in the browser with zero external network requests.",
+    tkCurTitle: "💱 Multi-Currency Export Converter",
+    tkCurPill: "Editable rates",
+    tkCurAmount: "Amount",
+    tkCurFrom: "Currency",
+    tkSensText: "If RMB appreciates by ¥0.10 (USD/RMB {fx} → {fx2}): order net profit {base} → {appr} ({delta}, {pct})",
+    tkLogiTitle: "📦 Volumetric Weight & Container Load Calculator",
+    tkLogiPill: "CBM · 20GP / 40HQ",
+    tkLen: "Carton length L (cm)",
+    tkWid: "Width W (cm)",
+    tkHgt: "Height H (cm)",
+    tkGross: "Gross weight / carton (kg)",
+    tkUnits: "Units / carton (pcs)",
+    tkCartons: "Total cartons",
+    tkVolPer: "Air volumetric weight / carton",
+    tkVolFormula: "L×W×H ÷ 5000",
+    tkChargePer: "Chargeable weight / carton",
+    tkChargeNote: "max(actual gross, volumetric)",
+    tkTotalCharge: "Total chargeable weight",
+    tkTotalWeightNote: "actual {a} kg · volumetric {v} kg",
+    tkCbmPer: "CBM / carton",
+    tkCbmTotal: "Total CBM",
+    tkTotalPcs: "Total pieces",
+    tkCap20: "20GP (28 CBM) fits",
+    tkCap40: "40HQ (68 CBM) fits",
+    tkCapNote: "{n} cartons/container · this order needs {c}",
+    tkClockTitle: "🌐 Live Global Buyer Clocks",
+    tkClockPill: "Business hours 09:00–17:30",
+    tkOpen: "Open",
+    tkClosed: "Outside hours",
+    tkWeekend: "Weekend",
+    tkPiTitle: "🧾 1-Click English Proforma Invoice (PI) Generator",
+    tkPiPill: "Printable English PI",
+    tkPiDesc: "Pulls the selected product, quantity and price (FOB unit price and DDP/FOB landed price) from the calculator above; enter a buyer name to generate a printable English Proforma Invoice.",
+    tkBuyer: "Buyer name",
+    tkPiTermLbl: "Incoterm",
+    tkPiDestLbl: "DDP destination",
+    tkPiPrint: "🖨 Print / Save English PI (PDF)",
+    tkPiHint: "Prints only the PI document · window.print()",
+    tkPiEmpty: "Select one of the 4 core products in the calculator above to generate a PI.",
+    dashKicker: "AION B2B Trade & AI Outreach Engine",
+    dashTitle: "Partner Factory Console",
+    dashSub: "This is AION's proprietary overseas B2B acquisition and closing engine — not a generic website template. Buyers get millisecond HS-mapped quotes; the factory sees live RFQs, the commission ledger and the YouTube Shorts production queue.",
+    portalLabel: "Live Overseas B2B Buyer Portal",
+    portalStatus: "Static HTTPS · Global CDN · Zero server dependency",
+    openPortal: "Open buyer portal →",
+    copyPortal: "Copy link",
+    copied: "✓ Copied",
+    liveBadge: "LIVE",
+    liveBadge2: "LIVE ENGINE",
+    kpiRfqs: "Captured RFQs",
+    kpiLiveNote: "Live · saved in this browser",
+    kpiPipeline: "Live pipeline value",
+    kpiPipelineNote: "Goods + customization (USD)",
+    kpiCommission: "10% partner commission",
+    kpiCommissionNote: "Calculated from live RFQs",
+    kpiGeo: "GEO readiness",
+    kpiGeoNote: "JSON-LD · llms.txt · sitemap · robots",
+    e1Title: "AION Buyer Radar Engine",
+    pilotBadge: "DEMO / PILOT PREVIEW",
+    demoTag: "DEMO / PILOT",
+    demoTag2: "DEMO / PILOT PREVIEW",
+    e1Desc: "AI-driven overseas B2B buyer targeting and outreach telemetry: tracks verified email delivery → opens → portal clicks → RFQ conversion by industry segment. Sample figures below are pilot preview data, to be replaced by live telemetry after outreach launch.",
+    e1Funnel: "Verified outreach funnel",
+    e1Note: "Sample data: 600 target buyers (US 3PL warehouses / forklift dealers / heavy manufacturing). Any RFQ genuinely submitted on the buyer portal appears instantly in ENGINE 02's live RFQ table.",
+    e1Segments: "Target segments",
+    f1: "Contacted", f2: "Verified Email Delivery", f3: "Email Opens", f4: "Portal Clicks", f5: "RFQ Captured", f6: "Sample Requests",
+    s1: "US 3PL Warehouses", s2: "Forklift Dealers", s3: "Heavy Manufacturing",
+    colSeg: "Segment", colContacted: "Contacted", colDelivered: "Delivered", colOpened: "Opened", colClicks: "Portal Clicks", colRfqs: "RFQs", colConv: "RFQ Conversion",
+    e2Title: "AION Precision Landed-Cost & Compliance Engine",
+    e2Desc: "HS-code mapping (8512.20 / 8531.80) → weight-based freight tiers → destination duty & VAT matrix → formal RFQ-YYYYMMDD-XXXX proforma tracking → 10% partner commission ledger. 100% static calculation, zero server dependency.",
+    tEngine: "Engine ID", tHSCount: "HS codes mapped", tQuotes: "Quotes calculated", tRfqs: "RFQs tracked", tDdp: "DDP share", tAvg: "Avg landed value", tSchedules: "Tariff schedules", tEngineDesc: "Static compute core · no backend",
+    liveRfqTitle: "Live RFQ Leads",
+    browserLive: "LIVE · THIS BROWSER",
+    browserLive2: "LIVE · THIS BROWSER",
+    chatTitle: "Captured Buyer Inquiries (AI Advisor Chat)",
+    chatCols: "Inquiry ID|Time|Buyer Question|Intent|Product / Qty|Destination / Term|Quoted Total|Status",
+    chatEmpty: "No buyer inquiries yet. When a buyer asks the AI Technical Sales Advisor on the buyer portal, the inquiry is saved and shown here.",
+    chatStatusInquiry: "Inquiry",
+    chatStatusQuote: "Quote generated",
+    chatStatusRfq: "RFQ submitted",
+    intentPrice: "DDP/FOB price",
+    intentCerts: "Certifications",
+    intentOem: "OEM / custom",
+    intentMoq: "MOQ / lead time",
+    intentDuty: "HS / duty",
+    intentSpecs: "Specifications",
+    intentFreight: "Freight",
+    intentGeneral: "General",
+    biTitle: "Industry Intelligence & Competitor Watch · 行业情报与同业出海动态",
+    biDesc: "Two tabs: Global Buyer & Safety Regulations (OSHA, IEC 60825-1, EU Machinery Regulation 2023/1230, US/EU/UK customs changes) and China Domestic Competitor Export Watch (Guangdong/Jiangsu peer pricing on B2B marketplaces, trade-show channels, product-mix upgrade, independent GEO portals) — verifiable standards and market observations only, no invented news dates or statistics.",
+    biTab1: "Global Buyer & Safety Regulations",
+    biTab2: "China Domestic Competitor Export Watch",
+    biFoot: "Verified 21 Dec 2026 · Ref: 29 CFR 1910.178 · IEC 60825-1 · Regulation (EU) 2023/1230 · 2026 US HTS Rev. 24 · EU TARIC · UK Trade Tariff. Informational only — not legal or customs advice.",
+    rbTitle: "China Export Tax Rebate & Net RMB Profit Calculator",
+    rbBadge: "Factory view · 工厂视角",
+    rbDesc: "Enter the VAT-inclusive factory cost, VAT rate, export tax rebate rate and FX rate to see the tax-exclusive cost, estimated export tax rebate, USD revenue, AION commission, B2B plan fee, and the net factory profit in RMB with net margin.",
+    rbProduct: "Product (auto-fills USD FOB tier price)",
+    rbCustom: "Custom / 自定义",
+    rbQty: "Order quantity (Qty)",
+    rbUnitCost: "VAT-inclusive factory cost (RMB / unit)",
+    rbCostHint: "Example value — replace with your actual VAT-inclusive factory price",
+    rbUsd: "USD FOB unit price (auto-filled from tier)",
+    rbVat: "VAT rate",
+    rbRebate: "Export tax rebate rate (reference)",
+    rbFx: "USD / RMB exchange rate",
+    rbCommission: "AION commission (%)",
+    rbPlan: "B2B plan",
+    rbPlanNone: "No plan fee on this order",
+    rbPlan4999: "B2B plan ¥4,999/month (charged in full to this order)",
+    rbResTitle: "Calculation result (RMB)",
+    rbCostTotal: "Total factory cost incl. VAT",
+    rbCostEx: "Tax-exclusive cost (incl. VAT ÷ (1 + VAT))",
+    rbVatAmt: "VAT included",
+    rbRebateAmt: "Est. export tax rebate (ex-VAT × rebate rate)",
+    rbRevenue: "USD FOB revenue in RMB",
+    rbCommAmt: "AION commission",
+    rbPlanAmt: "B2B plan fee",
+    rbNetProfit: "Net factory profit (RMB)",
+    rbNetMargin: "Net margin",
+    rbPerUnit: "Profit per unit",
+    rbBeforeRebate: "Profit before rebate (reference)",
+    rbNote: "Formula: tax-exclusive cost = VAT-inclusive factory price ÷ (1 + VAT rate); estimated export tax rebate = tax-exclusive cost × rebate rate (i.e. incl. VAT ÷ (1 + VAT) × rebate rate); net profit = USD revenue × FX − VAT-inclusive factory cost − AION commission − plan fee + estimated rebate. The rebate rate is a reference only (confirm by HS code); the actual rebate depends on the customs export declaration, special VAT invoice and the tax authority's 'exemption, credit and refund' assessment — confirm with the factory's customs broker / tax accountant.",
+    chatPill: "CHAT",
+    chatAllProducts: "All 4 products",
+    refresh: "Refresh",
+    rfqCols: "RFQ ID|Date|Company|Contact|Destination / Incoterm|Product|Qty|Est. Order Value|10% Commission|Status",
+    rfqEmpty: "No live RFQs yet. When a buyer submits an RFQ on the buyer portal it is saved in this browser and appears here immediately.",
+    ledgerTitle: "Commission & Lead Attribution Ledger",
+    commissionNote: "10% × (goods + customization)",
+    ledgerCols: "RFQ ID|Company|Product|Qty|Est. Order Value|10% Partner Commission",
+    ledgerTotal: "Total",
+    ledgerNoteLive: "Live RFQs: 10% of goods + customization (excluding freight, duty, VAT/GST), saved in this browser.",
+    ledgerNoteDemo: "No live RFQs yet — showing pilot preview rows (DEMO / PILOT PREVIEW), not billable.",
+    demoBadge: "PILOT PREVIEW",
+    e3Title: "AION GEO-Search & Shorts Distribution Engine",
+    e3Desc: "Makes AI search engines read and recommend the buyer portal first: JSON-LD structured data, /llms.txt AI crawler index, sitemap.xml and robots.txt are verified automatically; the lower module connects the raw factory video → English YouTube Shorts production and upload pipeline.",
+    g1: "JSON-LD structured data", g1u: "Organization · Product×4 · FAQPage",
+    g2: "/llms.txt AI crawler index", g2u: "llms.txt",
+    g3: "sitemap.xml", g3u: "sitemap.xml",
+    g4: "robots.txt", g4u: "robots.txt",
+    gChecking: "Checking…", gOk: "✓ Verified", gWarn: "Configured (offline check)",
+    vTitle: "Factory Video Submission for YouTube Shorts",
+    vSub: "Upload product raw video → AION produces English YouTube Shorts",
+    vDesc: "Upload a local video file or paste a Baidu Netdisk / 1688 / WeChat / Google Drive link, select the target product and submit — it enters the AION Shorts production queue (saved live in this browser and linked to the pipeline below).",
+    vProduct: "Target product", vOther: "Other",
+    vSource: "Video source",
+    vLocal: "Local file upload", vLocalHint: "video file from phone or PC",
+    vLinkMode: "Paste video link", vLinkHint: "Baidu Netdisk / 1688 / WeChat / Google Drive",
+    vFile: "Raw product video file",
+    vLink: "Video link",
+    ltBaidu: "Baidu Netdisk", lt1688: "1688", ltWeChat: "WeChat", ltDrive: "Google Drive", ltOther: "Other",
+    vNotes: "Notes for AION editors (optional)",
+    vNotesPh: "e.g. highlight the 3 cameras, voice alarm, red zone line; preferred English title…",
+    vSubmit: "Submit to AION Shorts production queue",
+    vErrProduct: "Please select a target product.", vErrFile: "Please choose a video file, or switch to “Paste video link”.", vErrLink: "Please enter a valid video link (starting with http:// or https://).",
+    vReceiptTitle: "✓ Added to the AION Shorts production queue",
+    vReceiptNote: "AION will confirm the raw video within 24 hours and start the English edit.",
+    vFlowTitle: "Shorts production pipeline",
+    stage0: "① Raw Video Received", stage0d: "Factory upload / link enters the AION Shorts production queue",
+    stage1: "② English Voiceover & Subtitles Editing", stage1d: "AION edits a 1080×1920 English short from the real footage with voiceover and subtitles",
+    stage2: "③ Published on YouTube Shorts", stage2d: "Published with views and portal click tracking",
+    pipeTitle: "Shorts Production & YouTube Upload Pipeline",
+    pipeTag: "DEMO / PILOT PREVIEW + LIVE",
+    pipeNote: "Sample rows are pilot preview data (DEMO / PILOT PREVIEW). New factory submissions are saved in this browser (localStorage: aion_shorts_queue_v1), appear at the top of the table with a LIVE tag, can be advanced by stage and have views/clicks recorded.",
+    pipeCols: "Queue ID|Product|Source|Submitted|Stage|YouTube Views|Clicks|Action",
+    s0s: "① Raw Video Received", s1s: "② English VO / Subtitles", s2s: "③ Published on YouTube",
+    advance: "Advance stage →",
+    published: "Published",
+    liveTag: "LIVE",
+    demoRowTag: "DEMO",
+    queuePill: "QUEUE",
+    footerNote: "AION B2B Trade & AI Outreach Engine — Partner Factory Console",
+    footerKeys: "Local storage keys: aion_b2b_rfq_leads_v1 · aion_b2b_quotes_v1 · aion_shorts_queue_v1",
+    noData: "—",
+    statusNew: "New RFQ",
+    colViews: "Views", colClicks: "Clicks", colAction: "Action"
+  }
+};
+
+var lang = "zh";
+function t(k) {
+  var d = I18N[lang] || I18N.zh;
+  if (Object.prototype.hasOwnProperty.call(d, k)) return d[k];
+  if (Object.prototype.hasOwnProperty.call(I18N.en, k)) return I18N.en[k];
+  return k;
+}
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s === null || s === undefined ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function money(cents) {
+  var v = Math.abs(Math.round(Number(cents) || 0));
+  var s = (v / 100).toFixed(2).split(".");
+  s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  return (Number(cents) < 0 ? "-" : "") + "$" + s[0] + "." + s[1];
+}
+function pad2(n) { return n < 10 ? "0" + n : "" + n; }
+function todayISO(d) { d = d || new Date(); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+function todayStamp(d) { d = d || new Date(); return "" + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()); }
+
+var PRODUCT_OPTIONS = [
+  { id: "laser-line-projector", en: "Virtual Laser Safety Line Projector", zh: "虚拟激光安全线投影灯" },
+  { id: "crane-warning-light", en: "Overhead Crane LED Safety Warning Light", zh: "行车 LED 安全警示灯（72–120W）" },
+  { id: "ai-pedestrian-system", en: "AI Forklift Pedestrian Detection System (3-Camera 360°)", zh: "叉车 AI 行人检测系统（3 摄像头 + 语音）" },
+  { id: "forklift-zone-light", en: "Forklift Red/Blue Zone & U-Shaped LED Safety Light", zh: "叉车区域 / U 型 LED 安全灯（IP68）" }
+];
+function productName(id) {
+  for (var i = 0; i < PRODUCT_OPTIONS.length; i++) {
+    var p = PRODUCT_OPTIONS[i];
+    if (p.id === id) return lang === "zh" ? (p.zh + " · " + p.en) : p.en;
+  }
+  return id === "other" ? t("vOther") : String(id || "");
+}
+function productShort(id) {
+  for (var i = 0; i < PRODUCT_OPTIONS.length; i++) { if (PRODUCT_OPTIONS[i].id === id) return lang === "zh" ? PRODUCT_OPTIONS[i].zh : PRODUCT_OPTIONS[i].en; }
+  return id === "other" ? t("vOther") : String(id || "");
+}
+
+/* ---------- Demo / pilot preview data (clearly labelled in UI) ---------- */
+var DEMO_FUNNEL = [
+  { key: "f1", count: 600 },
+  { key: "f2", count: 552 },
+  { key: "f3", count: 231 },
+  { key: "f4", count: 74 },
+  { key: "f5", count: 9 },
+  { key: "f6", count: 2 }
+];
+var DEMO_SEGMENTS = [
+  { key: "s1", contacted: 330, delivered: 305, opened: 131, clicks: 44, rfqs: 6 },
+  { key: "s2", contacted: 150, delivered: 139, opened: 58, clicks: 19, rfqs: 2 },
+  { key: "s3", contacted: 120, delivered: 108, opened: 42, clicks: 11, rfqs: 1 }
+];
+var DEMO_LEDGER = [
+  { rfqId: "RFQ-20261212-8K2M", company: "Great Lakes 3PL Warehousing", product: "AI Forklift Pedestrian Detection System — 3-Camera 360° + Voice + Red-Zone", qty: 12, estOrderValueCents: 298800, partnerCommissionCents: 29880 },
+  { rfqId: "RFQ-20261214-M4T9", company: "Pacific Forklift Sales & Service", product: "Virtual Laser Safety Line Projector", qty: 30, estOrderValueCents: 192000, partnerCommissionCents: 19200 },
+  { rfqId: "RFQ-20261218-Q7X3", company: "Rheinland Fördertechnik GmbH", product: "Overhead Crane LED Safety Warning Light", qty: 8, estOrderValueCents: 108000, partnerCommissionCents: 10800 }
+];
+var DEMO_QUEUE = [
+  { id: "SQ-20261212-K7M2", demo: true, productId: "ai-pedestrian-system", source: "file", fileName: "factory_raw_1341_demo.mp4", fileSizeMB: 48.2, link: "", linkType: "", notes: "", submittedAt: "2026-12-12", stage: 1, views: 0, clicks: 0 },
+  { id: "SQ-20261215-B9Q4", demo: true, productId: "laser-line-projector", source: "link", fileName: "", fileSizeMB: 0, link: "https://pan.baidu.com/s/demo-laser-1350", linkType: "Baidu Netdisk", notes: "", submittedAt: "2026-12-15", stage: 2, views: 1284, clicks: 37 },
+  { id: "SQ-20261218-C4T7", demo: true, productId: "crane-warning-light", source: "link", fileName: "", fileSizeMB: 0, link: "https://detail.1688.com/offer/demo-1081o.html", linkType: "1688", notes: "", submittedAt: "2026-12-18", stage: 0, views: 0, clicks: 0 }
+];
+
+function loadJson(key) {
+  try { var raw = localStorage.getItem(key); var arr = raw ? JSON.parse(raw) : []; return (arr instanceof Array) ? arr : []; } catch (e) { return []; }
+}
+function loadLeads() { return loadJson(LEADS_KEY); }
+function loadQuotes() { return loadJson(QUOTES_KEY); }
+function loadChats() { return loadJson(CHAT_KEY); }
+function loadQueue() { return loadJson(QUEUE_KEY); }
+function saveQueue(q) { try { localStorage.setItem(QUEUE_KEY, JSON.stringify(q)); } catch (e) { } }
+
+/* ---------- Renderers ---------- */
+function renderFunnel() {
+  var box = $("funnel"); if (!box) return;
+  var max = DEMO_FUNNEL[0].count;
+  var html = "";
+  for (var i = 0; i < DEMO_FUNNEL.length; i++) {
+    var f = DEMO_FUNNEL[i];
+    var conv = i === 0 ? "—" : (Math.round((f.count / DEMO_FUNNEL[i - 1].count) * 1000) / 10) + "%";
+    var w = Math.max(8, Math.round(f.count / max * 100));
+    html += '<div class="funnel-row"><span class="fl">' + esc(t(f.key)) + '</span><span class="funnel-bar"><i style="width:' + w + '%"></i></span><span class="fn">' + f.count + '</span><span class="fc">' + conv + '</span></div>';
+  }
+  box.innerHTML = html;
+}
+
+function renderSegments() {
+  var tb = $("segmentTable"); if (!tb) return;
+  var html = "<thead><tr><th>" + esc(t("colSeg")) + "</th><th class='num'>" + esc(t("colContacted")) + "</th><th class='num'>" + esc(t("colDelivered")) + "</th><th class='num'>" + esc(t("colOpened")) + "</th><th class='num'>" + esc(t("colClicks")) + "</th><th class='num'>" + esc(t("colRfqs")) + "</th><th class='num'>" + esc(t("colConv")) + "</th></tr></thead><tbody>";
+  for (var i = 0; i < DEMO_SEGMENTS.length; i++) {
+    var sg = DEMO_SEGMENTS[i];
+    var conv = sg.contacted ? (Math.round(sg.rfqs / sg.contacted * 1000) / 10) + "%" : "—";
+    html += "<tr><td><strong>" + esc(t(sg.key)) + "</strong></td><td class='num'>" + sg.contacted + "</td><td class='num'>" + sg.delivered + "</td><td class='num'>" + sg.opened + "</td><td class='num'>" + sg.clicks + "</td><td class='num'>" + sg.rfqs + "</td><td class='num'>" + conv + "</td></tr>";
+  }
+  html += "</tbody>";
+  tb.innerHTML = html;
+}
+
+function renderEngine2(liveLeads, quotes, chats) {
+  var chips = $("hsChips");
+  if (chips) {
+    chips.innerHTML = '<span class="chip">HS 8512.20 · 车辆照明/视觉信号</span><span class="chip green">US 40.0% · UK 2.0% · EU 2.7% · CA Free · AU Free (ChAFTA) · KR 8% (FTA 0%) · JP 0%</span><span class="chip">HS 8531.80 · 电动声光信号装置</span><span class="chip green">US 20.0% · UK 0.0% · EU 0.0% · CA Free · AU Free · KR 8% (FTA 0%) · JP 0%</span><span class="chip amber">Schedule · 2026 HTS Rev.24 / UKGT / TARIC / CBSA T2026 / ABF / Korea / Japan</span>';
+  }
+  var tel = $("engine2Telemetry");
+  if (tel) {
+    var pipeline = 0, commission = 0, ddpCount = 0, landedSum = 0;
+    for (var i = 0; i < liveLeads.length; i++) {
+      var l = liveLeads[i];
+      pipeline += Number(l.estOrderValueCents || 0);
+      commission += Number(l.partnerCommissionCents || 0);
+      if (l.term === "DDP") { ddpCount += 1; landedSum += Number(l.totalCents || 0); }
+    }
+    var avgLanded = ddpCount ? money(Math.round(landedSum / ddpCount)) : t("noData");
+    var ddpShare = liveLeads.length ? Math.round(ddpCount / liveLeads.length * 100) + "%" : t("noData");
+    tel.innerHTML =
+      '<div class="tel"><div class="tk">' + esc(t("tEngine")) + '</div><div class="tv">' + esc(ENGINE_ID) + '</div><div class="td">' + esc(t("tEngineDesc")) + '</div></div>' +
+      '<div class="tel"><div class="tk">' + esc(t("tQuotes")) + ' / ' + esc(t("tRfqs")) + '</div><div class="tv">' + quotes.length + ' / ' + liveLeads.length + '</div><div class="td">' + esc(t("tSchedules")) + ': 5 · CHAT ' + ((chats && chats.length) || 0) + '</div></div>' +
+      '<div class="tel"><div class="tk">' + esc(t("kpiCommission")) + '</div><div class="tv">' + money(commission) + '</div><div class="td">' + esc(t("kpiPipeline")) + ': ' + money(pipeline) + '</div></div>' +
+      '<div class="tel"><div class="tk">' + esc(t("tDdp")) + ' / ' + esc(t("tAvg")) + '</div><div class="tv">' + ddpShare + ' · ' + avgLanded + '</div><div class="td">' + esc(t("kpiGeoNote")) + '</div></div>';
+  }
+}
+
+function renderRfqTable(liveLeads) {
+  var tb = $("rfqTable"); if (!tb) return;
+  var cols = t("rfqCols").split("|");
+  var html = "<thead><tr>";
+  for (var c = 0; c < cols.length; c++) html += "<th" + (c >= 6 && c <= 8 ? " class='num'" : "") + ">" + esc(cols[c]) + "</th>";
+  html += "</tr></thead><tbody>";
+  if (!liveLeads.length) {
+    html += "<tr class='empty'><td colspan='" + cols.length + "'>" + esc(t("rfqEmpty")) + "</td></tr>";
+  } else {
+    for (var i = 0; i < liveLeads.length; i++) {
+      var l = liveLeads[i];
+      var contact = (l.contact || "") + (l.email ? " · " + l.email : "") + (l.phone ? " · " + l.phone : "");
+      html += "<tr>" +
+        "<td class='mono'><strong>" + esc(l.rfqId) + "</strong></td>" +
+        "<td class='mono'>" + esc(l.date || "") + "</td>" +
+        "<td><strong>" + esc(l.company || "") + "</strong></td>" +
+        "<td>" + esc(contact) + "</td>" +
+        "<td>" + esc(l.destName || l.dest || "") + "<br><span class='pill " + (l.term === "DDP" ? "live" : "demo") + "'>" + esc(l.term || "") + "</span></td>" +
+        "<td>" + esc(l.productSummary || "") + (l.dutyRatesText ? "<br><span class='src mono'>" + esc(l.dutyRatesText) + "</span>" : "") + "</td>" +
+        "<td class='num'>" + esc(String(l.totalQty || 0)) + "</td>" +
+        "<td class='num'>" + money(l.estOrderValueCents) + "</td>" +
+        "<td class='num'>" + money(l.partnerCommissionCents) + "</td>" +
+        "<td><span class='pill live'>" + esc(l.status || t("statusNew")) + "</span></td>" +
+        "</tr>";
+    }
+  }
+  html += "</tbody>";
+  tb.innerHTML = html;
+}
+
+function renderLedger(liveLeads) {
+  var tb = $("ledgerTable"); if (!tb) return;
+  var cols = t("ledgerCols").split("|");
+  var html = "<thead><tr>";
+  for (var c = 0; c < cols.length; c++) html += "<th" + (c >= 3 ? " class='num'" : "") + ">" + esc(cols[c]) + "</th>";
+  html += "</tr></thead><tbody>";
+  var totalEst = 0, totalComm = 0;
+  if (liveLeads.length) {
+    for (var i = 0; i < liveLeads.length; i++) {
+      var l = liveLeads[i];
+      totalEst += Number(l.estOrderValueCents || 0);
+      totalComm += Number(l.partnerCommissionCents || 0);
+      html += "<tr><td class='mono'><strong>" + esc(l.rfqId) + "</strong> <span class='pill live'>" + esc(t("liveTag")) + "</span></td><td>" + esc(l.company || "") + "</td><td>" + esc(l.productSummary || "") + "</td><td class='num'>" + esc(String(l.totalQty || 0)) + "</td><td class='num'>" + money(l.estOrderValueCents) + "</td><td class='num'><strong>" + money(l.partnerCommissionCents) + "</strong></td></tr>";
+    }
+  } else {
+    for (var j = 0; j < DEMO_LEDGER.length; j++) {
+      var dl = DEMO_LEDGER[j];
+      totalEst += dl.estOrderValueCents; totalComm += dl.partnerCommissionCents;
+      html += "<tr><td class='mono'><strong>" + esc(dl.rfqId) + "</strong> <span class='pill demo'>" + esc(t("demoBadge")) + "</span></td><td>" + esc(dl.company) + "</td><td>" + esc(dl.product) + "</td><td class='num'>" + dl.qty + "</td><td class='num'>" + money(dl.estOrderValueCents) + "</td><td class='num'><strong>" + money(dl.partnerCommissionCents) + "</strong></td></tr>";
+    }
+  }
+  html += "<tr class='total'><td colspan='3'>" + esc(t("ledgerTotal")) + "</td><td class='num'>—</td><td class='num'>" + money(totalEst) + "</td><td class='num'>" + money(totalComm) + "</td></tr>";
+  html += "</tbody>";
+  tb.innerHTML = html;
+  var note = $("ledgerNote"); if (note) note.textContent = liveLeads.length ? t("ledgerNoteLive") : t("ledgerNoteDemo");
+}
+
+function intentLabel(intent) {
+  var map = { price: "intentPrice", certs: "intentCerts", oem: "intentOem", moq: "intentMoq", duty: "intentDuty", specs: "intentSpecs", freight: "intentFreight" };
+  return map[intent] ? t(map[intent]) : t("intentGeneral");
+}
+function renderChats(chats) {
+  var tb = $("chatTable"); if (!tb) return;
+  var cols = t("chatCols").split("|");
+  var html = "<thead><tr>";
+  for (var c = 0; c < cols.length; c++) html += "<th" + (c === 6 ? " class='num'" : "") + ">" + esc(cols[c]) + "</th>";
+  html += "</tr></thead><tbody>";
+  if (!chats.length) {
+    html += "<tr class='empty'><td colspan='" + cols.length + "'>" + esc(t("chatEmpty")) + "</td></tr>";
+  } else {
+    for (var i = 0; i < chats.length; i++) {
+      var ci = chats[i];
+      var time = "";
+      if (ci.at) { var dt = new Date(ci.at); if (!isNaN(dt.getTime())) time = pad2(dt.getHours()) + ":" + pad2(dt.getMinutes()); }
+      var statusPill = ci.rfqSubmitted ? ("<span class='pill live'>" + esc(t("chatStatusRfq")) + "</span>") : (ci.quoteRequested ? ("<span class='pill amber'>" + esc(t("chatStatusQuote")) + "</span>") : ("<span class='pill'>" + esc(t("chatStatusInquiry")) + "</span>"));
+      html += "<tr>" +
+        "<td class='mono'><strong>" + esc(ci.id || "") + "</strong> <span class='pill live'>" + esc(t("liveTag")) + "</span></td>" +
+        "<td class='mono'>" + esc((ci.date || "") + " " + time) + "</td>" +
+        "<td><strong>" + esc(ci.question || "") + "</strong></td>" +
+        "<td><span class='pill violet'>" + esc(intentLabel(ci.intent)) + "</span></td>" +
+        "<td>" + (ci.productId ? esc(productShort(ci.productId)) : esc(t("chatAllProducts"))) + (ci.qty ? " × " + esc(String(ci.qty)) : "") + "</td>" +
+        "<td>" + esc(ci.dest || "") + " · " + esc(ci.term || "") + "</td>" +
+        "<td class='num'>" + (ci.quotedTotalCents !== null && ci.quotedTotalCents !== undefined && ci.quotedTotalCents !== "" ? money(ci.quotedTotalCents) : t("noData")) + "</td>" +
+        "<td>" + statusPill + "</td>" +
+        "</tr>";
+    }
+  }
+  html += "</tbody>";
+  tb.innerHTML = html;
+  var pill = $("chatCountPill"); if (pill) pill.textContent = t("chatPill") + " " + chats.length;
+  var note = $("chatNote"); if (note) note.hidden = chats.length > 0;
+}
+
+function renderKpis(liveLeads) {
+  var pipeline = 0, commission = 0;
+  for (var i = 0; i < liveLeads.length; i++) { pipeline += Number(liveLeads[i].estOrderValueCents || 0); commission += Number(liveLeads[i].partnerCommissionCents || 0); }
+  var a = $("kpiRfqCount"), b = $("kpiPipeline"), c = $("kpiCommission");
+  if (a) a.textContent = String(liveLeads.length);
+  if (b) b.textContent = money(pipeline);
+  if (c) c.textContent = money(commission);
+}
+
+/* ---------- GEO checks ---------- */
+var GEO_CHECKS = [
+  { key: "g1", url: "index.html", test: function (txt) { return (txt.match(/application\/ld\+json/g) || []).length >= 3 && txt.indexOf("\"@type\": \"Product\"") >= 0 && txt.indexOf("\"@type\": \"FAQPage\"") >= 0; } },
+  { key: "g2", url: "llms.txt", test: function (txt) { return txt.length > 200; } },
+  { key: "g3", url: "sitemap.xml", test: function (txt) { return txt.indexOf("<urlset") >= 0; } },
+  { key: "g4", url: "robots.txt", test: function (txt) { return txt.indexOf("Sitemap:") >= 0; } }
+];
+var geoState = { g1: "checking", g2: "checking", g3: "checking", g4: "checking" };
+function renderGeo() {
+  var box = $("geoChecks"); if (!box) return;
+  var okCount = 0, html = "";
+  for (var i = 0; i < GEO_CHECKS.length; i++) {
+    var gc = GEO_CHECKS[i]; var st = geoState[gc.key];
+    if (st === "ok") okCount += 1;
+    var cls = st === "ok" ? "ok" : (st === "warn" ? "warn" : "");
+    var label = st === "ok" ? t("gOk") : (st === "warn" ? t("gWarn") : t("gChecking"));
+    html += '<div class="geo ' + cls + '"><div class="gt">' + esc(t(gc.key)) + '</div><div class="gu">' + esc(t(gc.key + "u")) + '</div><div class="gs">' + esc(label) + '</div></div>';
+  }
+  box.innerHTML = html;
+  var pill = $("geoScorePill"); if (pill) pill.textContent = "GEO " + okCount + "/" + GEO_CHECKS.length;
+  var kpi = $("kpiGeo"); if (kpi) kpi.textContent = okCount + "/" + GEO_CHECKS.length;
+}
+function runGeoChecks() {
+  renderGeo();
+  if (typeof fetch !== "function") {
+    for (var i = 0; i < GEO_CHECKS.length; i++) geoState[GEO_CHECKS[i].key] = "warn";
+    renderGeo();
+    return;
+  }
+  GEO_CHECKS.forEach(function (gc) {
+    try {
+      fetch(gc.url, { cache: "no-store" }).then(function (r) { return r.text().then(function (txt) { return { ok: r.ok, txt: txt }; }); })
+        .then(function (res) { geoState[gc.key] = (res.ok && gc.test(res.txt)) ? "ok" : "warn"; renderGeo(); })
+        .catch(function () { geoState[gc.key] = "warn"; renderGeo(); });
+    } catch (e) { geoState[gc.key] = "warn"; renderGeo(); }
+  });
+}
+
+/* ---------- Shorts production queue ---------- */
+function renderProductSelect() {
+  var sel = $("vProduct"); if (!sel) return;
+  var html = "";
+  for (var i = 0; i < PRODUCT_OPTIONS.length; i++) html += '<option value="' + PRODUCT_OPTIONS[i].id + '">' + esc(productName(PRODUCT_OPTIONS[i].id)) + '</option>';
+  html += '<option value="other">' + esc(t("vOther")) + '</option>';
+  sel.innerHTML = html;
+}
+
+function genQueueId() {
+  var existing = {};
+  var q = loadQueue();
+  for (var i = 0; i < q.length; i++) { if (q[i] && q[i].id) existing[q[i].id] = true; }
+  var stamp = todayStamp();
+  for (var a = 0; a < 50; a++) {
+    var code = "";
+    for (var k = 0; k < 4; k++) code += ALPHABET.charAt(Math.floor(Math.random() * ALPHABET.length));
+    var id = "SQ-" + stamp + "-" + code;
+    if (!existing[id]) return id;
+  }
+  return "SQ-" + stamp + "-" + (new Date().getTime() % 10000);
+}
+
+function stageLabel(stage) { return stage === 2 ? t("s2s") : (stage === 1 ? t("s1s") : t("s0s")); }
+
+function renderPipeline() {
+  var tb = $("shortsPipeline"); if (!tb) return;
+  var cols = t("pipeCols").split("|");
+  var live = loadQueue();
+  var html = "<thead><tr>";
+  for (var c = 0; c < cols.length; c++) html += "<th" + (c >= 5 ? " class='num'" : "") + ">" + esc(cols[c]) + "</th>";
+  html += "</tr></thead><tbody>";
+  var all = [];
+  for (var i = 0; i < live.length; i++) { var it = live[i]; if (it && !it.demo) { it._demo = false; all.push(it); } }
+  for (var j = 0; j < DEMO_QUEUE.length; j++) { var dj = DEMO_QUEUE[j]; dj._demo = true; all.push(dj); }
+  if (!all.length) html += "<tr class='empty'><td colspan='" + cols.length + "'>—</td></tr>";
+  for (var n = 0; n < all.length; n++) {
+    var it2 = all[n];
+    var st = Math.max(0, Math.min(2, Number(it2.stage) || 0));
+    var src = it2.source === "link" ? ('<span class="pill">' + esc(it2.linkType || "Link") + '</span><div class="src">' + esc(it2.link || "") + '</div>') : ('<span class="pill">' + esc(t("vLocal")) + '</span><div class="src">' + esc(it2.fileName || "") + (it2.fileSizeMB ? " · " + it2.fileSizeMB + " MB" : "") + '</div>');
+    var stageFlow = '<div class="stage-flow"><span class="stage ' + (st === 0 ? "cur" : (st > 0 ? "done" : "")) + '">' + esc(t("s0s")) + '</span><span class="stage ' + (st === 1 ? "cur" : (st > 1 ? "done" : "")) + '">' + esc(t("s1s")) + '</span><span class="stage ' + (st === 2 ? "cur" : "") + '">' + esc(t("s2s")) + '</span></div>';
+    var action = it2._demo ? ('<span class="pill demo">' + esc(t("demoRowTag")) + '</span>') : ('<button type="button" class="btn btn-ghost btn-sm" data-action="advance" data-id="' + esc(it2.id) + '"' + (st >= 2 ? ' disabled' : '') + '>' + esc(st >= 2 ? t("published") : t("advance")) + '</button>');
+    html += "<tr>" +
+      "<td class='mono'><strong>" + esc(it2.id) + "</strong> " + (it2._demo ? '<span class="pill demo">' + esc(t("demoRowTag")) + '</span>' : '<span class="pill live">' + esc(t("liveTag")) + '</span>') + "</td>" +
+      "<td>" + esc(productShort(it2.productId)) + "</td>" +
+      "<td>" + src + "</td>" +
+      "<td class='mono'>" + esc(it2.submittedAt || "") + "</td>" +
+      "<td>" + stageFlow + "</td>" +
+      "<td class='num'>" + (it2._demo ? esc(String(it2.views || 0)) : '<input type="number" min="0" class="metric-in" data-metric="views" data-id="' + esc(it2.id) + '" value="' + esc(String(it2.views || 0)) + '" aria-label="YouTube views">') + "</td>" +
+      "<td class='num'>" + (it2._demo ? esc(String(it2.clicks || 0)) : '<input type="number" min="0" class="metric-in" data-metric="clicks" data-id="' + esc(it2.id) + '" value="' + esc(String(it2.clicks || 0)) + '" aria-label="Clicks">') + "</td>" +
+      "<td class='num'>" + action + "</td>" +
+      "</tr>";
+  }
+  html += "</tbody>";
+  tb.innerHTML = html;
+  var qp = $("queueCountPill"); if (qp) qp.textContent = t("queuePill") + " " + live.length + " LIVE / " + DEMO_QUEUE.length + " DEMO";
+}
+
+function showVideoReceipt(item) {
+  var rec = $("vReceipt"); if (!rec) return;
+  var srcLine = item.source === "link" ? ((item.linkType || "Link") + " · " + item.link) : (item.fileName || "") + (item.fileSizeMB ? " · " + item.fileSizeMB + " MB" : "");
+  rec.innerHTML = "<h4>" + esc(t("vReceiptTitle")) + "</h4>" +
+    "<div class='rid'>" + esc(item.id) + "</div>" +
+    "<table><tr><td>" + esc(t("vProduct")) + "</td><td><strong>" + esc(productName(item.productId)) + "</strong></td></tr>" +
+    "<tr><td>" + esc(t("vSource")) + "</td><td>" + esc(srcLine) + "</td></tr>" +
+    "<tr><td>" + esc(t("pipeCols").split("|")[3]) + "</td><td>" + esc(item.submittedAt) + "</td></tr>" +
+    "<tr><td>" + esc(t("pipeCols").split("|")[4]) + "</td><td><strong>" + esc(stageLabel(0)) + "</strong></td></tr>" +
+    (item.notes ? "<tr><td>" + esc(t("vNotes")) + "</td><td>" + esc(item.notes) + "</td></tr>" : "") +
+    "</table><p class='note' style='margin-top:8px'>" + esc(t("vReceiptNote")) + "</p>";
+  rec.className = "receipt show";
+}
+
+function readVideoMode() {
+  var link = $("vModeLink");
+  return (link && link.checked) ? "link" : "file";
+}
+function updateVideoMode() {
+  var mode = readVideoMode();
+  var ff = $("vFileField"), lf = $("vLinkField"), fw = $("vFileWrap"), lw = $("vLinkWrap");
+  if (ff) ff.hidden = mode !== "file";
+  if (lf) lf.hidden = mode !== "link";
+  if (fw) fw.className = mode === "file" ? "on" : "";
+  if (lw) lw.className = mode === "link" ? "on" : "";
+}
+function onVideoFileChange() {
+  var inp = $("vFile"), info = $("vFileInfo"), prev = $("vPreview");
+  var f = (inp && inp.files && inp.files.length) ? inp.files[0] : null;
+  if (!f) { if (info) info.textContent = ""; if (prev) { prev.hidden = true; prev.removeAttribute("src"); } return; }
+  if (info) info.textContent = f.name + " · " + (Math.round((f.size || 0) / 104857.6) / 10) + " MB";
+  if (prev && typeof URL !== "undefined" && URL && typeof URL.createObjectURL === "function") {
+    try { prev.src = URL.createObjectURL(f); prev.hidden = false; if (typeof prev.load === "function") prev.load(); } catch (e) { }
+  }
+}
+function onVideoSubmit(ev) {
+  if (ev && ev.preventDefault) ev.preventDefault();
+  var productId = ($("vProduct") && $("vProduct").value) || "";
+  var mode = readVideoMode();
+  var inp = $("vFile");
+  var file = (inp && inp.files && inp.files.length) ? inp.files[0] : null;
+  var link = (($("vLink") && $("vLink").value) || "").trim();
+  var errs = [];
+  if (!productId) errs.push(t("vErrProduct"));
+  if (mode === "file") { if (!file) errs.push(t("vErrFile")); }
+  else if (!/^https?:\/\/[^\s]+$/i.test(link)) errs.push(t("vErrLink"));
+  var errBox = $("vError");
+  if (errs.length) { if (errBox) { errBox.innerHTML = errs.map(esc).join("<br>"); errBox.className = "form-error show"; } return; }
+  if (errBox) { errBox.className = "form-error"; errBox.innerHTML = ""; }
+  var item = {
+    id: genQueueId(), demo: false, productId: productId,
+    source: mode,
+    fileName: mode === "file" && file ? file.name : "",
+    fileSizeMB: mode === "file" && file ? (Math.round((file.size || 0) / 104857.6) / 10) : 0,
+    link: mode === "link" ? link : "",
+    linkType: mode === "link" ? (($("vLinkType") && $("vLinkType").value) || "Other") : "",
+    notes: (($("vNotes") && $("vNotes").value) || "").trim(),
+    submittedAt: todayISO(), stage: 0, views: 0, clicks: 0
+  };
+  var q = loadQueue(); q.unshift(item); saveQueue(q);
+  renderPipeline();
+  showVideoReceipt(item);
+  return item;
+}
+function advanceStage(id) {
+  var q = loadQueue(), changed = false;
+  for (var i = 0; i < q.length; i++) {
+    if (q[i] && q[i].id === id && !q[i].demo) { q[i].stage = Math.min(2, (Number(q[i].stage) || 0) + 1); if (q[i].stage === 2) q[i].publishedAt = todayISO(); changed = true; }
+  }
+  if (changed) { saveQueue(q); renderPipeline(); }
+}
+function updateMetric(id, field, value) {
+  var v = Math.max(0, Math.floor(Number(value) || 0));
+  var q = loadQueue(), changed = false;
+  for (var i = 0; i < q.length; i++) { if (q[i] && q[i].id === id && !q[i].demo) { q[i][field] = v; changed = true; } }
+  if (changed) saveQueue(q);
+}
+
+/* ---------- Global Industry Intelligence & Compliance Briefs (bilingual) ---------- */
+var BRIEFS = {
+  zh: [
+    { tag: "OSHA · 美国", title: "OSHA 29 CFR 1910.178：行人、通行规则与叉车司机评估", points: ["司机每三年至少评估一次：每名司机的操作表现须至少每三年评估一次，发生不安全操作或事故后需重新培训（1910.178(l)(4)(iii)）。", "盲区路口减速鸣笛：在交叉通道及其他视线受阻处须减速并鸣笛（1910.178(n)(15)），并与行人保持安全距离。", "工程控制：OSHA 叉车电子工具（eTool）建议用闹栏、划定的行人通道与警示信号将行人区与叉车通道分开——这正是激光安全线、区域灯与 AI 行人检测系统的用途。"], ref: "依据：29 CFR 1910.178(l)(4)(iii) · 1910.178(n)(15) · OSHA Powered Industrial Trucks eTool" },
+    { tag: "IEC 60825-1 · 全球", title: "人眼安全的激光线投影：Class 2 与 Class 3R 到底有什么区别", points: ["按可达发射限值（AEL）分级：IEC 60825-1 对可见连续波激光规定 Class 2 不超过 1 mW，而 Class 3R 允许最高为 Class 2 AEL 的 5 倍——因此 Class 2 是更严格、更保守的等级。", "Class 2 / FDA 合规线激光：我们的激光线投影灯为 IEC 60825 Class 2（符合 FDA 21 CFR 1040.10），仅用于高于人眼位置的向下地面投影；型号对应的激光安全报告可随形式发票提供。", "替代 3PL 仓库地面胶带：投影线可随进货量变化随时重设——无胶渍、无绊倒风险、无需重刷地面。"], ref: "依据：IEC 60825-1（Class 2 ≤ 1 mW · Class 3R ≤ 5× Class 2 AEL，可见连续波）· FDA 21 CFR 1040.10" },
+    { tag: "欧盟 CE · E-mark · 全球", title: "CE、E-mark 与欧盟新机械法规（EU）2023/1230", points: ["新机械法规自 2027 年 1 月 20 日起适用：Regulation (EU) 2023/1230 替代机械指令 2006/42/EC，装于机械上的照明与警示装置须进入 CE 技术文件。", "车用警示灯看 E-mark：UNECE R65 适用于特殊警示灯，UNECE R10 适用于电磁兼容，E9 为德国型式批准；我们的叉车区域/U 型灯具备 E9（E-mark）与 CE/EMC 认证。", "文件按需提供：四条产品线均具备 CE + EMC 文件；RoHS 声明与型号专属测试报告可按需出具，用于买家的技术文件。"], ref: "依据：Regulation (EU) 2023/1230（2027-01-20 适用）· UNECE R65 / R10 · E-mark E9" },
+    { tag: "关税与 DDP · 2026", title: "为什么海外 B2B 买家现在要的是到岸价，而不是 FOB", points: ["美国：800 美元小额免税已对所有国家暂停（2025-08-29 起；CBP 规则 2026-06-24）——所有包裹均需缴税；中国产 HS 8512.20 / 8531.80 照明产品需缴 Section 301 关税及 0.3464% MPF。", "欧盟：150 欧元免税门槛于 2026-07-01 取消：≤€150 每 HS 类别征 €3 固定关税，自 2026-11-01 起每类别另收 €2 欧盟处理费，进口增值税（德国 19% / 荷兰 21%）任何金额均适用。", "英国：超过 £135 的货物在边境缴关税（HS 8512.20 为 2.0%）与 20% 进口增值税；£135 免税政策已宣布最晚 2028 年 10 月取消。我们的 DDP 报价把关税、清关与增值税分行列出，方便增值税注册买家抵扣。"], ref: "依据：19 U.S.C. §1321 (Section 321) 小额免税暂停 · Council Regulation (EU) 2026/382 · UK Trade Tariff £135 规则" }
+  ],
+  en: [
+    { tag: "OSHA · United States", title: "OSHA 29 CFR 1910.178: pedestrians, traffic rules and operator evaluation", points: ["Operator evaluation every three years: each operator's performance must be evaluated at least once every three years, with refresher training after unsafe operation or an accident (1910.178(l)(4)(iii)).", "Traffic rules at blind intersections: operators must slow down and sound the horn at cross aisles and other locations where vision is obstructed (1910.178(n)(15)) and keep a safe distance from pedestrians.", "Engineering controls: OSHA's Powered Industrial Trucks eTool recommends separating pedestrian zones from forklift aisles with barriers, marked walkways and warning signals — the controls our laser lines, zone lights and AI pedestrian system are built for."], ref: "Ref: 29 CFR 1910.178(l)(4)(iii) · 1910.178(n)(15) · OSHA Powered Industrial Trucks eTool" },
+    { tag: "IEC 60825-1 · Global", title: "Eye-safe laser line projection: what Class 2 and Class 3R actually mean", points: ["Classification by emission limit: IEC 60825-1 caps visible continuous-wave Class 2 lasers at 1 mW AEL, while Class 3R allows up to 5× the Class 2 AEL — so a Class 2 beam is the stricter, more restrictive class.", "Class 2 / FDA-compliant line projectors: our line projectors are specified IEC 60825 Class 2 (FDA 21 CFR 1040.10 compliant) and intended for downward floor projection from above eye level. Request the model-specific laser safety report with your proforma file.", "Replacing floor tape in 3PL warehouses: projected lines are reconfigurable when layouts change with inbound volume — no adhesive residue, no trip hazard, no repainting."], ref: "Ref: IEC 60825-1 (Class 2 ≤ 1 mW · Class 3R ≤ 5× Class 2 AEL, visible CW) · FDA 21 CFR 1040.10" },
+    { tag: "EU CE · E-mark · Global", title: "CE, E-mark and the EU Machinery Regulation (EU) 2023/1230", points: ["New machinery rules from 20 January 2027: Regulation (EU) 2023/1230 replaces Machinery Directive 2006/42/EC; lighting and warning devices fitted to machinery must sit inside a CE technical file.", "E-mark for vehicle warning lights: UNECE R65 covers special warning lamps and UNECE R10 covers electromagnetic compatibility; E9 is the German type-approval. Our forklift zone / U-shape light carries E9 (E-mark) and CE/EMC ratings.", "Documentation on request: all four product lines are CE + EMC documented; RoHS declarations and model-specific test reports are issued for your technical file."], ref: "Ref: Regulation (EU) 2023/1230 (applies 20 Jan 2027) · UNECE R65 / R10 · E-mark E9" },
+    { tag: "Customs & DDP · 2026", title: "Why B2B buyers now ask for landed cost, not FOB", points: ["United States: the $800 de minimis exemption is suspended for all countries (since 29 Aug 2025; CBP rule 24 Jun 2026) — every parcel is now dutiable, and China-origin lighting under HS 8512.20 / 8531.80 carries Section 301 duties plus 0.3464% MPF.", "European Union: the €150 duty-free threshold ended on 1 July 2026 — a €3 flat duty per HS category applies at or below €150, a €2 EU handling fee per category applies from 1 November 2026, and import VAT (19% DE / 21% NL) applies at every value.", "United Kingdom: consignments above £135 pay duty (2.0% on HS 8512.20) and 20% import VAT at the border; the £135 relief is announced to be removed no later than October 2028. Our DDP quote shows duty, clearance and VAT on separate lines so VAT-registered buyers can reclaim them."], ref: "Ref: 19 U.S.C. §1321 (Section 321) de minimis suspension · Council Regulation (EU) 2026/382 · UK Trade Tariff £135 rule" }
+  ]
+};
+var COMP_BRIEFS = {
+  zh: [
+    { tag: "价格带 · 阿里 / 中国制造网", title: "同行的 B2B 平台定价锚：$145–$280 FOB", points: ["广东（佛山 / 中山）与江苏（常州 / 苏州 / 无锡）的同行在 Alibaba.com 与 Made-in-China 上以 $145–$280 FOB 区间挂出激光安全线投影灯与 AI 行人检测套件——这是公开挂牌价的报价锚点，成交前请实时核对对方页面。", "普通 LED 泛光灯 / 工作灯已高度同质化、价格战激烈；激光安全线、区域灯与 AI 检测套件的单价高出数倍，是同业利润迁移的方向。", "同行主打的卖点集中在：IP67/IP68、10–80V 宽压、OSRAM/Cree 灯珠、CE/EMC、E-mark（E9）与 IEC 60825 Class 2 激光安全文件 —— 这些 AION 门户均已逐项列出并可随报价单提供。"], ref: "来源：Alibaba.com / Made-in-China 公开挂牌区间（市场基准，非统计普查）—— 报价前实时核对" },
+    { tag: "产品升级 · 行业趋势", title: "从低毛利 LED 泛光灯，转向激光线与 AI 行人检测", points: ["广东、江苏的 LED 照明与叉车配件产业集群产能充足，传统工作灯/泛光灯靠价格竞争；头部工厂把研发与展位预算转向系统级安全产品。", "系统级产品（AI 三摄行人检测、行车警示灯、激光安全线）客单价高、安装门槛高，更适合 B2B 经销、叉车租赁车队与 3PL 项目制销售，而非单件零售。", "买家越来越看重：DDP 到岸价（关税/增值税分行列明）、准确 HS 编码、样品 3–5 天发出、OEM 激光刻字与包装条件 —— 报价透明度本身就是竞争力。"], ref: "来源：广东 / 江苏 LED 与叉车配件产业集群 · 竞品产品结构观察" },
+    { tag: "展会 · 渠道", title: "ProMAT / CeMAT 展位与经销渠道：同业的海外打法", points: ["物流装备与叉车安全照明的主战场是 ProMAT（芝加哥）与 CeMAT（汉诺威 / 上海）等内部物流展会，同行在现场演示激光线、红蓝区域光与 AI 检测联动。", "常见渠道组合：Alibaba.com / Made-in-China 店铺 → 海外展会 → 经销与租赁商 → 3PL 项目；跟进以邮件与 WhatsApp 为主。", "经销商采购决策点：本地库存、DDP 报价透明、认证文件齐全（CE/EMC/E-mark/激光安全报告）与交期稳定—— AION 门户正好把这几项前置到询盘前。"], ref: "来源：内部物流展会渠道观察（ProMAT · CeMAT）—— 不声称具体展期" },
+    { tag: "GEO · 独立站", title: "独立 GEO 门户成为新竞争前线", points: ["头部同行开始“独立英文站 + 阿里店铺”双轨，并用 JSON-LD 结构化数据、llms.txt、sitemap 等 GEO 工具，让 ChatGPT / Perplexity / AI 搜索能直接引用其产品与价格。", "AION 买家门户已具备 JSON-LD（Organization / Product×4 / FAQPage）、/llms.txt、sitemap.xml、robots.txt 与 24/7 AI Technical Sales Advisor，这是与通用店铺模板的差异点。", "同业的弱点：报价靠人工邮件来回、关税与增值税不透明、无英文技术顾问——当买家在 AI 里问“DDP price for 30 units to USA”，结构化数据 + 即时报价的站点会先被引用。"], ref: "来源：GEO 就绪度检查项：JSON-LD · /llms.txt · sitemap.xml · robots.txt" }
+  ],
+  en: [
+    { tag: "Price band · Alibaba / Made-in-China", title: "Peer B2B marketplace anchor: $145–$280 FOB", points: ["Peers in Guangdong (Foshan / Zhongshan) and Jiangsu (Changzhou / Suzhou / Wuxi) list laser safety line projectors and AI pedestrian detection kits on Alibaba.com and Made-in-China across a $145–$280 FOB band — a public listing price anchor to benchmark against; verify live pages before quoting.", "Generic LED floodlights and work lights are commoditised with heavy price competition; laser lines, zone lights and AI detection kits carry multiples of that unit price — the direction peer margin has moved.", "Peer selling points cluster on IP67/IP68, 10–80V wide input, OSRAM/Cree LEDs, CE/EMC, E-mark (E9) and IEC 60825 Class 2 laser safety paperwork — every item AION's portal already lists and attaches to the quote."], ref: "Source: Alibaba.com / Made-in-China public listings (market benchmark, not a census) — verify live before quoting" },
+    { tag: "Product mix · Industry trend", title: "From low-margin LED floodlights to laser lines and AI detection", points: ["Guangdong and Jiangsu LED-lighting and forklift-parts clusters carry ample capacity and compete on price for conventional work/flood lights; leading factories are redirecting R&D and booth budgets to system-level safety products.", "System-level products (3-camera AI pedestrian detection, crane warning lights, laser safety lines) carry higher ASPs and installation complexity, fitting B2B distribution, forklift rental fleets and 3PL project sales rather than single-unit retail.", "Buyers increasingly demand transparent DDP landed cost (duty / VAT on separate lines), accurate HS codes, 3–5 day sample dispatch and OEM laser engraving / packaging terms — quote transparency is itself a competitive edge."], ref: "Source: Guangdong / Jiangsu LED & forklift-parts clusters · competitor product-mix observation" },
+    { tag: "Trade shows · Channels", title: "ProMAT / CeMAT booths and distribution: how peers sell overseas", points: ["Intralogistics shows such as ProMAT (Chicago) and CeMAT (Hannover / Shanghai) are the main stage for forklift safety lighting, where peers demo laser lines, red/blue zone lights and AI detection working together.", "Typical channel stack: Alibaba.com / Made-in-China storefronts → overseas trade shows → distributors and rental fleets → 3PL projects; follow-up runs on email and WhatsApp.", "Distributor decision points: local stock, transparent DDP quotes, complete compliance documents (CE/EMC/E-mark/laser safety report) and stable lead times — AION's portal moves all four upstream of the first inquiry."], ref: "Source: trade-show channel observation (ProMAT · CeMAT) — no specific show dates asserted" },
+    { tag: "GEO · Standalone portal", title: "Independent GEO portals are the new competitive front line", points: ["Leading peers run a dual track — an independent English site plus an Alibaba storefront — and use GEO tooling (JSON-LD, llms.txt, sitemap) so ChatGPT, Perplexity and AI search can cite their products and prices directly.", "AION's buyer portal already ships JSON-LD (Organization / Product×4 / FAQPage), /llms.txt, sitemap.xml, robots.txt and a 24/7 AI Technical Sales Advisor — the differentiator versus a generic store template.", "Peer weaknesses: quotes by manual email back-and-forth, opaque duty/VAT and no English technical advisor — when a buyer asks an AI 'DDP price for 30 units to USA', the structured, instant-quote site gets cited first."], ref: "Source: GEO readiness checks: JSON-LD · /llms.txt · sitemap.xml · robots.txt" }
+  ]
+};
+var intelTab = "regs";
+function switchIntelTab(tab) {
+  intelTab = tab === "comp" ? "comp" : "regs";
+  var r = $("briefsGrid"), c = $("competitorGrid"), tr = $("intelTabRegs"), tc = $("intelTabComp");
+  if (r) r.hidden = intelTab !== "regs";
+  if (c) c.hidden = intelTab !== "comp";
+  if (tr) { tr.className = "tab" + (intelTab === "regs" ? " on" : ""); tr.setAttribute("aria-selected", intelTab === "regs" ? "true" : "false"); }
+  if (tc) { tc.className = "tab" + (intelTab === "comp" ? " on" : ""); tc.setAttribute("aria-selected", intelTab === "comp" ? "true" : "false"); }
+}
+function renderBriefs() {
+  var list = BRIEFS[lang] || BRIEFS.zh;
+  var clist = COMP_BRIEFS[lang] || COMP_BRIEFS.zh;
+  var box = $("briefsGrid"), cbox = $("competitorGrid");
+  var render = function (arr) {
+    var html = "";
+    for (var i = 0; i < arr.length; i++) {
+      var b = arr[i];
+      html += "<article class='brief'><span class='brief-tag'>" + esc(b.tag) + "</span><h4>" + esc(b.title) + "</h4><ul>";
+      for (var j = 0; j < b.points.length; j++) {
+        var pt = String(b.points[j]);
+        var ix = pt.indexOf(": ");
+        if (ix < 0) ix = pt.indexOf("：");
+        if (ix > 0 && ix < 60) html += "<li><strong>" + esc(pt.slice(0, ix + 1)) + "</strong> " + esc(pt.slice(ix + 1).replace(/^\s+/, "")) + "</li>";
+        else html += "<li>" + esc(pt) + "</li>";
+      }
+      html += "</ul><div class='ref'>" + esc(b.ref) + "</div></article>";
+    }
+    return html;
+  };
+  if (box) box.innerHTML = render(list);
+  if (cbox) cbox.innerHTML = render(clist);
+  switchIntelTab(intelTab);
+}
+
+/* ---------- China Export Tax Rebate & Net RMB Profit Calculator ---------- */
+var RB_TIERS = {
+  "laser-line-projector": [[1, 4, 79], [5, 19, 69], [20, 49, 64], [50, null, 59]],
+  "crane-warning-light": [[1, 4, 149], [5, 19, 135], [20, 49, 125], [50, null, 115]],
+  "ai-pedestrian-system": [[1, 4, 269], [5, 19, 249], [20, 49, 235], [50, null, 219]],
+  "forklift-zone-light": [[1, 4, 39], [5, 19, 35], [20, 49, 31], [50, null, 28]]
+};
+var RB_EXAMPLE_COST = { "laser-line-projector": 380, "crane-warning-light": 720, "ai-pedestrian-system": 1350, "forklift-zone-light": 190 };
+var rbAutoUsd = true;
+function roundHalfUp(n) { return Math.floor(n + 0.5); }
+function rbTierPrice(pid, qty) {
+  var t = RB_TIERS[pid]; if (!t) return null;
+  qty = Math.max(1, Math.floor(Number(qty) || 1));
+  for (var i = 0; i < t.length; i++) { if (qty >= t[i][0] && (t[i][1] === null || qty <= t[i][1])) return t[i][2]; }
+  return t[t.length - 1][2];
+}
+function rmbFmt(cents) {
+  var neg = Number(cents) < 0; var v = Math.abs(Math.round(Number(cents) || 0));
+  var whole = Math.floor(v / 100), frac = v % 100;
+  var ws = String(whole).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  return (neg ? "−" : "") + "¥" + ws + "." + (frac < 10 ? "0" : "") + frac;
+}
+function rbPct(v, dflt) { var n = Number(v); if (!isFinite(n) || n < 0) n = dflt; if (n > 1) n = 1; return n; }
+function calcRebate(inp) {
+  inp = inp || {};
+  var qty = Math.max(0, Math.floor(Number(inp.qty) || 0));
+  var unitCost = Math.max(0, Number(inp.unitCostIncVat) || 0);
+  var vatRate = rbPct(inp.vatRate === undefined ? 0.13 : inp.vatRate, 0.13);
+  var rebateRate = rbPct(inp.rebateRate === undefined ? 0.13 : inp.rebateRate, 0.13);
+  var fx = Number(inp.fx) > 0 ? Number(inp.fx) : 7.20;
+  var usdPrice = Math.max(0, Number(inp.usdPrice) || 0);
+  var commissionRate = rbPct(inp.commissionRate === undefined ? 0.10 : inp.commissionRate, 0.10);
+  var planFee = Math.max(0, Number(inp.planFee) || 0);
+  var unitCostCents = roundHalfUp(unitCost * 100);
+  var costIncVatCents = unitCostCents * qty;
+  var costExVatCents = roundHalfUp(costIncVatCents / (1 + vatRate));
+  var vatIncludedCents = costIncVatCents - costExVatCents;
+  var rebateCents = roundHalfUp(costExVatCents * rebateRate);
+  var revenueUsdCents = roundHalfUp(usdPrice * 100) * qty;
+  var revenueRmbCents = roundHalfUp(revenueUsdCents * fx);
+  var commissionRmbCents = roundHalfUp(revenueRmbCents * commissionRate);
+  var planFeeCents = roundHalfUp(planFee * 100);
+  var netProfitCents = revenueRmbCents - costIncVatCents - commissionRmbCents - planFeeCents + rebateCents;
+  var profitBeforeRebateCents = netProfitCents - rebateCents;
+  var perUnitProfitCents = qty > 0 ? roundHalfUp(netProfitCents / qty) : 0;
+  var marginPct = revenueRmbCents > 0 ? Math.round(netProfitCents / revenueRmbCents * 10000) / 100 : 0;
+  return { qty: qty, fx: fx, vatRate: vatRate, rebateRate: rebateRate, commissionRate: commissionRate, planFeeCents: planFeeCents, unitCostCents: unitCostCents, costIncVatCents: costIncVatCents, costExVatCents: costExVatCents, vatIncludedCents: vatIncludedCents, rebateCents: rebateCents, revenueUsdCents: revenueUsdCents, revenueRmbCents: revenueRmbCents, commissionRmbCents: commissionRmbCents, netProfitCents: netProfitCents, profitBeforeRebateCents: profitBeforeRebateCents, perUnitProfitCents: perUnitProfitCents, marginPct: marginPct };
+}
+function renderRebateProductSelect() {
+  var sel = $("rbProduct"); if (!sel) return;
+  var html = "";
+  for (var i = 0; i < PRODUCT_OPTIONS.length; i++) html += '<option value="' + PRODUCT_OPTIONS[i].id + '">' + esc(productName(PRODUCT_OPTIONS[i].id)) + '</option>';
+  html += '<option value="custom">' + esc(t("rbCustom")) + '</option>';
+  sel.innerHTML = html;
+}
+function onRebateProductChange() {
+  var sel = $("rbProduct"); if (!sel) return;
+  var pid = sel.value;
+  if (RB_TIERS[pid]) {
+    var qty = $("rbQty") ? $("rbQty").value : 1;
+    if ($("rbUnitCost")) $("rbUnitCost").value = String(RB_EXAMPLE_COST[pid]);
+    if ($("rbUsd")) $("rbUsd").value = String(rbTierPrice(pid, qty));
+    rbAutoUsd = true;
+  }
+  renderRebate();
+}
+function onRebateQtyChange() {
+  var sel = $("rbProduct"); if (sel && RB_TIERS[sel.value] && rbAutoUsd && $("rbUsd")) $("rbUsd").value = String(rbTierPrice(sel.value, $("rbQty").value));
+  renderRebate();
+}
+function renderRebate() {
+  var box = $("rbResults"); if (!box) return;
+  var r = calcRebate({
+    qty: $("rbQty") ? $("rbQty").value : 30,
+    unitCostIncVat: $("rbUnitCost") ? $("rbUnitCost").value : 0,
+    usdPrice: $("rbUsd") ? $("rbUsd").value : 0,
+    vatRate: $("rbVat") ? $("rbVat").value : 0.13,
+    rebateRate: $("rbRebate") ? $("rbRebate").value : 0.13,
+    fx: $("rbFx") ? $("rbFx").value : 7.2,
+    commissionRate: $("rbCommission") ? (Number($("rbCommission").value) / 100) : 0.10,
+    planFee: $("rbPlan") ? $("rbPlan").value : 0
+  });
+  var usdTxt = "$" + (r.revenueUsdCents / 100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  var html = '<div class="rb-res-title">' + esc(t("rbResTitle")) + '</div>';
+  html += '<div class="rb-row"><span>' + esc(t("rbCostTotal")) + ' <small>(' + r.qty + ' × ' + rmbFmt(r.unitCostCents) + ')</small></span><b>' + rmbFmt(r.costIncVatCents) + '</b></div>';
+  html += '<div class="rb-row"><span>' + esc(t("rbCostEx")) + ' <small>(÷ ' + (1 + r.vatRate).toFixed(2) + ')</small></span><b>' + rmbFmt(r.costExVatCents) + '</b></div>';
+  html += '<div class="rb-row"><span>' + esc(t("rbVatAmt")) + '</span><b>' + rmbFmt(r.vatIncludedCents) + '</b></div>';
+  html += '<div class="rb-row pos"><span>' + esc(t("rbRebateAmt")) + ' <small>(× ' + Math.round(r.rebateRate * 100) + '%)</small></span><b>+' + rmbFmt(r.rebateCents) + '</b></div>';
+  html += '<div class="rb-row"><span>' + esc(t("rbRevenue")) + ' <small>(' + usdTxt + ' × ' + r.fx + ')</small></span><b>' + rmbFmt(r.revenueRmbCents) + '</b></div>';
+  html += '<div class="rb-row"><span>' + esc(t("rbCommAmt")) + ' <small>(' + Math.round(r.commissionRate * 1000) / 10 + '%)</small></span><b>−' + rmbFmt(r.commissionRmbCents) + '</b></div>';
+  html += '<div class="rb-row"><span>' + esc(t("rbPlanAmt")) + '</span><b>' + (r.planFeeCents > 0 ? '−' + rmbFmt(r.planFeeCents) : rmbFmt(0)) + '</b></div>';
+  html += '<div class="rb-total"><span class="lbl">' + esc(t("rbNetProfit")) + '</span><span class="v" id="rbNetValue">' + rmbFmt(r.netProfitCents) + '</span></div>';
+  html += '<div class="rb-metric"><div class="m"><div class="mk">' + esc(t("rbNetMargin")) + '</div><div class="mv" id="rbMarginValue">' + r.marginPct.toFixed(2) + '%</div></div><div class="m"><div class="mk">' + esc(t("rbPerUnit")) + '</div><div class="mv">' + rmbFmt(r.perUnitProfitCents) + '</div></div></div>';
+  html += '<div class="rb-row" style="border-bottom:0;margin-top:6px"><span>' + esc(t("rbBeforeRebate")) + '</span><b>' + rmbFmt(r.profitBeforeRebateCents) + '</b></div>';
+  box.innerHTML = html;
+  renderCountryCompare();
+  renderTkSensitivity();
+  renderProforma();
+}
+
+/* ==== SHARED QUOTE ENGINE — verbatim copy of index.html CALC-CORE (single source of truth) ==== */
+/* ==== CALC-CORE-START ==== */
+var ENGINE_ID = "AION-LCE-2026.12";
+var FX_UNIT = { USD: 1, GBP: 0.79, EUR: 0.92, CAD: 1.38, AUD: 1.52, KRW: 1380, JPY: 155 }; /* planning FX: 1 USD = X local currency */
+var FREIGHT_RATES = {
+  air: { US: 12.50, GB: 13.50, DE: 13.00, NL: 13.00, CA: 14.00, AU: 11.50, KR: 8.50, JP: 9.50, min: 39.00 },
+  seaair: { US: 6.90, GB: 7.40, DE: 7.20, NL: 7.20, CA: 7.70, AU: 6.30, KR: 4.68, JP: 5.23, min: 70.00 }
+};
+var FREIGHT_TIERS = [
+  { minKg: 300, code: "container", label: "Container-load 300+ kg (−20%)", pct: 20 },
+  { minKg: 100, code: "wholesale", label: "Wholesale 100–299.9 kg (−10%)", pct: 10 },
+  { minKg: 50, code: "consolidation", label: "Consolidation 50–99.9 kg", pct: 0 },
+  { minKg: 5, code: "standard", label: "Standard 5–49.9 kg", pct: 0 },
+  { minKg: 0, code: "parcel", label: "Sample parcel <5 kg (min charge)", pct: 0 }
+];
+var ENGRAVING_CENTS_PER_UNIT = 250;
+var ENGRAVING_FREE_QTY = 50;
+var PACKAGING_SETUP_CENTS = 15000;
+var PACKAGING_FREE_QTY = 100;
+
+var DUTY_MATRIX = {
+  US: { "8512.20": 0.400, "8531.80": 0.200 },
+  GB: { "8512.20": 0.020, "8531.80": 0.000 },
+  DE: { "8512.20": 0.027, "8531.80": 0.000 },
+  NL: { "8512.20": 0.027, "8531.80": 0.000 },
+  CA: { "8512.20": 0.000, "8531.80": 0.000 },
+  AU: { "8512.20": 0.000, "8531.80": 0.000 },
+  KR: { "8512.20": 0.080, "8531.80": 0.080 },
+  JP: { "8512.20": 0.000, "8531.80": 0.000 }
+};
+var AU_GENERAL_DUTY = { "8512.20": 0.050, "8531.80": 0.000 };
+var DUTY_SOURCES = {
+  US: { "8512.20": "2.5% MFN + 25% Sec.301 List 3 + 12.5% Sec.301 2026", "8531.80": "MFN Free + 7.5% Sec.301 List 4A + 12.5% Sec.301 2026" },
+  GB: { "8512.20": "UK Global Tariff 8512 20 00 90 · 2.0%", "8531.80": "UK Global Tariff 8531 80 70 00 · 0.0%" },
+  DE: { "8512.20": "EU TARIC 8512 20 00 90 · 2.7%", "8531.80": "EU TARIC 8531 80 70 00 · 0.0%" },
+  NL: { "8512.20": "EU TARIC 8512 20 00 90 · 2.7%", "8531.80": "EU TARIC 8531 80 70 00 · 0.0%" },
+  CA: { "8512.20": "CBSA T2026 8512.20.00 · Free", "8531.80": "CBSA T2026 8531.80.00 · Free" },
+  AU: { "8512.20": "ABF 8512.20.00 · ChAFTA Free (general 5%)", "8531.80": "ABF 8531.80.00 · Free" },
+  KR: { "8512.20": "Korea Customs Tariff · MFN 8.0% (0% with China–Korea FTA CoO)", "8531.80": "Korea Customs Tariff · MFN 8.0% (0% with China–Korea FTA CoO)" },
+  JP: { "8512.20": "Japan Customs Tariff · MFN 0.0% (RCEP / industrial LED & warning light)", "8531.80": "Japan Customs Tariff · MFN 0.0% (RCEP / industrial LED & warning light)" }
+};
+
+var PRODUCTS = [
+  {
+    id: "laser-line-projector",
+    sku: "AIS-LP1350",
+    hs: "8512.20",
+    badge: "Laser Line",
+    badgeClass: "laser",
+    name: "Virtual Laser Safety Line Projector",
+    tagline: "Projects a bright virtual boundary line on the warehouse floor — no paint, no tape, no trip hazard.",
+    weightKg: 0.8,
+    images: [
+      { src: "./assets/laser-line-main.webp", alt: "Virtual laser safety line projector mounted with a forklift showing the projected red boundary line", w: 800, h: 800 },
+      { src: "./assets/laser-line-lift.webp", alt: "Laser line projector on a scissor lift projecting a green safety line", w: 800, h: 800 },
+      { src: "./assets/laser-line-forklift.webp", alt: "Line laser projector mounted on the front of a forklift projecting a red line", w: 800, h: 800 },
+      { src: "./assets/laser-line-floor.webp", alt: "Green and red laser safety lines projected on a warehouse floor around a pedestrian walkway", w: 800, h: 610 }
+    ],
+    specs: [
+      ["Input voltage", "10–80V DC (12V / 24V / 48V forklifts) · 100–240V AC adapter option"],
+      ["Enclosure", "IP67 die-cast aluminium housing · stainless steel bracket"],
+      ["Laser source", "2–2.5 W line laser · green 300 mW / red 700 mW / blue 1600 mW"],
+      ["Laser safety", "IEC 60825 Class 2 · FDA-compliant · downward projection only"],
+      ["Line length", "1–5 m at 1 m mounting height (adjustable focus)"],
+      ["Temperature", "−30°C to +55°C · >50,000 h lifetime"],
+      ["Compliance", "CE · EMC · FDA laser report (model-specific documents on request)"]
+    ],
+    tiers: [ { min: 1, max: 4, label: "Sample · 1–4", cents: 7900 }, { min: 5, max: 19, label: "5–19", cents: 6900 }, { min: 20, max: 49, label: "20–49", cents: 6400 }, { min: 50, max: null, label: "50+", cents: 5900 } ]
+  },
+  {
+    id: "crane-warning-light",
+    sku: "AIS-CW1081",
+    hs: "8531.80",
+    badge: "Overhead Crane",
+    badgeClass: "",
+    name: "Overhead Crane LED Safety Warning Light",
+    tagline: "High-output 72W–120W Cree LED light that projects a visible line or spot zone on the floor beneath overhead cranes and gantries.",
+    weightKg: 5.0,
+    images: [
+      { src: "./assets/crane-light-main.webp", alt: "Blue and red 72W overhead crane LED warning lights projecting colored zones on a factory floor", w: 800, h: 800 },
+      { src: "./assets/crane-light-suspended.webp", alt: "Round crane warning light suspended from a crane hook with projected ring zone", w: 800, h: 800 },
+      { src: "./assets/crane-light-remote.webp", alt: "Crane warning light with wireless remote control projecting a ring beam", w: 800, h: 800 },
+      { src: "./assets/crane-light-zone.webp", alt: "Overhead crane warning light projecting a no-go zone and positioning target beneath the hook", w: 800, h: 800 }
+    ],
+    specs: [
+      ["Power", "72W (24 × 3W Cree) line or spot · 120W (24 × 5W Cree) spot"],
+      ["Input voltage", "10–80V DC (12V / 24V / 48V crane trolley supply)"],
+      ["Beam options", "Line beam or spot beam · blue, red or white"],
+      ["Enclosure", "IP67 die-cast aluminium housing · PC lens · iron bracket, 150° tilt"],
+      ["Temperature", "−40°C to +80°C · >50,000 h lifetime"],
+      ["Mounting", "Trolley / girder bracket for overhead (EOT) and gantry cranes"],
+      ["Compliance", "CE · IP67 (model-specific test reports on request)"]
+    ],
+    tiers: [ { min: 1, max: 4, label: "Sample · 1–4", cents: 14900 }, { min: 5, max: 19, label: "5–19", cents: 13500 }, { min: 20, max: 49, label: "20–49", cents: 12500 }, { min: 50, max: null, label: "50+", cents: 11500 } ]
+  },
+  {
+    id: "ai-pedestrian-system",
+    sku: "AIS-AI1341",
+    hs: "8531.80",
+    badge: "AI Safety",
+    badgeClass: "ai",
+    name: "AI Forklift Pedestrian Detection System — 3-Camera 360° + Voice + Red-Zone",
+    tagline: "Three AI cameras watch left, right and rear. When a pedestrian enters the 2–7 m zone, red-zone lights flash and a customizable voice alarm warns both parties.",
+    weightKg: 6.5,
+    images: [
+      { src: "./assets/ai-pedestrian-kit.webp", alt: "AI forklift pedestrian detection kit with three AI cameras, red-zone lights, voice alarm, host control box and harness", w: 1100, h: 825 },
+      { src: "./assets/ai-pedestrian-red.webp", alt: "Forklift with the AI pedestrian detection system projecting a flashing red warning zone around a pedestrian", w: 1100, h: 619 },
+      { src: "./assets/ai-pedestrian-green.webp", alt: "Forklift with the dual-color AI safety system projecting a green monitoring line", w: 1100, h: 619 },
+      { src: "./assets/ai-pedestrian-dual.webp", alt: "Dual-color red-green line light system kit shown with a forklift", w: 800, h: 800 }
+    ],
+    specs: [
+      ["Detection", "3 AI cameras (left, right, rear) · 360° surround coverage"],
+      ["Range", "2–7 m adjustable detection zone (set during installation)"],
+      ["Warning output", "3 × red-zone warning lights + customizable voice alarm (dual-color green→red variant available)"],
+      ["Logic", "Triggers for humans and vehicles only — ignores static objects"],
+      ["Input voltage", "10–80V DC · IP67"],
+      ["In the box", "AI camera ×3 · red-zone light ×3 · host control box ×1 · voice alarm ×1 · cable harness ×1"],
+      ["Compliance", "CE · EMC · model-specific documents on request"]
+    ],
+    tiers: [ { min: 1, max: 4, label: "Sample · 1–4", cents: 26900 }, { min: 5, max: 19, label: "5–19", cents: 24900 }, { min: 20, max: 49, label: "20–49", cents: 23500 }, { min: 50, max: null, label: "50+", cents: 21900 } ]
+  },
+  {
+    id: "forklift-zone-light",
+    sku: "AIS-ZL1081",
+    hs: "8512.20",
+    badge: "Forklift Zone",
+    badgeClass: "",
+    name: "Forklift Red/Blue Zone &amp; U-Shaped LED Safety Light",
+    tagline: "Projects a bright U-shaped arch or line boundary around the forklift to keep pedestrians clear — OSRAM LEDs in a fully sealed IP68 housing.",
+    weightKg: 1.2,
+    images: [
+      { src: "./assets/forklift-zone-u.webp", alt: "U-shaped arch beam forklift zone light projecting a red safety arc on the floor around a forklift", w: 800, h: 800 },
+      { src: "./assets/forklift-zone-blue.webp", alt: "Blue U-shaped LED forklift safety zone light with mounting hardware", w: 730, h: 605 },
+      { src: "./assets/forklift-zone-red.webp", alt: "Compact red-zone forklift warning light projecting a red boundary on the floor", w: 800, h: 800 }
+    ],
+    specs: [
+      ["Light source", "High-power OSRAM LED · 15W (5 × 3W arch beam) / 18W (6 × 3W line beam)"],
+      ["Input voltage", "10–80V DC · reverse polarity protected"],
+      ["Beam", "U-shaped arch beam or line beam"],
+      ["Colours", "Red · blue · green"],
+      ["Enclosure", "IP68 die-cast aluminium housing · PC lens · stainless steel bracket"],
+      ["Temperature", "−40°C to +80°C · >50,000 h lifetime · 12-month warranty"],
+      ["Compliance", "CE · EMC · E9 (E-mark)"]
+    ],
+    tiers: [ { min: 1, max: 4, label: "Sample · 1–4", cents: 3900 }, { min: 5, max: 19, label: "5–19", cents: 3500 }, { min: 20, max: 49, label: "20–49", cents: 3100 }, { min: 50, max: null, label: "50+", cents: 2800 } ]
+  }
+];
+
+var DESTINATIONS = {
+  US: { code: "US", name: "United States", shortName: "United States", currency: "USD", vatRate: 0, vatLabel: "", vatRecoverable: false, mpfRate: 0.003464, clearanceCents: 2500, clearanceLabel: "DDP entry & brokerage", schedule: "2026 US HTS Rev. 24" },
+  GB: { code: "GB", name: "United Kingdom", shortName: "United Kingdom", currency: "GBP", vatRate: 0.20, vatLabel: "Import VAT 20%", vatRecoverable: true, lowValueThresholdLocal: 135, clearanceCents: 1500, clearanceLabel: "DDP customs entry", schedule: "UK Global Tariff" },
+  DE: { code: "DE", name: "European Union · Germany", shortName: "EU · Germany", currency: "EUR", vatRate: 0.19, vatLabel: "Import VAT 19%", vatRecoverable: true, lowValueThresholdLocal: 150, flatLowDutyLocal: 3, handlingLocal: 2, clearanceCents: 1200, clearanceLabel: "DDP customs entry", schedule: "EU TARIC" },
+  NL: { code: "NL", name: "European Union · Netherlands", shortName: "EU · Netherlands", currency: "EUR", vatRate: 0.21, vatLabel: "Import VAT 21%", vatRecoverable: true, lowValueThresholdLocal: 150, flatLowDutyLocal: 3, handlingLocal: 2, clearanceCents: 1200, clearanceLabel: "DDP customs entry", schedule: "EU TARIC" },
+  CA: { code: "CA", name: "Canada", shortName: "Canada", currency: "CAD", vatRate: 0.05, vatLabel: "Federal GST 5%", vatRecoverable: true, clearanceCents: 1800, clearanceLabel: "DDP customs entry & brokerage", schedule: "CBSA Customs Tariff T2026" },
+  AU: { code: "AU", name: "Australia", shortName: "Australia", currency: "AUD", vatRate: 0.10, vatLabel: "GST 10%", vatRecoverable: true, lowValueThresholdLocal: 1000, entryFeeLocal: 98, clearanceCents: 0, clearanceLabel: "ABF entry & biosecurity (A$98)", schedule: "ABF Working Tariff" },
+  KR: { code: "KR", name: "South Korea", shortName: "South Korea", currency: "KRW", vatRate: 0.10, vatLabel: "Korea VAT 10%", vatRecoverable: true, clearanceCents: 1500, clearanceLabel: "DDP customs entry", schedule: "Korea Customs Tariff", ftaNote: "South Korea: 8.0% MFN duty — 0% with a China–Korea FTA Certificate of Origin (中韩FTA原产地证)" },
+  JP: { code: "JP", name: "Japan", shortName: "Japan", currency: "JPY", vatRate: 0.10, vatLabel: "Japan Consumption Tax 10%", vatRecoverable: true, clearanceCents: 1500, clearanceLabel: "DDP customs entry", schedule: "Japan Customs Tariff", ftaNote: "Japan: 0.0% MFN duty (RCEP / industrial LED & warning lights)" }
+};
+
+function roundHalfUp(n) { return Math.floor(n + 0.5); }
+function productById(id) { for (var i = 0; i < PRODUCTS.length; i++) { if (PRODUCTS[i].id === id) return PRODUCTS[i]; } return null; }
+function tierFor(product, qty) {
+  for (var i = 0; i < product.tiers.length; i++) { var t = product.tiers[i]; if (qty >= t.min && (t.max === null || qty <= t.max)) return t; }
+  return product.tiers[product.tiers.length - 1];
+}
+function freightTierFor(weightKg) {
+  for (var i = 0; i < FREIGHT_TIERS.length; i++) {
+    var t = FREIGHT_TIERS[i];
+    if (t.minKg === 0) return t;
+    if (weightKg >= t.minKg) return t;
+  }
+  return FREIGHT_TIERS[FREIGHT_TIERS.length - 1];
+}
+
+function calcQuote(sel) {
+  sel = sel || {};
+  var term = sel.term === "FOB" ? "FOB" : "DDP";
+  var destCode = DESTINATIONS[sel.dest] ? sel.dest : "US";
+  var dest = DESTINATIONS[destCode];
+  var mode = sel.freightMode === "seaair" ? "seaair" : "air";
+  var engravingOn = !!sel.engraving;
+  var packagingOn = !!sel.packaging;
+  var items = sel.items || {};
+
+  var lines = [], goodsCents = 0, totalQty = 0, weightKg = 0, hsSet = {}, hsList = [];
+  for (var i = 0; i < PRODUCTS.length; i++) {
+    var p = PRODUCTS[i];
+    var q = Math.floor(Number(items[p.id] || 0));
+    if (!isFinite(q) || q < 0) q = 0;
+    if (q > 100000) q = 100000;
+    if (q <= 0) continue;
+    var tier = tierFor(p, q);
+    var lineCents = q * tier.cents;
+    goodsCents += lineCents;
+    totalQty += q;
+    weightKg += q * p.weightKg;
+    if (!hsSet[p.hs]) { hsSet[p.hs] = true; hsList.push(p.hs); }
+    lines.push({ id: p.id, name: p.name, hs: p.hs, qty: q, tierLabel: tier.label, unitCents: tier.cents, lineCents: lineCents, weightKg: roundHalfUp(q * p.weightKg * 100) / 100 });
+  }
+  weightKg = roundHalfUp(weightKg * 100) / 100;
+  var hsCount = hsList.length;
+
+  var engravingCents = 0, engravingWaived = false, packagingCents = 0, packagingWaived = false;
+  if (totalQty > 0) {
+    if (engravingOn) {
+      if (totalQty >= ENGRAVING_FREE_QTY) { engravingCents = 0; engravingWaived = true; }
+      else engravingCents = totalQty * ENGRAVING_CENTS_PER_UNIT;
+    }
+    if (packagingOn) {
+      if (totalQty >= PACKAGING_FREE_QTY) { packagingCents = 0; packagingWaived = true; }
+      else packagingCents = PACKAGING_SETUP_CENTS;
+    }
+  }
+  var customizationCents = engravingCents + packagingCents;
+  var engravingPerUnitCents = (engravingOn && !engravingWaived) ? ENGRAVING_CENTS_PER_UNIT : 0;
+
+  /* Freight — weight tier + region rate */
+  var rates = FREIGHT_RATES[mode];
+  var freightBaseCents = 0, freightDiscountPct = 0, freightDiscountCents = 0, freightCents = 0, minChargeApplied = false;
+  var ftier = freightTierFor(weightKg);
+  if (weightKg > 0) {
+    var computed = roundHalfUp(weightKg * rates[destCode] * 100);
+    var minCents = roundHalfUp(rates.min * 100);
+    freightBaseCents = Math.max(minCents, computed);
+    minChargeApplied = computed < minCents;
+    freightDiscountPct = ftier.pct;
+    freightDiscountCents = roundHalfUp(freightBaseCents * freightDiscountPct / 100);
+    freightCents = freightBaseCents - freightDiscountCents;
+  } else {
+    ftier = FREIGHT_TIERS[FREIGHT_TIERS.length - 1];
+  }
+
+  /* Duty / tax / clearance — HS-mapped */
+  var dutiableCents = goodsCents + engravingCents;
+  var dutyCents = 0, otherDutyCents = 0, otherDutyLabel = "", clearanceCents = 0, vatCents = 0;
+  var lowValue = false, cifLocal = 0;
+  var hsDuty = [];
+  var rateRow = DUTY_MATRIX[destCode];
+
+  if (totalQty > 0) {
+    for (var li = 0; li < lines.length; li++) {
+      var ln = lines[li];
+      var lnDutiable = ln.lineCents + engravingPerUnitCents * ln.qty;
+      var found = null;
+      for (var hi = 0; hi < hsDuty.length; hi++) { if (hsDuty[hi].hs === ln.hs) { found = hsDuty[hi]; break; } }
+      if (!found) { found = { hs: ln.hs, rate: rateRow[ln.hs], cents: 0, cifCents: 0, dutiableCents: 0 }; hsDuty.push(found); }
+      found.dutiableCents += lnDutiable;
+      found.cents += roundHalfUp(lnDutiable * rateRow[ln.hs]);
+    }
+    /* CIF-based duty (UK / EU) — freight allocated pro-rata by dutiable value */
+    for (var cu = 0; cu < hsDuty.length; cu++) {
+      var hsd = hsDuty[cu];
+      hsd.cifCents = dutiableCents > 0 ? roundHalfUp(hsd.dutiableCents * (dutiableCents + freightCents) / dutiableCents * hsd.rate) : 0;
+    }
+  }
+
+  if (totalQty > 0) {
+    if (destCode === "US") {
+      for (var u = 0; u < hsDuty.length; u++) dutyCents += hsDuty[u].cents;
+      otherDutyCents = roundHalfUp(dutiableCents * dest.mpfRate);
+      otherDutyLabel = "Merchandise Processing Fee 0.3464%";
+      clearanceCents = dest.clearanceCents;
+    } else if (destCode === "GB") {
+      cifLocal = (dutiableCents + freightCents) / 100 * FX_UNIT.GBP;
+      var goodsGBP = dutiableCents / 100 * FX_UNIT.GBP;
+      if (goodsGBP <= dest.lowValueThresholdLocal) {
+        lowValue = true; dutyCents = 0; clearanceCents = 0;
+        vatCents = roundHalfUp((dutiableCents + freightCents) * dest.vatRate);
+      } else {
+        for (var u2 = 0; u2 < hsDuty.length; u2++) dutyCents += hsDuty[u2].cifCents;
+        clearanceCents = dest.clearanceCents;
+        vatCents = roundHalfUp((dutiableCents + freightCents + dutyCents) * dest.vatRate);
+      }
+    } else if (destCode === "DE" || destCode === "NL") {
+      cifLocal = (dutiableCents + freightCents) / 100 * FX_UNIT.EUR;
+      otherDutyCents = roundHalfUp(dest.handlingLocal * hsCount / FX_UNIT.EUR * 100);
+      otherDutyLabel = "EU handling fee €" + (dest.handlingLocal * hsCount) + " (" + hsCount + " × €" + dest.handlingLocal + ")";
+      if (cifLocal <= dest.lowValueThresholdLocal) {
+        lowValue = true;
+        dutyCents = roundHalfUp(dest.flatLowDutyLocal * hsCount / FX_UNIT.EUR * 100);
+        clearanceCents = 0;
+      } else {
+        for (var u3 = 0; u3 < hsDuty.length; u3++) dutyCents += hsDuty[u3].cifCents;
+        clearanceCents = dest.clearanceCents;
+      }
+      vatCents = roundHalfUp((dutiableCents + freightCents + dutyCents + otherDutyCents) * dest.vatRate);
+    } else if (destCode === "CA") {
+      for (var u4 = 0; u4 < hsDuty.length; u4++) dutyCents += hsDuty[u4].cents;
+      clearanceCents = dest.clearanceCents;
+      vatCents = roundHalfUp((dutiableCents + dutyCents) * dest.vatRate);
+    } else if (destCode === "AU") {
+      cifLocal = (dutiableCents + freightCents) / 100 * FX_UNIT.AUD;
+      var goodsAUD = dutiableCents / 100 * FX_UNIT.AUD;
+      if (goodsAUD <= dest.lowValueThresholdLocal) {
+        lowValue = true; dutyCents = 0; clearanceCents = 0;
+        vatCents = roundHalfUp((dutiableCents + freightCents) * dest.vatRate);
+      } else {
+        for (var u5 = 0; u5 < hsDuty.length; u5++) dutyCents += hsDuty[u5].cents;
+        clearanceCents = roundHalfUp(dest.entryFeeLocal / FX_UNIT.AUD * 100);
+        vatCents = roundHalfUp((dutiableCents + freightCents + dutyCents) * dest.vatRate);
+      }
+    } else if (destCode === "KR" || destCode === "JP") {
+      /* CIF-based duty (Korea MFN 8% / Japan 0% MFN) + local VAT / Consumption Tax */
+      for (var u6 = 0; u6 < hsDuty.length; u6++) dutyCents += hsDuty[u6].cifCents;
+      clearanceCents = dest.clearanceCents;
+      vatCents = roundHalfUp((dutiableCents + freightCents + dutyCents) * dest.vatRate);
+    }
+  }
+  var dutyTotalCents = dutyCents + otherDutyCents + clearanceCents;
+
+  var auGeneralDutyCents = 0;
+  if (destCode === "AU" && totalQty > 0) {
+    for (var g = 0; g < hsDuty.length; g++) auGeneralDutyCents += roundHalfUp(hsDuty[g].dutiableCents * AU_GENERAL_DUTY[hsDuty[g].hs]);
+  }
+
+  var chargedFreightCents, chargedDutyCents, chargedVatCents, totalCents;
+  if (term === "FOB") {
+    chargedFreightCents = 0; chargedDutyCents = 0; chargedVatCents = 0;
+    totalCents = goodsCents + customizationCents;
+  } else {
+    chargedFreightCents = freightCents; chargedDutyCents = dutyTotalCents; chargedVatCents = vatCents;
+    totalCents = goodsCents + customizationCents + chargedFreightCents + chargedDutyCents + chargedVatCents;
+  }
+  var perUnitCents = totalQty > 0 ? roundHalfUp(totalCents / totalQty) : 0;
+  var buyerClearsTotalCents = totalQty > 0 ? (goodsCents + customizationCents + freightCents + dutyTotalCents + vatCents) : 0;
+  var vatRecoverable = !!dest.vatRecoverable;
+  var netAfterVatCents = term === "DDP" ? totalCents - (vatRecoverable ? vatCents : 0) : totalCents;
+
+  var dutyRatesText = "";
+  var dutySourceText = "";
+  for (var hsI = 0; hsI < hsDuty.length; hsI++) {
+    if (hsI > 0) { dutyRatesText += " · "; dutySourceText += " | "; }
+    dutyRatesText += hsDuty[hsI].hs + " " + (Math.round(hsDuty[hsI].rate * 1000) / 10) + "%";
+    dutySourceText += hsDuty[hsI].hs + ": " + DUTY_SOURCES[destCode][hsDuty[hsI].hs];
+  }
+
+  return {
+    ok: totalQty > 0,
+    engineId: ENGINE_ID,
+    term: term, dest: destCode, destName: dest.name, destShort: dest.shortName, currency: dest.currency,
+    schedule: dest.schedule, freightMode: mode,
+    items: items,
+    lines: lines, totalQty: totalQty, hsList: hsList, hsCount: hsCount,
+    goodsCents: goodsCents,
+    engravingOn: engravingOn, engravingCents: engravingCents, engravingWaived: engravingWaived, engravingPerUnitCents: engravingPerUnitCents,
+    packagingOn: packagingOn, packagingCents: packagingCents, packagingWaived: packagingWaived,
+    customizationCents: customizationCents,
+    weightKg: weightKg,
+    freightTierCode: ftier.code, freightTierLabel: ftier.label,
+    freightRatePerKg: rates[destCode], freightBaseCents: freightBaseCents, freightDiscountPct: freightDiscountPct, freightDiscountCents: freightDiscountCents, freightCents: freightCents, minChargeApplied: minChargeApplied,
+    dutiableCents: dutiableCents,
+    lowValue: lowValue, dutyCents: dutyCents, hsDuty: hsDuty, dutyRatesText: dutyRatesText, dutySourceText: dutySourceText,
+    otherDutyCents: otherDutyCents, otherDutyLabel: otherDutyLabel,
+    clearanceCents: clearanceCents, clearanceLabel: dest.clearanceLabel,
+    dutyTotalCents: dutyTotalCents,
+    vatRate: dest.vatRate, vatLabel: dest.vatLabel, vatCents: vatCents, vatRecoverable: vatRecoverable, ftaNote: dest.ftaNote || "",
+    chargedFreightCents: chargedFreightCents, chargedDutyCents: chargedDutyCents, chargedVatCents: chargedVatCents,
+    totalCents: totalCents, perUnitCents: perUnitCents,
+    buyerClearsTotalCents: buyerClearsTotalCents,
+    netAfterVatCents: netAfterVatCents,
+    auGeneralDutyCents: auGeneralDutyCents,
+    cifLocal: Math.round(cifLocal * 100) / 100
+  };
+}
+/* ==== CALC-CORE-END ==== */
+/* ==== END SHARED QUOTE ENGINE ==== */
+
+
+/* ---------- Target Market Alignment: AION recommended vs factory preferred markets ---------- */
+var MA_KEY = "aion_factory_preferred_markets_v1";
+var MA_PRESETS = [
+  { code: "US", flag: "🇺🇸", zh: "美国 USA", en: "United States" },
+  { code: "DE", flag: "🇩🇪", zh: "德国 / 欧盟", en: "Germany / EU" },
+  { code: "GB", flag: "🇬🇧", zh: "英国 UK", en: "United Kingdom" },
+  { code: "CA", flag: "🇨🇦", zh: "加拿大", en: "Canada" },
+  { code: "AU", flag: "🇦🇺", zh: "澳大利亚", en: "Australia" },
+  { code: "JP", flag: "🇯🇵", zh: "日本", en: "Japan" },
+  { code: "KR", flag: "🇰🇷", zh: "韩国", en: "South Korea" },
+  { code: "ME", flag: "🌍", zh: "中东", en: "Middle East" },
+  { code: "BR", flag: "🇧🇷", zh: "巴西", en: "Brazil" }
+];
+var RECOMMENDED_MARKETS = {
+  zh: [
+    { flag: "🇺🇸", name: "美国 United States", tag: "OSHA · 3PL 仓储", reason: "OSHA 29 CFR 1910.178(l)(4)(iii)/(n)(15) 要求叉车司机至少每三年评估一次、在盲区路口减速鸣笛，并用工程控制隔离行人——美国 3PL 仓储、叉车车队与重型制造密集，是叉车 AI 行人检测、激光安全线与行车警示灯的最大 B2B 需求池。注意 2026 年美国 $800 小额免税已暂停，透明的 DDP 报价是关键。" },
+    { flag: "🇩🇪", name: "德国 / 欧盟 Germany / EU", tag: "CE · EU 2023/1230", reason: "欧盟机械法规 (EU) 2023/1230 自 2027-01-20 起适用，装在机械上的照明与警示装置须进入 CE 技术文件；CE/EMC、E9 E-mark 与 IEC 60825 Class 2 文件可随形式发票提供，19% 进口 VAT 对注册企业可抵扣。" },
+    { flag: "🇬🇧", name: "英国 United Kingdom", tag: "仓储 · 冷链", reason: "仓储、冷链物流与叉车租赁车队对行人隔离与区域警示灯需求稳定；HS 8512.20 超过 £135 仅 2.0% 关税、20% 进口 VAT 可抵扣，CE/E9 文件可直接沿用。" },
+    { flag: "🇨🇦", name: "加拿大 Canada", tag: "冷链 · 采矿", reason: "冷链仓储、采矿、林业与重型制造对耐低温（−40°C）的叉车区域灯与 AI 行人检测需求强；HS 8512.20 / 8531.80 均为 0% 关税，仅 5% GST，透明 DDP 报价有利于长期经销合作。" },
+    { flag: "🇦🇺", name: "澳大利亚 Australia", tag: "ChAFTA 0% · 采矿", reason: "ChAFTA 原产地证下 HS 8512.20 / 8531.80 均为 0% 关税（仅 10% GST），采矿、港口物流与冷链仓储对高防护等级（IP67/IP68）警示灯需求明确。" },
+    { flag: "🇯🇵", name: "日本 Japan", tag: "IEC Class 2 · 3PL", reason: "工业安全标准严格、3PL 仓库与叉车保有量大，IEC 60825-1 Class 2 与 CE/EMC 文件是加分项；报价前请按日本当地电气/进口要求（如 PSE）另行确认。" },
+    { flag: "🇰🇷", name: "韩国 South Korea", tag: "3PL · 制造", reason: "高密度电商带动物流仓储扩张，叉车区域灯、激光安全线与 AI 行人检测适合 3PL 与制造工厂；CE/EMC 文件可直接使用，当地 KC 要求需另行确认。" },
+    { flag: "🌍", name: "中东 Middle East", tag: "基建 · 招标", reason: "仓储与基础设施项目集中、以英文招标文件为主，适合高功率行车警示灯与叉车安全套件；请按目标国确认 G-Mark/SASO 等清关认证要求。" }
+  ],
+  en: [
+    { flag: "🇺🇸", name: "United States", tag: "OSHA · 3PL warehousing", reason: "OSHA 29 CFR 1910.178(l)(4)(iii)/(n)(15) requires forklift operator evaluation at least every three years, slowing and sounding the horn at blind intersections, and engineering controls to separate pedestrians — the US combines dense 3PL warehouses, forklift fleets and heavy manufacturing: the largest B2B demand pool for AI pedestrian detection, laser lines and crane warning lights. The $800 de minimis exemption is suspended in 2026, so transparent DDP quotes are key." },
+    { flag: "🇩🇪", name: "Germany / EU", tag: "CE · EU 2023/1230", reason: "EU Machinery Regulation (EU) 2023/1230 applies from 20 Jan 2027 and puts lighting and warning devices fitted to machinery inside the CE technical file; CE/EMC, E9 E-mark and IEC 60825 Class 2 documents ship with the proforma, and 19% import VAT is recoverable for registered businesses." },
+    { flag: "🇬🇧", name: "United Kingdom", tag: "Warehousing · cold chain", reason: "Stable demand from warehousing, cold-storage logistics and forklift rental fleets for pedestrian separation and zone warning lights; HS 8512.20 pays only 2.0% duty above £135 and 20% recoverable import VAT, and CE/E9 documents carry over." },
+    { flag: "🇨🇦", name: "Canada", tag: "Cold storage · mining", reason: "Cold-storage, mining, forestry and heavy manufacturing demand robust −40°C-rated forklift zone lights and AI pedestrian detection; HS 8512.20 / 8531.80 are 0% duty with only 5% GST — clear DDP quotes support long-term distributor partnerships." },
+    { flag: "🇦🇺", name: "Australia", tag: "ChAFTA 0% · mining", reason: "Under a ChAFTA Certificate of Origin HS 8512.20 / 8531.80 are 0% duty (only 10% GST), with clear demand from mining, port logistics and cold-storage warehousing for IP67/IP68-rated warning lights." },
+    { flag: "🇯🇵", name: "Japan", tag: "IEC Class 2 · 3PL", reason: "High industrial-safety standards and a large 3PL warehouse and forklift base; IEC 60825-1 Class 2 and CE/EMC documentation is valued — confirm local electrical/import requirements (e.g. PSE) before quoting." },
+    { flag: "🇰🇷", name: "South Korea", tag: "3PL · manufacturing", reason: "Dense e-commerce growth is expanding logistics warehousing; forklift zone lights, laser safety lines and AI pedestrian detection fit 3PLs and factories — CE/EMC documents carry over, while local KC requirements should be confirmed separately." },
+    { flag: "🌍", name: "Middle East", tag: "Infrastructure · tenders", reason: "Clustered warehousing and infrastructure projects with English tender documents suit high-output crane warning lights and forklift safety kits; confirm G-Mark/SASO and other destination-specific clearance requirements before quoting." }
+  ]
+};
+var maPref = { markets: [], custom: [], notes: "" };
+var maSavedTimer = null;
+function loadMaPref() {
+  var raw = null;
+  try { raw = localStorage.getItem(MA_KEY); } catch (e) { }
+  var obj = null;
+  try { obj = raw ? JSON.parse(raw) : null; } catch (e) { obj = null; }
+  var out = { markets: [], custom: [], notes: "" };
+  if (obj && typeof obj === "object") {
+    if (Array.isArray(obj.markets)) { for (var i = 0; i < obj.markets.length; i++) { var m = String(obj.markets[i]); if (m && m.length <= 12 && out.markets.indexOf(m) < 0) out.markets.push(m); } }
+    if (Array.isArray(obj.custom)) { for (var j = 0; j < obj.custom.length; j++) { var c = String(obj.custom[j] === null || obj.custom[j] === undefined ? "" : obj.custom[j]).trim().slice(0, 60); if (c && out.custom.indexOf(c) < 0) out.custom.push(c); } }
+    if (typeof obj.notes === "string") out.notes = obj.notes.slice(0, 500);
+  }
+  return out;
+}
+function saveMaPref() {
+  try { localStorage.setItem(MA_KEY, JSON.stringify(maPref)); } catch (e) { }
+  var pill = $("maSavedPill");
+  if (pill) { pill.textContent = t("maSaved"); pill.className = "pill live"; }
+  renderMaPriority();
+  if (typeof setTimeout === "function") {
+    try {
+      if (maSavedTimer) clearTimeout(maSavedTimer);
+      maSavedTimer = setTimeout(function () { var p = $("maSavedPill"); if (p) { p.textContent = t("maAutoSave"); p.className = "pill"; } maSavedTimer = null; }, 2600);
+    } catch (e) { }
+  }
+}
+function maPresetByCode(code) { for (var i = 0; i < MA_PRESETS.length; i++) { if (MA_PRESETS[i].code === code) return MA_PRESETS[i]; } return null; }
+function maPresetLabel(p) { return p.flag + " " + (lang === "zh" ? p.zh : p.en); }
+function maPriorityParts() {
+  var parts = [];
+  for (var i = 0; i < maPref.markets.length; i++) { var p = maPresetByCode(maPref.markets[i]); if (p) parts.push(maPresetLabel(p)); }
+  for (var j = 0; j < maPref.custom.length; j++) parts.push(maPref.custom[j]);
+  return parts;
+}
+function renderMaPriority() {
+  var parts = maPriorityParts();
+  var line = $("maPriorityLine");
+  if (line) line.textContent = parts.length ? (t("maPriority") + parts.join(" · ")) : t("maPriorityNone");
+  var rp = $("radarPriorityPill");
+  if (rp) {
+    if (!parts.length) rp.textContent = t("maRadarDefault");
+    else rp.textContent = t("maRadarPriority") + parts.slice(0, 3).join(" · ") + (parts.length > 3 ? " +" + (parts.length - 3) : "");
+  }
+}
+function renderMarketAlignment() {
+  var rec = $("maRecommended");
+  if (rec) {
+    var list = RECOMMENDED_MARKETS[lang] || RECOMMENDED_MARKETS.zh;
+    var html = "";
+    for (var i = 0; i < list.length; i++) {
+      var m = list[i];
+      html += '<div class="ma-item"><div class="ma-item-head"><strong>' + esc(m.flag + " " + m.name) + '</strong><span class="pill ' + (i === 0 ? "amber" : "live") + '">' + esc(m.tag) + '</span></div><p>' + esc(m.reason) + '</p></div>';
+    }
+    rec.innerHTML = html;
+  }
+  var box = $("maPresets");
+  if (box) {
+    var ph = "";
+    for (var j = 0; j < MA_PRESETS.length; j++) {
+      var p = MA_PRESETS[j];
+      var on = maPref.markets.indexOf(p.code) >= 0;
+      ph += '<button type="button" class="ma-chip' + (on ? " on" : "") + '" data-action="ma-toggle" data-market="' + esc(p.code) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(maPresetLabel(p)) + '</button>';
+    }
+    box.innerHTML = ph;
+  }
+  var cl = $("maCustomList");
+  if (cl) {
+    if (!maPref.custom.length) cl.innerHTML = '<span class="ma-empty">' + esc(t("maCustomEmpty")) + '</span>';
+    else {
+      var ch = "";
+      for (var k = 0; k < maPref.custom.length; k++) {
+        ch += '<span class="ma-custom-chip">' + esc(maPref.custom[k]) + '<button type="button" data-action="ma-remove" data-market="' + esc(maPref.custom[k]) + '" aria-label="' + esc(t("maRemove")) + '">×</button></span>';
+      }
+      cl.innerHTML = ch;
+    }
+  }
+  var notes = $("maNotes"); if (notes) notes.value = maPref.notes;
+  var pill = $("maSavedPill"); if (pill && !maSavedTimer) { pill.textContent = t("maAutoSave"); pill.className = "pill"; }
+  renderMaPriority();
+}
+function toggleMarket(code) {
+  var i = maPref.markets.indexOf(code);
+  if (i >= 0) maPref.markets.splice(i, 1); else maPref.markets.push(code);
+  renderMarketAlignment();
+  saveMaPref();
+}
+function addCustomMarket() {
+  var inp = $("maCustom"); if (!inp) return 0;
+  var raw = String(inp.value || "").trim(); if (!raw) return 0;
+  var parts = raw.split(/[,，;；\n]+/); var added = 0;
+  for (var i = 0; i < parts.length; i++) {
+    var v = parts[i].trim().slice(0, 60);
+    if (v && maPref.custom.indexOf(v) < 0) { maPref.custom.push(v); added += 1; }
+  }
+  inp.value = "";
+  renderMarketAlignment();
+  saveMaPref();
+  return added;
+}
+function removeCustomMarket(name) {
+  var idx = maPref.custom.indexOf(name);
+  if (idx >= 0) maPref.custom.splice(idx, 1);
+  renderMarketAlignment();
+  saveMaPref();
+}
+function onMaNotesInput() {
+  var n = $("maNotes"); if (!n) return;
+  maPref.notes = String(n.value || "").slice(0, 500);
+  saveMaPref();
+}
+
+/* ---------- Country-by-country export landed price, duty & tax comparison (Tab 2, bound to rbProduct/rbQty) ---------- */
+var CC_COUNTRIES = [
+  { dest: "US", flag: "🇺🇸", zh: "美国", en: "United States", sub: "2026 US HTS Rev. 24" },
+  { dest: "DE", flag: "🇩🇪", zh: "德国 / 欧盟", en: "Germany / EU", sub: "EU TARIC · 19% import VAT" },
+  { dest: "GB", flag: "🇬🇧", zh: "英国", en: "United Kingdom", sub: "UK Global Tariff · 20% import VAT" },
+  { dest: "CA", flag: "🇨🇦", zh: "加拿大", en: "Canada", sub: "CBSA T2026 · 5% GST" },
+  { dest: "AU", flag: "🇦🇺", zh: "澳大利亚", en: "Australia", sub: "ABF · 10% GST" },
+  { dest: "KR", flag: "🇰🇷", zh: "韩国", en: "South Korea", sub: "Korea Customs · MFN 8% / China–Korea FTA 0% · 10% VAT", noteZh: "中韩FTA原产地证可享 0% 关税；10% VAT 可抵扣", noteEn: "0% duty with China–Korea FTA Certificate of Origin (中韩FTA原产地证); 10% VAT recoverable" },
+  { dest: "JP", flag: "🇯🇵", zh: "日本", en: "Japan", sub: "Japan Customs · MFN 0% (RCEP) · 10% JCT", noteZh: "RCEP / 工业 LED 警示灯 MFN 0%；10% JCT 可抵扣", noteEn: "MFN 0% (RCEP / industrial LED & warning light); 10% JCT recoverable" }
+];
+function ccSub(html) { return '<span class="cc-sub">' + html + '</span>'; }
+function renderCountryCompare() {
+  var tb = $("ccTable"); if (!tb) return;
+  var sel = $("rbProduct"), qtyEl = $("rbQty");
+  var pid = sel ? sel.value : "";
+  var qty = Math.max(1, Math.floor(Number(qtyEl ? qtyEl.value : 0) || 0));
+  var prod = null;
+  for (var i = 0; i < PRODUCT_OPTIONS.length; i++) { if (PRODUCT_OPTIONS[i].id === pid) prod = PRODUCT_OPTIONS[i]; }
+  var pill = $("ccBasisPill");
+  if (pill) pill.textContent = prod ? (productShort(prod.id) + " × " + qty) : t("ccBasisNone");
+  var cols = t("ccCols").split("|");
+  var html = "<thead><tr>";
+  for (var c = 0; c < cols.length; c++) html += "<th" + (c >= 1 ? " class='num'" : "") + ">" + esc(cols[c]) + "</th>";
+  html += "</tr></thead><tbody>";
+  if (!prod) {
+    html += "<tr class='empty'><td colspan='" + cols.length + "'>" + esc(t("ccBasisNone")) + "</td></tr></tbody>";
+    tb.innerHTML = html;
+    return;
+  }
+  var items = {}; items[pid] = qty;
+  for (var k = 0; k < CC_COUNTRIES.length; k++) {
+    var cc = CC_COUNTRIES[k];
+    var r = calcQuote({ items: items, term: "DDP", dest: cc.dest, freightMode: "air", engraving: false, packaging: false });
+    var hsRate = r.hsDuty.length ? (Math.round(r.hsDuty[0].rate * 1000) / 10) : 0;
+    var hsCode = r.hsDuty.length ? r.hsDuty[0].hs : "";
+    var feeBits = [];
+    if (r.otherDutyCents > 0) feeBits.push(r.otherDutyLabel + " " + money(r.otherDutyCents));
+    if (r.clearanceCents > 0) feeBits.push(r.clearanceLabel + " " + money(r.clearanceCents));
+    var freightCell = "<strong>" + money(r.freightCents) + "</strong>" + ccSub(esc(t("ccWeight") + ": " + r.weightKg + " kg · " + r.freightTierLabel + (r.minChargeApplied ? " · " + t("ccMinCharge") : "")));
+    var ccNote = cc.noteZh || cc.noteEn ? (lang === "zh" ? cc.noteZh : cc.noteEn) : "";
+    var dutyCell = "<strong>" + esc(hsCode + " · " + hsRate + "%") + "</strong> → " + money(r.dutyCents) + (r.lowValue ? ' <span class="pill demo">' + esc(t("ccLowValue")) + "</span>" : "") + ccSub(esc(t("ccTotalDuty") + ": " + money(r.dutyTotalCents) + (feeBits.length ? " (" + feeBits.join(" · ") + ")" : ""))) + (ccNote ? ccSub(esc(ccNote)) : "");
+    var vatCell;
+    if (r.vatRate > 0) {
+      var vatPct = Math.round(r.vatRate * 1000) / 10;
+      vatCell = "<strong>" + esc(r.vatLabel) + "</strong> → " + money(r.vatCents) + ccSub(esc(t("ccVatRate") + " " + vatPct + "% · " + (r.vatRecoverable ? t("ccRecoverable") : t("ccNotRecoverable"))));
+    } else {
+      vatCell = "<strong>" + esc(t("ccNoVat")) + "</strong>" + ccSub(esc(t("ccUsNote")));
+    }
+    var priceCell = "<strong>" + money(r.perUnitCents) + "</strong> " + esc(t("ccPerUnit")) + ccSub(esc(t("ccTotal") + ": " + money(r.totalCents) + " · " + t("ccNetAfterVat") + money(r.netAfterVatCents)));
+    html += "<tr>" +
+      "<td><strong>" + esc(cc.flag + " " + (lang === "zh" ? cc.zh : cc.en)) + "</strong>" + ccSub(esc(cc.sub)) + "</td>" +
+      "<td class='cc-n'>" + freightCell + "</td>" +
+      "<td class='cc-n'>" + dutyCell + "</td>" +
+      "<td class='cc-n'>" + vatCell + "</td>" +
+      "<td class='cc-n'>" + priceCell + "</td>" +
+      "</tr>";
+  }
+  html += "</tbody>";
+  tb.innerHTML = html;
+}
+
+
+/* ---------- Factory Boss Export Toolkit (Tab 2): currency converter, volumetric/container load, world clocks, English PI ---------- */
+var TK_CURRENCIES = [
+  { code: "CNY", symbol: "¥", zh: "人民币", en: "Chinese Yuan (RMB)", decimals: 2, flag: "🇨🇳" },
+  { code: "USD", symbol: "$", zh: "美元", en: "US Dollar", decimals: 2, flag: "🇺🇸" },
+  { code: "EUR", symbol: "€", zh: "欧元", en: "Euro", decimals: 2, flag: "🇪🇺" },
+  { code: "GBP", symbol: "£", zh: "英镑", en: "British Pound", decimals: 2, flag: "🇬🇧" },
+  { code: "CAD", symbol: "C$", zh: "加元", en: "Canadian Dollar", decimals: 2, flag: "🇨🇦" },
+  { code: "AUD", symbol: "A$", zh: "澳元", en: "Australian Dollar", decimals: 2, flag: "🇦🇺" },
+  { code: "KRW", symbol: "₩", zh: "韩元", en: "Korean Won", decimals: 0, flag: "🇰🇷" },
+  { code: "JPY", symbol: "JP¥", zh: "日元", en: "Japanese Yen", decimals: 0, flag: "🇯🇵" }
+];
+var tkRates = { USD: 7.20, EUR: 7.8261, GBP: 9.1139, CAD: 5.2174, AUD: 4.7368, KRW: 0.005217, JPY: 0.046452 };
+function tkCur(code) { for (var i = 0; i < TK_CURRENCIES.length; i++) { if (TK_CURRENCIES[i].code === code) return TK_CURRENCIES[i]; } return TK_CURRENCIES[0]; }
+function tkFmtNum(v, dec) {
+  v = Number(v) || 0;
+  var neg = v < 0;
+  var s = Math.abs(v).toFixed(dec);
+  var parts = s.split(".");
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  return (neg ? "-" : "") + parts.join(".");
+}
+function tkFmtCur(code, v) { var c = tkCur(code); return c.symbol + tkFmtNum(v, c.decimals); }
+function tkFmt(template, map) { return String(template).replace(/\{(\w+)\}/g, function (m, k) { return (map && map[k] !== undefined) ? String(map[k]) : m; }); }
+function tkRateText(code) { var r = tkRates[code] || 0; return "1 " + code + " = ¥" + tkFmtNum(r, r < 1 ? 6 : 4); }
+function renderTkRates() {
+  var box = $("tkRates"); if (!box) return;
+  var html = "";
+  for (var i = 1; i < TK_CURRENCIES.length; i++) {
+    var c = TK_CURRENCIES[i];
+    var rv = tkRates[c.code];
+    html += '<label class="tk-rate" for="tkRate' + c.code + '"><span>' + esc(c.flag + " " + c.code) + '</span><input type="number" id="tkRate' + c.code + '" min="0" step="any" value="' + esc(String(rv)) + '" aria-label="' + esc("RMB per 1 " + c.code) + '"></label>';
+  }
+  box.innerHTML = html;
+}
+function renderCurrencyConverter() {
+  var box = $("tkConvOut"); if (!box) return;
+  var amtEl = $("tkConvAmount"), fromEl = $("tkConvFrom");
+  var amount = Math.max(0, Number(amtEl ? amtEl.value : 0) || 0);
+  var from = (fromEl && fromEl.value && tkCur(fromEl.value).code === fromEl.value) ? fromEl.value : "CNY";
+  var rmb = from === "CNY" ? amount : amount * (tkRates[from] || 0);
+  var html = "";
+  for (var i = 0; i < TK_CURRENCIES.length; i++) {
+    var c = TK_CURRENCIES[i];
+    var val = c.code === "CNY" ? rmb : (tkRates[c.code] > 0 ? rmb / tkRates[c.code] : 0);
+    var rateInfo = c.code === "CNY" ? "" : tkRateText(c.code);
+    html += '<div class="tk-out-row"><span>' + esc(c.flag + " " + (lang === "zh" ? c.zh : c.en) + " " + c.code) + (rateInfo ? '<small>' + esc(rateInfo) + '</small>' : '') + '</span><b>' + esc(tkFmtCur(c.code, val)) + '</b></div>';
+  }
+  box.innerHTML = html;
+}
+function renderTkSensitivity() {
+  var box = $("tkSensitivity"); if (!box) return;
+  var fxIn = $("rbFx") ? Number($("rbFx").value) : 7.2;
+  var fx = (isFinite(fxIn) && fxIn > 0) ? fxIn : 7.2;
+  var baseInp = {
+    qty: $("rbQty") ? $("rbQty").value : 30,
+    unitCostIncVat: $("rbUnitCost") ? $("rbUnitCost").value : 0,
+    usdPrice: $("rbUsd") ? $("rbUsd").value : 0,
+    vatRate: $("rbVat") ? $("rbVat").value : 0.13,
+    rebateRate: $("rbRebate") ? $("rbRebate").value : 0.13,
+    fx: fx,
+    commissionRate: $("rbCommission") ? (Number($("rbCommission").value) / 100) : 0.10,
+    planFee: $("rbPlan") ? $("rbPlan").value : 0
+  };
+  var base = calcRebate(baseInp);
+  var fx2 = Math.round((fx - 0.10) * 100) / 100; if (fx2 <= 0) fx2 = 0.01;
+  baseInp.fx = fx2;
+  var appr = calcRebate(baseInp);
+  var delta = appr.netProfitCents - base.netProfitCents;
+  var pct = base.netProfitCents !== 0 ? (delta / Math.abs(base.netProfitCents) * 100) : 0;
+  box.textContent = tkFmt(t("tkSensText"), {
+    fx: fx.toFixed(2), fx2: fx2.toFixed(2),
+    base: rmbFmt(base.netProfitCents), appr: rmbFmt(appr.netProfitCents),
+    delta: rmbFmt(delta), pct: (pct >= 0 ? "+" : "") + pct.toFixed(2) + "%"
+  });
+}
+function renderTkLogistics() {
+  var box = $("tkLogiOut"); if (!box) return;
+  function val(id, floor) { var el = $(id); var v = el ? Number(el.value) : 0; if (!isFinite(v) || v < 0) v = 0; return floor ? Math.floor(v) : v; }
+  var L = val("tkLen"), W = val("tkWid"), H = val("tkHgt");
+  var gross = val("tkGross"), units = val("tkUnits", true), cartons = val("tkCartons", true);
+  var volPer = L * W * H / 5000;
+  var cbmPer = L * W * H / 1000000;
+  var chargePer = Math.max(gross, volPer);
+  var totalActual = gross * cartons;
+  var totalVol = volPer * cartons;
+  var totalCharge = Math.max(totalActual, totalVol);
+  var totalCbm = cbmPer * cartons;
+  var totalPcs = units * cartons;
+  var cap20 = cbmPer > 0 ? Math.floor(28 / cbmPer) : 0;
+  var cap40 = cbmPer > 0 ? Math.floor(68 / cbmPer) : 0;
+  var cont20 = totalCbm > 0 ? Math.ceil(totalCbm / 28) : 0;
+  var cont40 = totalCbm > 0 ? Math.ceil(totalCbm / 68) : 0;
+  function kg(x) { return tkFmtNum(x, 2) + " kg"; }
+  var unitWord = lang === "zh" ? "箱" : "cartons";
+  var rows = [
+    [t("tkVolPer"), kg(volPer), t("tkVolFormula")],
+    [t("tkChargePer"), kg(chargePer), t("tkChargeNote")],
+    [t("tkTotalCharge"), kg(totalCharge), tkFmt(t("tkTotalWeightNote"), { a: tkFmtNum(totalActual, 2), v: tkFmtNum(totalVol, 2) })],
+    [t("tkCbmPer"), tkFmtNum(cbmPer, 4) + " CBM", ""],
+    [t("tkCbmTotal"), tkFmtNum(totalCbm, 4) + " CBM", ""],
+    [t("tkTotalPcs"), tkFmtNum(totalPcs, 0) + " pcs", ""],
+    [t("tkCap20"), tkFmtNum(cap20, 0) + " " + unitWord, tkFmt(t("tkCapNote"), { n: tkFmtNum(cap20, 0), c: tkFmtNum(cont20, 0) })],
+    [t("tkCap40"), tkFmtNum(cap40, 0) + " " + unitWord, tkFmt(t("tkCapNote"), { n: tkFmtNum(cap40, 0), c: tkFmtNum(cont40, 0) })]
+  ];
+  var html = "";
+  for (var i = 0; i < rows.length; i++) {
+    html += '<div class="tk-out-row"><span>' + esc(rows[i][0]) + (rows[i][2] ? '<small>' + esc(rows[i][2]) + '</small>' : '') + '</span><b>' + esc(rows[i][1]) + '</b></div>';
+  }
+  box.innerHTML = html;
+}
+var WORLD_CLOCKS = [
+  { id: "nyc", tz: "America/New_York", stdOffsetMin: -300, flag: "🇺🇸", zh: "美东 · 纽约", en: "US East · New York", zoneZh: "EST/EDT", zoneEn: "ET" },
+  { id: "la", tz: "America/Los_Angeles", stdOffsetMin: -480, flag: "🇺🇸", zh: "美西 · 洛杉矶", en: "US West · Los Angeles", zoneZh: "PST/PDT", zoneEn: "PT" },
+  { id: "berlin", tz: "Europe/Berlin", stdOffsetMin: 60, flag: "🇩🇪", zh: "欧洲 · 柏林", en: "Europe · Berlin", zoneZh: "CET/CEST", zoneEn: "CET" },
+  { id: "london", tz: "Europe/London", stdOffsetMin: 0, flag: "🇬🇧", zh: "英国 · 伦敦", en: "UK · London", zoneZh: "GMT/BST", zoneEn: "GMT" },
+  { id: "sydney", tz: "Australia/Sydney", stdOffsetMin: 600, flag: "🇦🇺", zh: "澳大利亚 · 悉尼", en: "Australia · Sydney", zoneZh: "AEST/AEDT", zoneEn: "AET" },
+  { id: "seoul", tz: "Asia/Seoul", stdOffsetMin: 540, flag: "🇰🇷", zh: "韩国 · 首尔", en: "South Korea · Seoul", zoneZh: "KST", zoneEn: "KST" },
+  { id: "tokyo", tz: "Asia/Tokyo", stdOffsetMin: 540, flag: "🇯🇵", zh: "日本 · 东京", en: "Japan · Tokyo", zoneZh: "JST", zoneEn: "JST" },
+  { id: "china", tz: "Asia/Shanghai", stdOffsetMin: 480, flag: "🇨🇳", zh: "中国 · 上海", en: "China · Shanghai", zoneZh: "CST", zoneEn: "CST" }
+];
+function clockParts(c, date) {
+  try {
+    if (typeof Intl !== "undefined" && Intl && typeof Intl.DateTimeFormat === "function" && Intl.DateTimeFormat.prototype && typeof Intl.DateTimeFormat.prototype.formatToParts === "function") {
+      var f = new Intl.DateTimeFormat("en-US", { timeZone: c.tz, hour12: false, weekday: "short", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      var ps = f.formatToParts(date), o = {};
+      for (var i = 0; i < ps.length; i++) o[ps[i].type] = ps[i].value;
+      var wmap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+      var hr = parseInt(o.hour, 10); if (!isFinite(hr)) hr = 0; hr = hr % 24;
+      return { y: o.year, m: o.month, d: o.day, hour: hr, minute: parseInt(o.minute, 10) || 0, second: parseInt(o.second, 10) || 0, weekday: wmap[o.weekday] === undefined ? date.getUTCDay() : wmap[o.weekday], source: "intl" };
+    }
+  } catch (e) { }
+  try {
+    var t = new Date(date.getTime() + (Number(c.stdOffsetMin) || 0) * 60000);
+    return { y: String(t.getUTCFullYear()), m: pad2(t.getUTCMonth() + 1), d: pad2(t.getUTCDate()), hour: t.getUTCHours(), minute: t.getUTCMinutes(), second: t.getUTCSeconds(), weekday: t.getUTCDay(), source: "offset" };
+  } catch (e2) { return null; }
+}
+function bizStatus(hour, minute, weekday) {
+  if (weekday === 0 || weekday === 6) return "weekend";
+  var mins = hour * 60 + minute;
+  if (mins >= 9 * 60 && mins < 17 * 60 + 30) return "open";
+  return "closed";
+}
+function renderWorldClocks(now) {
+  var box = $("tkClocks"); if (!box) return;
+  var d = now || new Date();
+  var html = "";
+  for (var i = 0; i < WORLD_CLOCKS.length; i++) {
+    var c = WORLD_CLOCKS[i];
+    var p = clockParts(c, d);
+    if (!p) {
+      html += '<div class="tk-clock"><div class="tk-clock-l"><strong>' + esc(c.flag + " " + (lang === "zh" ? c.zh : c.en)) + '</strong><small>' + esc(lang === "zh" ? c.zoneZh : c.zoneEn) + '</small></div><div class="tk-clock-r"><span class="tk-clock-time">—</span></div></div>';
+      continue;
+    }
+    var st = bizStatus(p.hour, p.minute, p.weekday);
+    var stText = st === "open" ? t("tkOpen") : (st === "weekend" ? t("tkWeekend") : t("tkClosed"));
+    var stCls = st === "open" ? "pill live" : (st === "weekend" ? "pill demo" : "pill");
+    html += '<div class="tk-clock' + (st === "open" ? " open" : "") + '"><div class="tk-clock-l"><strong>' + esc(c.flag + " " + (lang === "zh" ? c.zh : c.en)) + '</strong><small>' + esc((lang === "zh" ? c.zoneZh : c.zoneEn) + " · " + p.m + "/" + p.d) + '</small></div><div class="tk-clock-r"><span class="tk-clock-time">' + esc(pad2(p.hour) + ":" + pad2(p.minute) + ":" + pad2(p.second)) + '</span><span class="' + stCls + '">' + esc(stText) + '</span></div></div>';
+  }
+  box.innerHTML = html;
+}
+var tkPiNo = "";
+function currentPiNo() { if (!tkPiNo) { var code = ""; for (var k = 0; k < 4; k++) code += ALPHABET.charAt(Math.floor(Math.random() * ALPHABET.length)); tkPiNo = "PI-" + todayStamp() + "-" + code; } return tkPiNo; }
+function renderPiDestSelect() {
+  var sel = $("tkPiDest"); if (!sel) return;
+  var cur = (sel.value && DESTINATIONS[sel.value]) ? sel.value : "US";
+  var html = "";
+  for (var i = 0; i < CC_COUNTRIES.length; i++) { var cc = CC_COUNTRIES[i]; html += '<option value="' + esc(cc.dest) + '">' + esc(cc.flag + " " + cc.en) + "</option>"; }
+  sel.innerHTML = html;
+  sel.value = cur;
+}
+function buildPiHtml() {
+  var sel = $("rbProduct"), qtyEl = $("rbQty"), nameEl = $("tkBuyerName"), termEl = $("tkPiTerm"), destEl = $("tkPiDest");
+  var pid = sel ? sel.value : "";
+  var prod = null;
+  for (var i = 0; i < PRODUCT_OPTIONS.length; i++) { if (PRODUCT_OPTIONS[i].id === pid) prod = PRODUCT_OPTIONS[i]; }
+  if (!prod) return '<p class="pi-empty">' + esc(t("tkPiEmpty")) + '</p>';
+  var qty = Math.max(1, Math.floor(Number(qtyEl ? qtyEl.value : 0) || 0));
+  var buyer = String(nameEl && nameEl.value ? nameEl.value : "").trim().slice(0, 80);
+  var term = (termEl && termEl.value === "FOB") ? "FOB" : "DDP";
+  var dest = (destEl && DESTINATIONS[destEl.value]) ? destEl.value : "US";
+  var items = {}; items[pid] = qty;
+  var q = calcQuote({ items: items, term: term, dest: dest, freightMode: "air", engraving: false, packaging: false });
+  var line = q.lines.length ? q.lines[0] : null;
+  var unitCents = line ? line.unitCents : 0;
+  var html = "";
+  html += '<div class="pi-head"><div><div class="pi-brand">AION Industrial Supply</div><div class="pi-sub">AION Precision Landed-Cost &amp; Compliance Engine · ' + esc(q.engineId) + '</div></div><div><div class="pi-title">PROFORMA INVOICE</div><div class="pi-no">' + esc(currentPiNo()) + '</div><div class="pi-sub">Date: ' + esc(todayISO()) + ' · Valid 30 days</div></div></div>';
+  html += '<div class="pi-meta"><div><b>Buyer:</b> ' + esc(buyer || "____________________________") + '</div><div><b>Seller:</b> AION Industrial Supply · tnc.studio1@gmail.com</div><div><b>Incoterm:</b> ' + esc(term) + (term === "DDP" ? (" " + esc(q.destName)) : " Shenzhen / Guangzhou") + '</div><div><b>Origin:</b> China · <b>HS Code:</b> ' + esc(line ? line.hs : "") + '</div></div>';
+  html += '<table class="pi-table"><thead><tr><th>#</th><th>Description</th><th>HS Code</th><th class="n">Qty</th><th class="n">Unit Price (USD)</th><th class="n">Amount (USD)</th></tr></thead><tbody><tr><td>1</td><td>' + esc(prod.en) + '</td><td>' + esc(line ? line.hs : "") + '</td><td class="n">' + qty + '</td><td class="n">' + money(unitCents) + '</td><td class="n">' + money(q.goodsCents) + '</td></tr></tbody></table>';
+  html += '<table class="pi-table pi-sum"><tbody>';
+  html += '<tr><td>Goods subtotal (FOB tier price)</td><td class="n">' + money(q.goodsCents) + '</td></tr>';
+  if (term === "DDP") {
+    html += '<tr><td>Estimated Air Express freight (' + esc(String(q.weightKg)) + ' kg)</td><td class="n">' + money(q.freightCents) + '</td></tr>';
+    html += '<tr><td>Customs duty' + (q.dutyRatesText ? ' (' + esc(q.dutyRatesText) + ')' : '') + '</td><td class="n">' + money(q.dutyCents) + '</td></tr>';
+    if (q.otherDutyCents > 0) html += '<tr><td>' + esc(q.otherDutyLabel) + '</td><td class="n">' + money(q.otherDutyCents) + '</td></tr>';
+    if (q.clearanceCents > 0) html += '<tr><td>Customs clearance &amp; entry</td><td class="n">' + money(q.clearanceCents) + '</td></tr>';
+    if (q.vatCents > 0) html += '<tr><td>' + esc(q.vatLabel) + (q.vatRecoverable ? ' <span class="pi-small">(recoverable by registered businesses)</span>' : '') + '</td><td class="n">' + money(q.vatCents) + '</td></tr>';
+    html += '<tr class="pi-total"><td>TOTAL ' + esc(term) + ' LANDED — ' + esc(q.destName) + '</td><td class="n">' + money(q.totalCents) + '</td></tr>';
+    html += '<tr><td>Landed unit price (' + qty + ' units)</td><td class="n">' + money(q.perUnitCents) + ' / unit</td></tr>';
+  } else {
+    html += '<tr class="pi-total"><td>TOTAL FOB — Shenzhen / Guangzhou</td><td class="n">' + money(q.totalCents) + '</td></tr>';
+    html += '<tr><td>FOB unit price</td><td class="n">' + money(q.perUnitCents) + ' / unit</td></tr>';
+    html += '<tr><td class="pi-small" colspan="2">Freight, duty and taxes are for the buyer\'s account under FOB (estimated ' + money(q.buyerClearsTotalCents) + ' if cleared by the buyer).</td></tr>';
+  }
+  html += '</tbody></table>';
+  html += '<p class="pi-note">Reference estimate only, based on HS 8512.20 / 8531.80 (China origin, 2026 tariff schedules) and ' + (term === "DDP" ? "Air Express DDP" : "FOB Shenzhen / Guangzhou") + '. Final invoice is confirmed by AION Industrial Supply against the commercial invoice and the confirmed HS code.</p>';
+  return html;
+}
+function renderProforma() {
+  renderPiDestSelect();
+  var box = $("piPreview"); if (!box) return;
+  box.innerHTML = buildPiHtml();
+}
+function printPi() {
+  var html = "";
+  try { html = buildPiHtml(); } catch (e) { html = ""; }
+  if (!html) return "none";
+  var css = "body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'PingFang SC','Microsoft YaHei',sans-serif;color:#0F172A;margin:28px;line-height:1.5;font-size:12px} .pi-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid #0F172A;padding-bottom:10px;margin-bottom:10px} .pi-brand{font-size:19px;font-weight:900} .pi-title{font-size:16px;font-weight:900;letter-spacing:.06em} .pi-no{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800} .pi-sub{font-size:10.5px;color:#64748B;font-weight:600} .pi-meta{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;margin-bottom:10px;font-size:11.5px} .pi-table{width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:8px} .pi-table th,.pi-table td{border-bottom:1px solid #E2E8F0;padding:6px 7px;text-align:left;vertical-align:top} .pi-table th{background:#F8FAFC;font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:#64748B} .pi-table td.n,.pi-table th.n{text-align:right;font-family:ui-monospace,Menlo,Consolas,monospace;white-space:nowrap} .pi-table tr.pi-total td{font-weight:900;border-top:2px solid #0F172A;font-size:13px} .pi-small{font-size:10.5px;color:#64748B} .pi-note{font-size:10.5px;color:#64748B;margin:8px 0 0;line-height:1.5} @page{size:A4;margin:14mm}";
+  var w = null;
+  try { w = window.open("", "_blank"); } catch (e) { w = null; }
+  if (w && w.document) {
+    try {
+      w.document.open();
+      w.document.write("<!DOCTYPE html><html><head><meta charset='utf-8'><title>AION Proforma Invoice " + currentPiNo() + "</title><style>" + css + "</style></head><body>" + html + "</body></html>");
+      w.document.close();
+      if (w.focus) w.focus();
+      if (w.print) w.print();
+      return "window";
+    } catch (e2) { }
+  }
+  try { if (typeof window !== "undefined" && typeof window.print === "function") { window.print(); return "print"; } } catch (e3) { }
+  return "none";
+}
+
+/* ---------- Top-level dashboard tabs ---------- */
+var dashTab = "overview";
+var DASH_TABS = ["overview", "rfqs", "shorts", "intel"];
+function capTab(k) { return k.charAt(0).toUpperCase() + k.slice(1); }
+function switchTab(tab) {
+  if (DASH_TABS.indexOf(tab) < 0) tab = "overview";
+  dashTab = tab;
+  for (var i = 0; i < DASH_TABS.length; i++) {
+    var k = DASH_TABS[i];
+    var panel = $("panel" + capTab(k));
+    if (panel) panel.hidden = k !== dashTab;
+    var btn = $("tab" + capTab(k));
+    if (btn) {
+      btn.className = "tablink" + (k === dashTab ? " on" : "");
+      btn.setAttribute("aria-selected", k === dashTab ? "true" : "false");
+    }
+  }
+}
+
+/* ---------- Global render + language ---------- */
+function renderAll() {
+  var liveLeads = loadLeads();
+  var quotes = loadQuotes();
+  var chats = loadChats();
+  renderFunnel();
+  renderSegments();
+  renderEngine2(liveLeads, quotes, chats);
+  renderKpis(liveLeads);
+  renderRfqTable(liveLeads);
+  renderChats(chats);
+  renderLedger(liveLeads);
+  renderGeo();
+  renderBriefs();
+  renderRebateProductSelect();
+  renderRebate();
+  renderPipeline();
+  renderProductSelect();
+  updateVideoMode();
+  renderMarketAlignment();
+  renderTkRates();
+  renderCurrencyConverter();
+  renderTkLogistics();
+  renderWorldClocks();
+  renderProforma();
+}
+
+function applyLang(next, persist) {
+  lang = (next === "en") ? "en" : "zh";
+  if (persist !== false) { try { localStorage.setItem(LANG_KEY, lang); } catch (e) { } }
+  if (document.documentElement) document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+  if (document.title !== undefined) document.title = t("docTitle");
+  if (document.querySelectorAll) {
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < nodes.length; i++) { var el = nodes[i]; el.textContent = t(el.getAttribute("data-i18n")); }
+    var phs = document.querySelectorAll("[data-i18n-placeholder]");
+    for (var j = 0; j < phs.length; j++) { phs[j].setAttribute("placeholder", t(phs[j].getAttribute("data-i18n-placeholder"))); }
+  }
+  var bz = $("langZh"), be = $("langEn");
+  if (bz) bz.className = lang === "zh" ? "on" : "";
+  if (be) be.className = lang === "en" ? "on" : "";
+  for (var ti = 0; ti < DASH_TABS.length; ti++) {
+    var tk = DASH_TABS[ti];
+    var tlab = $("tabLbl" + capTab(tk));
+    if (tlab) tlab.textContent = t("tab" + capTab(tk));
+  }
+  switchTab(dashTab);
+  var vProducts = $("vProduct"); var prevProduct = vProducts ? vProducts.value : "";
+  renderAll();
+  if (vProducts && prevProduct) vProducts.value = prevProduct;
+}
+
+function copyPortal() {
+  var btn = $("copyPortalBtn");
+  if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(PORTAL_URL).then(function () { if (btn) btn.textContent = t("copied"); }).catch(function () { });
+  }
+  return PORTAL_URL;
+}
+
+function handleClick(ev) {
+  var target = ev && ev.target;
+  var el = target && target.closest ? target.closest("[data-action]") : null;
+  if (!el) return;
+  var action = el.getAttribute("data-action");
+  if (action === "advance") { advanceStage(el.getAttribute("data-id")); }
+  else if (action === "intel-tab") { switchIntelTab(el.getAttribute("data-tab")); }
+  else if (action === "dash-tab") { switchTab(el.getAttribute("data-tab")); }
+  else if (action === "ma-toggle") { toggleMarket(el.getAttribute("data-market")); }
+  else if (action === "ma-add-custom") { addCustomMarket(); }
+  else if (action === "ma-remove") { removeCustomMarket(el.getAttribute("data-market")); }
+  else if (action === "tk-print-pi") { printPi(); }
+}
+function handleChange(ev) {
+  var target = ev && ev.target;
+  if (!target) return;
+  if (target.id === "vModeFile" || target.id === "vModeLink") { updateVideoMode(); }
+  else if (target.id === "vFile") { onVideoFileChange(); }
+  else if (target.getAttribute && target.getAttribute("data-metric")) { updateMetric(target.getAttribute("data-id"), target.getAttribute("data-metric"), target.value); }
+  else if (target.id === "vLinkType") { /* no-op */ }
+  else if (target.id === "tkConvFrom") { renderCurrencyConverter(); }
+  else if (target.id === "tkPiTerm" || target.id === "tkPiDest") { renderProforma(); }
+  else if (target.id === "tkBuyerName") { renderProforma(); }
+  else if (target.id === "rbProduct") { onRebateProductChange(); }
+  else if (target.id === "rbQty") { onRebateQtyChange(); }
+  else if (target.id && target.id.indexOf("rb") === 0) { renderRebate(); }
+}
+function handleInput(ev) {
+  var target = ev && ev.target;
+  if (!target || !target.id) return;
+  if (target.id === "maNotes") { onMaNotesInput(); return; }
+  if (target.id === "tkBuyerName") { renderProforma(); return; }
+  if (target.id === "tkConvAmount") { renderCurrencyConverter(); return; }
+  if (target.id.indexOf("tkRate") === 0) {
+    var cc = target.id.slice(6);
+    if (tkRates[cc] !== undefined) { tkRates[cc] = Math.max(0, Number(target.value) || 0); renderCurrencyConverter(); }
+    return;
+  }
+  if (target.id === "tkLen" || target.id === "tkWid" || target.id === "tkHgt" || target.id === "tkGross" || target.id === "tkUnits" || target.id === "tkCartons") { renderTkLogistics(); return; }
+  if (target.id.indexOf("rb") !== 0) return;
+  if (target.id === "rbUsd") rbAutoUsd = false;
+  renderRebate();
+}
+
+function init() {
+  var pl = $("portalLink"), op = $("openPortalBtn"), hp = $("headerPortalLink");
+  if (pl) { pl.href = PORTAL_URL; pl.textContent = PORTAL_URL.replace(/^https?:\/\//, "").replace(/\/$/, ""); }
+  if (op) op.href = PORTAL_URL;
+  if (hp) hp.href = PORTAL_URL;
+  maPref = loadMaPref();
+  var savedLang = "zh";
+  try { var s = localStorage.getItem(LANG_KEY); if (s === "en" || s === "zh") savedLang = s; } catch (e) { }
+  if (typeof window !== "undefined" && window.location && typeof window.location.search === "string" && window.location.search.indexOf("lang=en") >= 0) savedLang = "en";
+  applyLang(savedLang, false);
+  runGeoChecks();
+  if (document.addEventListener) {
+    document.addEventListener("click", handleClick);
+    document.addEventListener("change", handleChange);
+    document.addEventListener("input", handleInput);
+  }
+  var mc = $("maCustom"); if (mc && mc.addEventListener) mc.addEventListener("keydown", function (e) { if (e && e.key === "Enter") { if (e.preventDefault) e.preventDefault(); addCustomMarket(); } });
+  renderWorldClocks();
+  if (typeof setInterval === "function") { try { setInterval(function () { renderWorldClocks(); }, 1000); } catch (e) { } }
+  var vf = $("videoForm"); if (vf && vf.addEventListener) vf.addEventListener("submit", onVideoSubmit);
+  var ff = $("vFile"); if (ff && ff.addEventListener) ff.addEventListener("change", onVideoFileChange);
+  var rl = $("refreshLeadsBtn"); if (rl && rl.addEventListener) rl.addEventListener("click", renderAll);
+  var bz = $("langZh"); if (bz && bz.addEventListener) bz.addEventListener("click", function () { applyLang("zh"); });
+  var be = $("langEn"); if (be && be.addEventListener) be.addEventListener("click", function () { applyLang("en"); });
+  var cp = $("copyPortalBtn"); if (cp && cp.addEventListener) cp.addEventListener("click", copyPortal);
+  if (typeof window !== "undefined" && window.addEventListener) {
+    window.addEventListener("storage", function (e) { if (!e || e.key === LEADS_KEY || e.key === QUOTES_KEY || e.key === QUEUE_KEY || e.key === CHAT_KEY) renderAll(); });
+  }
+}
+window.AION_DASH = { I18N: I18N, t: t, applyLang: applyLang, loadLeads: loadLeads, loadChats: loadChats, loadQueue: loadQueue, saveQueue: saveQueue, onVideoSubmit: onVideoSubmit, advanceStage: advanceStage, updateMetric: updateMetric, renderAll: renderAll, productName: productName, PORTAL_URL: PORTAL_URL, calcRebate: calcRebate, renderRebate: renderRebate, rbTierPrice: rbTierPrice, switchTab: switchTab, calcQuote: calcQuote, loadMaPref: loadMaPref, saveMaPref: saveMaPref, toggleMarket: toggleMarket, addCustomMarket: addCustomMarket, removeCustomMarket: removeCustomMarket, onMaNotesInput: onMaNotesInput, renderMarketAlignment: renderMarketAlignment, renderCountryCompare: renderCountryCompare, tkRates: tkRates, renderCurrencyConverter: renderCurrencyConverter, renderTkLogistics: renderTkLogistics, renderWorldClocks: renderWorldClocks, bizStatus: bizStatus, clockParts: clockParts, buildPiHtml: buildPiHtml, renderProforma: renderProforma, printPi: printPi };
+if (document.readyState === "loading" && document.addEventListener) { document.addEventListener("DOMContentLoaded", init); } else { init(); }
+</script>
+</body>
+</html>

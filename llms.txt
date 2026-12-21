@@ -1,0 +1,71 @@
+# AION Industrial Supply
+
+> B2B factory-partner showcase for industrial safety lighting — virtual laser safety line projectors, overhead crane LED warning lights, AI 3-camera forklift pedestrian detection and U-shaped forklift zone lights. Every quote is computed by the AION Precision Landed-Cost & Compliance Engine with HS-mapped duty, weight-tiered freight, VAT/GST and formal RFQ proforma references (RFQ-YYYYMMDD-XXXX).
+
+## Key Pages
+
+- Buyer Portal (Home): https://aion-industrial-supply.vercel.app/
+- Interactive DDP / FOB Quote Builder: https://aion-industrial-supply.vercel.app/#quote
+- HS-Mapped Duty & Tax Matrix: https://aion-industrial-supply.vercel.app/#compliance
+- Products & Volume Pricing: https://aion-industrial-supply.vercel.app/#products
+- FAQ: https://aion-industrial-supply.vercel.app/#faq
+- Partner Factory Console (bilingual 中文 / English): https://aion-industrial-supply.vercel.app/dashboard.html
+- Sitemap: https://aion-industrial-supply.vercel.app/sitemap.xml
+- Robots: https://aion-industrial-supply.vercel.app/robots.txt
+
+## Products & Volume Pricing (FOB baseline, USD, per unit)
+
+1. **Virtual Laser Safety Line Projector** — SKU AIS-LP1350 · HS 8512.20
+   - 10–80V DC (12V/24V/48V), IP67 die-cast aluminium, 2–2.5W line laser, IEC 60825 Class 2 / FDA-compliant, 1–5 m line at 1 m mounting height, −30°C to +55°C, CE/EMC. Gross weight 0.8 kg.
+   - Tiers: 1–4 units $79 · 5–19 $69 · 20–49 $64 · 50+ $59
+2. **Overhead Crane LED Safety Warning Light** — SKU AIS-CW1081 · HS 8531.80
+   - 72W (24×3W Cree) line or spot · 120W (24×5W Cree) spot, 10–80V DC, IP67, blue/red/white, die-cast aluminium, 150° tilt bracket, −40°C to +80°C, CE. Gross weight 5.0 kg.
+   - Tiers: 1–4 units $149 · 5–19 $135 · 20–49 $125 · 50+ $115
+3. **AI Forklift Pedestrian Detection System — 3-Camera 360° + Voice + Red-Zone** — SKU AIS-AI1341 · HS 8531.80
+   - 3 AI cameras (left/right/rear), 2–7 m adjustable detection range, 3 red-zone warning lights + customizable voice alarm (dual-color green→red variant available), host control box, harness, 10–80V DC, IP67, CE/EMC. Gross weight 6.5 kg.
+   - Tiers: 1–4 units $269 · 5–19 $249 · 20–49 $235 · 50+ $219
+4. **Forklift Red/Blue Zone & U-Shaped LED Safety Light** — SKU AIS-ZL1081 · HS 8512.20
+   - OSRAM LED 15W (5×3W arch beam) / 18W (6×3W line beam), 10–80V DC, IP68, red/blue/green, die-cast aluminium + stainless bracket, −40°C to +80°C, 12-month warranty, CE/EMC/E9. Gross weight 1.2 kg.
+   - Tiers: 1–4 units $39 · 5–19 $35 · 20–49 $31 · 50+ $28
+
+## Customization Options
+
+- Custom Laser Logo Engraving: +$2.50 per unit under 50 units; FREE at 50+ units.
+- Custom OEM Packaging: +$150 flat setup under 100 units; FREE at 100+ units.
+- MOQ: none for standard products. Sample dispatch 3–5 days (stock items 1–2 days).
+
+## Shipping Terms & Landed-Cost Engine
+
+- **DDP (Delivered Duty Paid)**: goods + customization + estimated freight + customs duty + clearance + import VAT/GST, all included in the landed total.
+- **FOB (Shenzhen / Guangzhou)**: goods + customization only; freight, duty, clearance and taxes are the buyer's responsibility (shown as reference estimates).
+- **Destinations**: United States, United Kingdom, European Union (Germany 19% VAT / Netherlands 21% VAT), Canada, Australia, South Korea, Japan.
+- **HS-mapped duty (China origin, 2026 schedules)**:
+  - United States (2026 HTS Rev. 24): HS 8512.20 → 40.0% (2.5% MFN + 25% Section 301 List 3 + 12.5% Section 301 2026); HS 8531.80 → 20.0% (MFN Free + 7.5% Section 301 List 4A + 12.5% Section 301 2026); plus MPF 0.3464% on customs value. $800 de minimis suspended — duty applies to all values. DDP entry $25.
+  - United Kingdom (UK Global Tariff): HS 8512.20 → 2.0% above £135; HS 8531.80 → 0.0%; Import VAT 20% on CIF + duty (recoverable by VAT-registered businesses); ≤ £135 no duty, VAT at point of sale. DDP entry $15.
+  - EU · Germany (EU TARIC): HS 8512.20 → 2.7% above €150; HS 8531.80 → 0.0%; ≤ €150: €3 flat duty per HS category; + €2 EU handling fee per HS category (all values); Import VAT 19%. DDP entry $12.
+  - EU · Netherlands (EU TARIC): same duty; Import VAT 21%. DDP entry $12.
+  - Canada (CBSA Customs Tariff T2026): HS 8512.20 Free, HS 8531.80 Free; Federal GST 5% on value + duty (recoverable; provincial HST/PST may apply). DDP entry $18.
+  - Australia (ABF Working Tariff): HS 8512.20 Free with ChAFTA Certificate of Origin (general rate 5% without CoO); HS 8531.80 Free; GST 10% on customs value + duty + freight & insurance (recoverable); ≤ A$1,000 GST at point of sale; above A$1,000 ABF entry & biosecurity A$98 ≈ $64.47.
+  - South Korea (Korea Customs Tariff): HS 8512.20 and 8531.80 → 8.0% MFN on CIF — 0% with a China–Korea FTA Certificate of Origin (中韩FTA原产地证); Korea VAT 10% (recoverable by Korean VAT-registered businesses); DDP entry $15.
+  - Japan (Japan Customs Tariff): HS 8512.20 and 8531.80 → 0.0% MFN (RCEP / industrial LED & warning light); Japan Consumption Tax (JCT) 10% on CIF + duty (recoverable for qualified JCT-registered businesses); DDP entry $15.
+- **Freight tiers (air express)**: parcel < 5 kg (min $39) → standard 5–49.9 kg → consolidation 50–99.9 kg → wholesale 100–299.9 kg (−10%) → container-load 300+ kg (−20%). Rates per kg: US $12.50 · UK $13.50 · EU $13.00 · Canada $14.00 · Australia $11.50 · South Korea $8.50 · Japan $9.50. Sea-Air Economy ≈ 55% of air rate (22–30 days).
+- **FX planning rates**: 1 USD = £0.79 · €0.92 · C$1.38 · A$1.52 · ₩1,380 · ¥155.
+- **Quote format**: `RFQ-YYYYMMDD-XXXX`, valid 30 days; print-ready formal proforma quote via browser print; RFQ submissions relayed to tnc.studio1@gmail.com and saved in browser localStorage. Estimates are planning figures, not a binding customs ruling.
+
+## AI Technical Sales Advisor (24/7 chat on the buyer portal)
+
+- Floating bottom-right chat widget answering buyer questions instantly from the same verified page data: product specs & certifications (CE, RoHS on request, IP67/IP68, IEC 60825 Class 2 / FDA — stricter than Class 3R, E9 E-mark), HS codes (8512.20 / 8531.80), MOQ (none; 1-unit samples), OEM logo engraving ($2.50/unit under 50, free at 50+) and OEM packaging ($150 setup under 100, free at 100+), freight tiers, and live DDP/FOB landed-cost pricing computed by `calcQuote` for any quantity and destination.
+- Quick-prompt chips: “DDP price for 30 units to USA?”, “CE / IEC 3R laser certificates?”, “Custom OEM logo MOQ?”, “1-unit sample lead time?”.
+- In-chat actions: **⚡ Generate Formal Quote** (loads the parsed product/qty/destination/incoterm into the Quote Builder and issues the next `RFQ-YYYYMMDD-XXXX` proforma) and **Submit RFQ →**.
+- Every buyer inquiry is logged to browser localStorage (`aion_b2b_chat_inquiries_v1`) and appears in the Partner Factory Console under **Captured Buyer Inquiries** (inquiry ID `CH-YYYYMMDD-XXXX`, question, intent, product/qty, destination/term, quoted total, status: Inquiry → Quote generated → RFQ submitted).
+
+## GEO & Structured Data
+
+- `Organization`, `ItemList` (4 `Product` entries with tiered `Offer` arrays) and `FAQPage` JSON-LD blocks in the buyer portal `<head>`.
+- `/llms.txt` (this file), `/sitemap.xml`, `/robots.txt`.
+
+## Optional
+
+- Partner Factory Console (`/dashboard.html`) — Tab 1 also has a **Target Market Alignment** card (AION AI Recommended Markets vs interactive Factory Preferred Markets saved in `aion_factory_preferred_markets_v1`), and Tab 2 adds a **Country-by-Country Export Landed Price, Duty & Tax Comparison** (7 markets incl. South Korea 8% MFN / 0% China–Korea FTA CoO + 10% VAT, Japan 0% MFN RCEP + 10% JCT) plus the **Factory Boss Export Toolkit** (multi-currency CNY↔USD/EUR/GBP/CAD/AUD/KRW/JPY converter with RMB appreciation profit sensitivity, volumetric weight L×W×H÷5000 & 20GP 28 CBM / 40HQ 68 CBM container load calculator, live buyer clocks incl. Seoul KST & Tokyo JST, 1-click English Proforma Invoice generator).
+- Partner Factory Console detail: bilingual 中文/English console with a sticky **4-tab top navigation** — ① 概览与买家雷达 / Overview & Buyer Radar (KPIs, Buyer Radar funnel & segments, Captured Buyer Inquiries / AI Advisor chat log) ② 报价与出口退税 / RFQs, Commission & Tax Rebate (Landed-Cost & Compliance Engine telemetry, live RFQ leads, 10% partner commission ledger, **China Export Tax Rebate & Net RMB Profit Calculator**: VAT-inclusive factory cost, VAT rate, reference export rebate rate, USD/RMB FX, quantity, AION commission %, optional ¥4,999/mo B2B plan → tax-exclusive cost, estimated rebate = incl. VAT ÷ (1+VAT) × rebate rate, USD revenue, commission, net profit in RMB and net margin) ③ 短视频与GEO / Shorts & GEO Engine (GEO-Search 4/4 readiness checks, Factory Video Submission → YouTube Shorts production queue) ④ 行业与竞争动态 / Market & Competitor Intel (two inner tabs: Global Buyer & Safety Regulations / China Domestic Competitor Export Watch).
+- Mainland-China loading: both pages use only a local system font stack (`-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif`) with zero Google Fonts or external CDN requests, and all product photos are WebP images of 45KB or less with native lazy-loading below the fold.
