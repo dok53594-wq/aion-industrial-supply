@@ -2600,9 +2600,9 @@ function switchTab(tab) {
   try { if (typeof history !== "undefined" && history.replaceState) history.replaceState(null, "", "#" + dashTab); } catch (e) { }
   if (prevTab !== dashTab) {
     try { if (typeof window !== "undefined" && typeof window.scrollTo === "function") window.scrollTo(0, 0); } catch (e2) { }
-    if (activeBtn && typeof activeBtn.scrollIntoView === "function") {
-      try { activeBtn.scrollIntoView({ inline: "center", block: "nearest" }); } catch (e3) { try { activeBtn.scrollIntoView(false); } catch (e4) { } }
-    }
+  }
+  if (activeBtn && typeof activeBtn.scrollIntoView === "function") {
+    try { activeBtn.scrollIntoView({ inline: "center", block: "nearest" }); } catch (e3) { try { activeBtn.scrollIntoView(false); } catch (e4) { } }
   }
 }
 
